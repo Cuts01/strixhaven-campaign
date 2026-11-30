@@ -11,6 +11,7 @@ e = html.escape
 
 FECHA = "30 de noviembre de 2026"
 NEWS = [
+    ("30 nov.", "Calendario: ya salen las fiestas y los feriados de Heavenfell (Altacosecha, Día de la Carta, Pleno Invierno…). En Orrithia, solo las fechas que conoce todo el mundo."),
     ("30 nov.", "Los cursos y los clubes duran todo el año: se eligen una vez, en septiembre. El trabajo se puede dejar cuando quieras."),
     ("30 nov.", "Relaciones: al escribir un nombre salen sugerencias para elegir rápido."),
     ("30 nov.", "El portal pasa a ser un panel: todo se ve aquí mismo, por pestañas. Nueva pestaña de Relaciones."),
@@ -96,7 +97,12 @@ def fecha(week, day):
     return f"{DAYS[day-1].lower()} {d % 30 + 1} de {MONTHS[m % 12]}" + ("" if y == st["year"] else f" de {y}")
 
 evs = sorted(CAMP["events"], key=lambda x: (x["week"], x["day"]))
-ev_html = "".join(f'<li><time>{e(fecha(x["week"], x["day"]))}</time><span>{e(x["title"])}</span></li>' for x in evs)
+def fecha_ev(x):
+    # Las cinco fiestas van fuera de mes: en la app se apuntan en el domingo 30 anterior.
+    if x["id"].startswith("ev-fiesta-"):
+        return "tras el " + fecha(x["week"], x["day"]).split(" ", 1)[1]
+    return fecha(x["week"], x["day"])
+ev_html = "".join(f'<li><time>{e(fecha_ev(x))}</time><span>{e(x["title"])}</span></li>' for x in evs)
 guide_html = "".join(
     f'<details class="acc"{" open" if i == 0 else ""}><summary>{e(g["title"])}</summary><div class="acc-b">{paras(g["text"])}</div></details>'
     for i, g in enumerate(CAMP["catalog"]["guide"]))
