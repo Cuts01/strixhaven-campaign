@@ -148,7 +148,7 @@ footer .sig{font-family:var(--display);color:var(--ink)}
       <button data-go="calendario/decena"><b>Calendario</b><span>La decena de diez días y los eventos de Orrithia.</span></button>
       <button data-go="clubes/lideres"><b>Clubes y becas</b><span>Qué hace cada club, quién lo lleva y las becas deportivas.</span></button>
       <button data-go="relaciones/mias"><b>Relaciones</b><span>La gente que conoces y tus amistades y rivalidades.</span></button>
-      <button data-go="mapas"><b>Mapas</b><span>Strixhaven y el campus central.</span></button>
+      <button data-go="mapas"><b>Mapas</b><span>Strixhaven, el campus central y los campus de los colegios.</span></button>
     </div>
     <div class="grid">
       <div class="card">
@@ -231,8 +231,12 @@ footer .sig{font-family:var(--display);color:var(--ink)}
   </section>
 
   <section class="panel" id="p-mapas" role="tabpanel" hidden>
+    <div class="segs" role="tablist">
+      <button class="seg" data-sub="mapas">Strixhaven y campus central</button>
+      <button class="seg" data-sub="colegios">Campus de los colegios</button>
+    </div>
     <div class="ftools" hidden><button class="pbtn" type="button" data-print>Imprimir esta hoja</button></div>
-    <div class="frame-wrap" data-host data-fixed="mapas"></div>
+    <div class="frame-wrap" data-host></div>
   </section>
 </main>
 <footer><span>Solo material para alumnos. Todo se abre dentro de este panel.</span><span class="sig">Oficina de Registro · Biblioplex</span></footer>
@@ -246,7 +250,7 @@ footer .sig{font-family:var(--display);color:var(--ink)}
 var DOCS=JSON.parse(document.getElementById('docs').textContent);
 var MODES=JSON.parse(document.getElementById('modes').textContent);
 var KNOWN=JSON.parse(document.getElementById('known').textContent);
-var DEF={horario:'mi-horario',calendario:'decena',clubes:'lideres',relaciones:'mias'};
+var DEF={horario:'mi-horario',calendario:'decena',clubes:'lideres',relaciones:'mias',mapas:'mapas'};
 var frames={}, cur={tab:'inicio',sub:null};
 var nav=document.querySelector('nav.tabs');
 function barH(){return nav.getBoundingClientRect().height;}

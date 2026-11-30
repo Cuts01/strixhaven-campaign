@@ -17,7 +17,7 @@ En la carpeta [`documentos/`](documentos/). Los `.html` se abren en el navegador
 
 | Carpeta | Qué es |
 |---|---|
-| [`panel-del-alumno/`](documentos/panel-del-alumno/) | **Empieza aquí.** Todo lo de esta carpeta en una sola página con pestañas (Inicio, Horario y evaluación, Calendario, Clubes y becas, Relaciones, Mapas), más un registro de tus relaciones que se guarda en tu navegador. |
+| [`panel-del-alumno/`](documentos/panel-del-alumno/) | **Empieza aquí.** Todo lo de esta carpeta en una sola página con pestañas (Inicio, Horario y evaluación, Calendario, Clubes y becas, Relaciones, Mapas y campus de los colegios), más un registro de tus relaciones que se guarda en tu navegador. |
 | [`calendario-decenal/`](documentos/calendario-decenal/) | La decena de 10 días, el calendario del curso 4565–4566 y qué días hay clase, cuáles no y cuáles son libres. |
 | [`calendario-de-orrithia/`](documentos/calendario-de-orrithia/) | Fiestas, ferias y eventos conocidos de Orrithia a lo largo del año. |
 | [`cursos/`](documentos/cursos/) | Catálogo de cursos, hoja de inscripción del Año 0 y el selector de horario interactivo. |
@@ -26,6 +26,7 @@ En la carpeta [`documentos/`](documentos/). Los `.html` se abren en el navegador
 | [`lideres-de-clubes/`](documentos/lideres-de-clubes/) | Qué hace cada club y equipo de Mage Tower, con su capitán y cocapitán. |
 | [`becas/`](documentos/becas/) | Becas deportivas: quién las da, cuánto y qué piden. |
 | [`mapas/`](documentos/mapas/) | Mapa del campus central y mapa general de Strixhaven, con los lugares numerados. |
+| [`mapas-de-colegios/`](documentos/mapas-de-colegios/) | Los campus de los cinco colegios con los lugares numerados, qué hay en cada uno, dónde se da cada clase del Año 0 y el decanato. |
 | [`npcs-conocidos/`](documentos/npcs-conocidos/) | La gente que vas conociendo. El DM lo va llenando poco a poco. |
 
 ## Para el DM

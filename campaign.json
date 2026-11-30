@@ -991,7 +991,7 @@
      "required": false,
      "level2": false,
      "desc": "Elegir las palabras más hirientes. El examen es un duelo verbal contra la profesora.",
-     "room": "Sala de Debate, Effigy Row",
+     "room": "Aula de Retórica, Silverquill",
      "prof": "Profesora Breena",
      "blocks": [
       {
@@ -1045,7 +1045,7 @@
      "required": false,
      "level2": false,
      "desc": "Técnicas de discurso. El examen es dar un discurso usando lo aprendido.",
-     "room": "Anfiteatro de Effigy Row",
+     "room": "Salón Grandloft, Silverquill",
      "prof": "Decana Shaile Talonrook",
      "blocks": [
       {
@@ -1549,7 +1549,7 @@
      "name": "Strixhaven Star",
      "category": "Fe, prensa y negocio",
      "when": "Astres 18:00–19:30 · cierre de edición el último dracones del mes",
-     "where": "Redacción en Effigy Row, campus de Silverquill",
+     "where": "Redacción en el Salón Grandloft, campus de Silverquill",
      "sponsor": "Breena, la Demagoga · profesora de la Sombra (Silverquill), editora",
      "skills": [
       "Investigation",
