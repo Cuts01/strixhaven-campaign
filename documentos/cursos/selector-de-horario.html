@@ -195,7 +195,7 @@ footer { margin-top: 26px; padding-top: 8px; border-top: 3px double var(--gold);
     <div>
       <p class="eyebrow">Universidad de Strixhaven · Oficina de Registro Académico</p>
       <h1>Selector de Horario</h1>
-      <p class="subtitle">Año 0 · Estudios Generales · primer semestre, 4565-4566 AR · calendario decenal</p>
+      <p class="subtitle">Año 0 · Estudios Generales · curso 4565-4566 AR · calendario decenal</p>
     </div>
     <div class="fields">
       <label for="who">Estudiante</label>
@@ -253,7 +253,7 @@ footer { margin-top: 26px; padding-top: 8px; border-top: 3px double var(--gold);
     <div id="l-opt"></div>
   </section>
   <section class="panel" id="p-club" role="tabpanel" hidden>
-    <p class="rule-note">Puedes estar en hasta 3 clubes por semestre. Si juegas en un equipo de Mage Tower, el equipo cuenta como uno de los tres. Los partidos, funciones y salidas salen en la fila de eventos del calendario.</p>
+    <p class="rule-note">Las optativas duran todo el curso. Puedes estar en hasta 3 clubes por semestre. Si juegas en un equipo de Mage Tower, el equipo cuenta como uno de los tres. Los partidos, funciones y salidas salen en la fila de eventos del calendario.</p>
     <div id="l-club"></div>
   </section>
   <section class="panel" id="p-team" role="tabpanel" hidden>
@@ -526,8 +526,8 @@ footer { margin-top: 26px; padding-top: 8px; border-top: 3px double var(--gold);
       var k = a.d + an + bn; if (seen[k]) return; seen[k] = 1;
       w.push(["", "Choque el " + DNAME[a.d].toLowerCase() + ": " + an + " (" + span(a.s, a.e) + ") y " + bn + " (" + span(b.s, b.e) + ")."]);
     });
-    if (nOpt > 3) w.push(["", "Tienes " + nOpt + " optativas. El máximo es 3 por semestre."]);
-    if (nLvl > 1) w.push(["", "Solo puedes cursar una optativa de Nivel 2.º año por semestre (llevas " + nLvl + ")."]);
+    if (nOpt > 3) w.push(["", "Tienes " + nOpt + " optativas. El máximo es 3."]);
+    if (nLvl > 1) w.push(["", "Solo puedes cursar una optativa de Nivel 2.º año en el curso (llevas " + nLvl + ")."]);
     if (nClub > 3) w.push(["", "Estás en " + nClub + " clubes" + (st.team ? " contando el equipo de Mage Tower" : "") + ". El máximo es 3."]);
     if (nJob && hasBeca) w.push(["", "Con beca deportiva no tienes trabajo: la beca lo sustituye. Quita el trabajo o la beca."]);
     if (st.job && !st.turns.length) w.push(["info", "Marca los turnos que harás en " + byId[st.job].n + "."]);
@@ -587,7 +587,7 @@ footer { margin-top: 26px; padding-top: 8px; border-top: 3px double var(--gold);
     st.opt = []; st.club = []; st.team = ""; st.job = ""; st.turns = []; st.beca = false; sync(); toast("Selección borrada.");
   });
   document.getElementById("copy").addEventListener("click", function () {
-    var lines = ["Horario de " + (st.who || "(sin nombre)") + " · Año 0 · primer semestre 4565-4566 AR"];
+    var lines = ["Horario de " + (st.who || "(sin nombre)") + " · Año 0 · curso 4565-4566 AR"];
     sumRows().forEach(function (r) { lines.push("- " + r[0] + ": " + r[1] + " · " + r[2]); });
     var txt = lines.join("\n");
     var done = function () { toast("Horario copiado. Pégalo donde quieras enviarlo."); };
