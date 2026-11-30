@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Evaluación del Año 0</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Alegreya:ital,wght@0,400;0,600;1,400&family=Alegreya+Sans+SC:wght@500;700&display=swap">
+<style>
+/* Layout: registrar's catalogue sheet — crest header, gold-framed required block, then one banded section per college */
+:root {
+  --paper: #f5f6f8; --sheet: #ffffff; --ink: #1c2233; --muted: #5a6275; --rule: #d6d9e2;
+  --gold: #a07a1f; --gold-soft: #f6efdc; --navy: #1f2a4a;
+  --lor: #b23a2e; --pri: #c4452b; --pri2: #2f5fb3; --qua: #2f8a5b; --qua2: #2a6fa8; --sil: #2a2a2a; --sil2: #c9ccd4; --wit: #2b3a2a; --wit2: #5f8f3c; --gen: #6b5a9a;
+  --display: "Cinzel", "Trajan Pro", Georgia, serif;
+  --body: "Alegreya", Georgia, "Times New Roman", serif;
+  --label: "Alegreya Sans SC", "Gill Sans", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #10131c; --sheet: #171b27; --ink: #e8e9ee; --muted: #a2a8b8; --rule: #2c3245;
+  --gold: #d8b25a; --gold-soft: #2a2416; --navy: #0b1020; --sil: #d9dbe2; --wit: #8fb46a; --gen: #a593d6; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --paper: #10131c; --sheet: #171b27; --ink: #e8e9ee; --muted: #a2a8b8; --rule: #2c3245;
+  --gold: #d8b25a; --gold-soft: #2a2416; --navy: #0b1020; --sil: #d9dbe2; --wit: #8fb46a; --gen: #a593d6; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 32px 48px }
+.sheet { max-width: 920px; margin: 0 auto; background: var(--sheet); border: 1px solid var(--rule); padding: clamp(20px, 5vw, 56px) }
+.crest { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; padding-bottom: 24px; border-bottom: 3px double var(--gold) }
+.crest svg { width: 92px; height: auto }
+.eyebrow { font-family: var(--label); letter-spacing: .14em; font-size: 14px; color: var(--gold); margin: 0 }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(26px, 5vw, 42px); line-height: 1.1; margin: 4px 0 6px; text-wrap: balance; letter-spacing: .02em }
+.subtitle { margin: 0; color: var(--muted); font-style: italic }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 20px 0 0; padding: 0; list-style: none; font-family: var(--label); font-size: 15px; letter-spacing: .04em; color: var(--muted) }
+.meta b { color: var(--ink); font-weight: 700 }
+.notice { margin: 28px 0 0; padding: 16px 20px; border-left: 4px solid var(--navy); background: color-mix(in srgb, var(--navy) 6%, transparent) }
+.notice p { margin: 0 }
+.notice p + p { margin-top: 6px }
+h2 { font-family: var(--display); font-size: 22px; letter-spacing: .06em; margin: 44px 0 4px; text-wrap: balance }
+.section-lead { margin: 0 0 18px; color: var(--muted) }
+.required { border: 2px solid var(--gold); background: var(--gold-soft); padding: 8px 20px 4px; position: relative }
+.stamp { position: absolute; top: -14px; right: 18px; background: var(--gold); color: var(--sheet); font-family: var(--label); font-weight: 700; letter-spacing: .16em; font-size: 13px; padding: 4px 12px }
+.course { display: grid; grid-template-columns: 92px 1fr; gap: 18px; padding: 18px 0; border-bottom: 1px solid var(--rule) }
+.list .course:last-child, .required .course:last-child { border-bottom: 0 }
+.code { font-family: var(--label); font-weight: 700; letter-spacing: .08em; font-size: 15px; color: var(--muted); padding-top: 3px; font-variant-numeric: tabular-nums }
+.req .code { color: var(--gold) }
+.course .body { min-width: 0 }
+h4 { font-family: var(--body); font-weight: 600; font-size: 20px; line-height: 1.25; margin: 0 0 4px; text-wrap: balance }
+.desc { margin: 0 0 10px; max-width: 62ch }
+dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 20px; margin: 0 }
+dl div { min-width: 0 }
+dt { font-family: var(--label); font-size: 13px; letter-spacing: .12em; color: var(--muted) }
+dd { margin: 0; font-size: 15.5px }
+.college { margin-top: 30px; break-inside: auto }
+.col-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding-bottom: 8px; border-bottom: 2px solid var(--accent) }
+.col-head h3 { font-family: var(--display); font-size: 20px; margin: 0; letter-spacing: .05em; color: var(--accent) }
+.col-sub { font-style: italic; color: var(--muted) }
+.swatch { width: 22px; height: 14px; align-self: center; background: linear-gradient(90deg, var(--accent) 50%, var(--accent2) 50%) }
+.c-gen { --accent: var(--gen); --accent2: var(--gold) }
+.c-lor { --accent: var(--lor); --accent2: var(--sil2) }
+.c-pri { --accent: var(--pri); --accent2: var(--pri2) }
+.c-qua { --accent: var(--qua); --accent2: var(--qua2) }
+.c-sil { --accent: var(--sil); --accent2: var(--sil2) }
+.c-wit { --accent: var(--wit); --accent2: var(--wit2) }
+footer { margin-top: 44px; padding-top: 16px; border-top: 3px double var(--gold); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 15px }
+.sig { font-family: var(--display); color: var(--ink) }
+.mates { grid-column: 1 / -1 }
+.lvl { display: inline-block; vertical-align: middle; margin-left: 8px; padding: 1px 8px 0; border: 1px solid var(--accent, var(--gold)); color: var(--accent, var(--gold)); font-family: var(--label); font-size: 12px; font-weight: 700; letter-spacing: .1em; white-space: nowrap }
+@media (max-width: 640px) {
+  .crest { grid-template-columns: 1fr; justify-items: start }
+  .course { grid-template-columns: 1fr; gap: 4px }
+  dl { grid-template-columns: 1fr }
+}
+@media print {
+  body { background: #fff; padding: 0 }
+  .sheet { border: 0; max-width: none }
+  .course { break-inside: avoid }
+  .college > .col-head { break-after: avoid }
+}
+
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 26px }
+.step { border: 1px solid var(--rule); border-top: 4px solid var(--gold); padding: 14px 16px; min-width: 0 }
+.step .n { font-family: var(--label); letter-spacing: .12em; font-size: 13px; color: var(--gold) }
+.step h3 { font-family: var(--display); font-size: 18px; margin: 2px 0 6px; letter-spacing: .03em }
+.step p { margin: 0; font-size: 16px }
+.dice { font-family: var(--label); font-weight: 700; letter-spacing: .04em; white-space: nowrap }
+.tw { overflow-x: auto; margin-top: 8px }
+table.t { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 16px }
+.t th { font-family: var(--label); letter-spacing: .08em; font-weight: 500; font-size: 13px; color: var(--muted); text-align: left; padding: 6px 8px; border-bottom: 2px solid var(--ink) }
+.t td { border-bottom: 1px solid var(--rule); padding: 8px; vertical-align: top }
+.t td.cd { font-family: var(--display); font-weight: 700; font-size: 18px; font-variant-numeric: tabular-nums; white-space: nowrap }
+.rules { margin: 0; padding-left: 22px; display: grid; gap: 8px; max-width: 70ch }
+.box { border: 1px solid var(--rule); padding: 16px 20px; margin-top: 10px }
+.ex { border-left: 4px solid var(--navy); background: color-mix(in srgb, var(--navy) 6%, transparent); padding: 12px 18px; margin-top: 16px; max-width: 70ch }
+.ex p { margin: 0 } .ex p + p { margin-top: 6px }
+/* hoja de seguimiento */
+.trk-add { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0 }
+.trk-add select, .trk-add button, .tc button, .tc select { font: inherit; font-size: 15px }
+.trk-add select { padding: 6px 8px; border: 1px solid var(--rule); background: var(--sheet); color: var(--ink); min-width: 0; max-width: 100% }
+.btn { appearance: none; border: 1px solid var(--navy); background: var(--navy); color: #fff; font-family: var(--label); letter-spacing: .06em; padding: 7px 14px; cursor: pointer }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--rule) }
+.btn:focus-visible, .pp:focus-visible, select:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px }
+.cards { display: grid; gap: 12px }
+.tc { border: 1px solid var(--rule); padding: 14px 16px; display: grid; gap: 10px; min-width: 0 }
+.tc-h { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; justify-content: space-between }
+.tc-h b { font-size: 18px } .tc-h .code { font-family: var(--label); font-weight: 700; letter-spacing: .06em; color: var(--muted) }
+.tc-h .lv { font-family: var(--label); font-size: 14px; color: var(--muted) }
+.pps { display: flex; flex-wrap: wrap; gap: 10px; align-items: center }
+.grp { display: flex; gap: 4px; padding-right: 10px; border-right: 1px dashed var(--rule) }
+.grp:last-of-type { border-right: 0 }
+.pp { width: 28px; height: 28px; border: 1.5px solid var(--ink); background: var(--sheet); cursor: pointer; padding: 0; border-radius: 50% }
+.pp[aria-pressed="true"] { background: var(--gold); border-color: var(--gold) }
+.bonus { font-family: var(--display); font-weight: 700; font-size: 20px; min-width: 3ch }
+.row { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: 15.5px }
+.row label { display: inline-flex; gap: 6px; align-items: center }
+.cnt { display: inline-flex; align-items: center; border: 1px solid var(--rule) }
+.cnt button { appearance: none; border: 0; background: var(--sheet); color: var(--ink); width: 30px; height: 30px; cursor: pointer; font-size: 18px }
+.cnt output { min-width: 28px; text-align: center; font-family: var(--label); font-weight: 700 }
+.muted { color: var(--muted) }
+.print-only { display: none }
+@media (max-width: 640px) { .steps { grid-template-columns: 1fr } }
+@media print {
+  .no-print { display: none !important } .print-only { display: block }
+  .step, .box, .tc { break-inside: avoid }
+}
+</style>
+</head><body>
+<main class="sheet">
+  <header class="crest">
+    <svg viewBox="0 0 100 110" role="img" aria-label="Escudo de Strixhaven">
+      <path d="M50 4 L92 18 V54 C92 80 72 98 50 106 C28 98 8 80 8 54 V18 Z" fill="var(--navy)" stroke="var(--gold)" stroke-width="3"/>
+      <path d="M50 22 C38 22 30 32 30 44 C30 58 40 66 50 76 C60 66 70 58 70 44 C70 32 62 22 50 22 Z" fill="none" stroke="var(--gold)" stroke-width="2.5"/>
+      <circle cx="42" cy="44" r="6" fill="var(--gold)"/><circle cx="58" cy="44" r="6" fill="var(--gold)"/>
+      <circle cx="42" cy="44" r="2.4" fill="var(--navy)"/><circle cx="58" cy="44" r="2.4" fill="var(--navy)"/>
+      <path d="M47 52 L50 58 L53 52 Z" fill="var(--gold)"/>
+      <path d="M30 30 L22 18 M70 30 L78 18" stroke="var(--gold)" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M24 86 Q50 74 76 86" fill="none" stroke="var(--gold)" stroke-width="2"/>
+    </svg>
+    <div>
+      <p class="eyebrow">Universidad de Strixhaven · Oficina de Registro Académico</p>
+      <h1>Evaluación del Año 0</h1>
+      <p class="subtitle">Cómo se te evalúa en cada curso · curso 4565–4566 AR</p>
+    </div>
+  </header>
+
+  <div class="notice">
+    <p>En cada curso, el trabajo de cada decena te prepara para el examen final. Las tareas, los quizzes y los laboratorios son <b>pruebas menores</b>: se tiran con 2d6 y cada una que sale bien te da un <b>Punto de Preparación</b>. Cuantos más puntos llevas al final, más fácil lo tienes.</p>
+  </div>
+
+  <div class="steps">
+    <section class="step"><span class="n">Cada decena</span><h3>Pruebas menores</h3><p>Una por curso, al entregar el dracones. <span class="dice">2d6</span> contra una CD baja, sin sumar nada.</p></section>
+    <section class="step"><span class="n">Lo que ganas</span><h3>Puntos de Preparación</h3><p>Cada éxito es 1 PP. Cada <b>3 PP</b> te dan <b>+1</b> en el examen final, hasta +3.</p></section>
+    <section class="step"><span class="n">Enero y junio</span><h3>Examen final</h3><p><span class="dice">1d20</span> + tu habilidad + tus PP. Si apruebas, ganas Student Dice.</p></section>
+  </div>
+
+  <h2>La dificultad de cada curso</h2>
+  <p class="section-lead">Depende del nivel del curso, no del colegio.</p>
+  <div class="tw"><table class="t"><thead><tr><th>Nivel</th><th>Cursos</th><th>Pruebas menores (2d6)</th><th>Examen final (d20)</th></tr></thead><tbody><tr><td>Año 0</td><td>Estudios Generales (todas las GEN, también las obligatorias)</td><td class="cd">3</td><td class="cd">12</td></tr><tr><td>Año 1</td><td>Optativas de colegio, que se dan con los de 1.º (también las clases 101)</td><td class="cd">5</td><td class="cd">15</td></tr><tr><td>Nivel 2.º año</td><td>Las optativas marcadas «Nivel 2.º año» en el catálogo</td><td class="cd">7</td><td class="cd">17</td></tr></tbody></table></div>
+
+  <h2>Pruebas menores</h2>
+  <p class="section-lead">Tareas, quizzes y laboratorios. Una por curso y decena.</p>
+  <div class="box"><ol class="rules">
+    <li>Cada curso tiene tres <b>habilidades asociadas</b>. En cada prueba, el DM te dice cuál usa.</li>
+    <li>Tiras <span class="dice">2d6</span> y <b>no sumas ningún modificador</b>. Si igualas o superas la CD del curso, es un éxito.</li>
+    <li>Si eres <b>competente</b> en esa habilidad, tiras <span class="dice">3d6</span> y te quedas con los <b>2 mejores</b>.</li>
+    <li>Puedes sumar un <b>Student Die</b> (d4) si vale para esa habilidad. Se tira después de los dados y antes de saber el resultado.</li>
+    <li><b>Éxito:</b> ganas 1 Punto de Preparación (PP) en ese curso.</li>
+    <li><b>Doble 6:</b> ganas 2 PP. <b>Doble 1:</b> pierdes 1 PP o pasa algo que el DM decide.</li>
+    <li><b>En racha:</b> si superas la CD por 4 o más, en la siguiente prueba menor de ese curso tiras un d6 más (y te sigues quedando con los 2 mejores).</li>
+    <li><b>Atrasado:</b> si fallas, la siguiente prueba menor de ese curso lleva −1. Si vas a las horas de despacho del profesor (el jueves), el −1 desaparece.</li>
+    <li>Los <b>parciales</b> (29 y 30 de noviembre y de marzo) cuentan como una prueba menor doble: dos tiradas, cada una con una habilidad distinta.</li>
+  </ol></div>
+
+  <h2>Examen final</h2>
+  <p class="section-lead">Finales del primer semestre (29 y 30 de enero) y del curso (29 y 30 de junio).</p>
+  <div class="box"><ol class="rules">
+    <li><b>Estudio, la víspera.</b> Una prueba con la habilidad que quieras, explicando cómo estudias. Si sale bien, ganas <b>1 repetición</b> para el examen. Si pasas la noche en vela son 2 repeticiones, pero llegas al examen con 1 nivel de agotamiento. Si estudias en grupo, tienes ventaja en esta prueba.</li>
+    <li><b>El examen</b> son dos pruebas, cada una con una habilidad del curso: <span class="dice">1d20</span> + <b>tu modificador de la habilidad</b> (con tu competencia, si la tienes) <b>+ el bonus de tus PP + un Student Die</b> si vale para esa habilidad. Una repetición vuelve a tirar el d20.</li>
+    <li><b>Bonus de PP:</b> 3 PP = +1, 6 PP = +2, 9 PP o más = +3, a las dos pruebas del examen.</li>
+    <li><b>Resultado.</b> Ninguna prueba superada: <b>suspenso</b>, con tutorías y sin clubes ni trabajo hasta que apruebes otro examen. Una: <b>aprobado</b> y 1 Student Die. Las dos: <b>sobresaliente</b> y 2 Student Dice. Los Student Dice del examen valen para sus dos habilidades, se recuperan con un Long Rest y se pierden al acabar el curso.</li>
+    <li>Tras el final, los PP de ese curso <b>vuelven a cero</b> y empiezas a acumular para el siguiente.</li>
+    <li>Algunos profesores ponen <b>exámenes especiales</b> durante el curso y los anuncian con tiempo. Se hacen con d20, como un final, pero no gastan tus PP.</li>
+  </ol>
+  <div class="ex">
+    <p><b>Ejemplo.</b> En Fisiologías Mágicas (Año 0, CD 3), Fern tira 2d6 en la tarea de la decena y saca 4 y 2: éxito, 1 PP. En la siguiente saca 6 y 6: 2 PP más. Al llegar a enero lleva 7 PP, así que suma +2 a las dos pruebas del final.</p>
+    <p>En una optativa de colegio (Año 1, CD 5) en la que es competente, tira 3d6, saca 1, 5 y 4 y se queda con 5 y 4: total 9, supera la CD por 4. Gana 1 PP y la próxima vez tira 4d6.</p>
+  </div></div>
+
+  <h2>Mi hoja de seguimiento</h2>
+  <p class="section-lead no-print">Añade tus cursos y marca tus PP. Se guarda en este navegador.</p>
+  <div class="no-print">
+    <div class="trk-add"><label for="trk-sel" class="muted">Curso</label><select id="trk-sel"></select><button class="btn" id="trk-add" type="button">Añadir</button></div>
+    <div class="cards" id="trk"></div>
+    <p class="muted" id="trk-warn" hidden>Este navegador no deja guardar: anota tus PP en papel.</p>
+  </div>
+  <div class="print-only">
+    <div class="tw"><table class="t"><thead><tr><th>Curso</th><th>CD</th><th>Puntos de Preparación</th><th>Siguiente prueba</th><th>Student Dice</th></tr></thead><tbody><tr><td>&nbsp;</td><td></td><td>○○○ ○○○ ○○○</td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td>○○○ ○○○ ○○○</td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td>○○○ ○○○ ○○○</td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td>○○○ ○○○ ○○○</td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td>○○○ ○○○ ○○○</td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td>○○○ ○○○ ○○○</td><td></td><td></td></tr></tbody></table></div>
+  </div>
+
+  <footer>
+    <span>Reglas confirmadas por el DM. Si alguna duda no está aquí, pregunta en la mesa.</span>
+    <span class="sig">Oficina de Registro · Biblioplex</span>
+  </footer>
+</main>
+<script>
+(function(){
+  var C = [{"code": "GEN 101", "name": "Fisiologías Mágicas", "lv": ["Año 0", 3, 12]}, {"code": "GEN 102", "name": "Auras Mágicas Básicas", "lv": ["Año 0", 3, 12]}, {"code": "GEN 103", "name": "Hablar el Mismo Idioma: Notación Mágica", "lv": ["Año 0", 3, 12]}, {"code": "GEN 110", "name": "Llama del Conocimiento: Lecciones de los Fundadores", "lv": ["Año 0", 3, 12]}, {"code": "GEN 115", "name": "Libros que Muerden: Ecología de la Biblioplex", "lv": ["Año 0", 3, 12]}, {"code": "GEN 120", "name": "Cuidado y Alimentación de Mascotas de Colegio", "lv": ["Año 0", 3, 12]}, {"code": "GEN 125", "name": "Bajo Llave: Proteger lo que está tras Puertas Cerradas", "lv": ["Año 0", 3, 12]}, {"code": "LOR 101", "name": "Introducción a la Arqueomancia", "lv": ["Año 1", 5, 15]}, {"code": "LOR 105", "name": "Cartografía de lo que Ya No Existe", "lv": ["Año 1", 5, 15]}, {"code": "LOR 110", "name": "Retrospectiva: Artefactos Arcanos Históricos", "lv": ["Año 1", 5, 15]}, {"code": "LOR 115", "name": "Lo Viejo Vuelve a Ser Nuevo: Preservación Arqueológica", "lv": ["Año 1", 5, 15]}, {"code": "LOR 120", "name": "Caer en la Ruina: Explorar Sitios Históricos", "lv": ["Nivel 2.º año", 7, 17]}, {"code": "LOR 125", "name": "¡Apúntalo!: Registro Histórico Completo", "lv": ["Año 1", 5, 15]}, {"code": "PRI 101", "name": "Historia de la Magia y el Arte", "lv": ["Año 1", 5, 15]}, {"code": "PRI 110", "name": "Jugar con Fuego: Fuego en Actuaciones Apasionadas", "lv": ["Nivel 2.º año", 7, 17]}, {"code": "PRI 115", "name": "Ojo de la Tormenta: Fundamentos del Arte Tempestuoso", "lv": ["Año 1", 5, 15]}, {"code": "PRI 120", "name": "Colores al Vuelo: Introducción a la Opusmancia", "lv": ["Año 1", 5, 15]}, {"code": "PRI 125", "name": "El Arte de la Guerra: Combate y Danza", "lv": ["Año 1", 5, 15]}, {"code": "PRI 130", "name": "Escultura Elemental en Vivo", "lv": ["Año 1", 5, 15]}, {"code": "QUA 101", "name": "Magia Computacional Inicial", "lv": ["Año 1", 5, 15]}, {"code": "QUA 110", "name": "Aves de un Mismo Plumaje: Patrones Naturales", "lv": ["Año 1", 5, 15]}, {"code": "QUA 115", "name": "Repetición, Repetición, Repetición: Formas y Fractales", "lv": ["Año 1", 5, 15]}, {"code": "QUA 120", "name": "Dolores de Crecimiento: Números Grandes, Heridas Grandes", "lv": ["Nivel 2.º año", 7, 17]}, {"code": "QUA 125", "name": "No Odies, Cultiva: Aumento para Principiantes", "lv": ["Año 1", 5, 15]}, {"code": "QUA 130", "name": "Probabilidad Aplicada al Mage Tower", "lv": ["Año 1", 5, 15]}, {"code": "SIL 101", "name": "Inkomancia Inicial", "lv": ["Año 1", 5, 15]}, {"code": "SIL 105", "name": "Etiqueta del Duelo Mágico", "lv": ["Año 1", 5, 15]}, {"code": "SIL 110", "name": "Poesía Slam: Insultos Mágicos Devastadores", "lv": ["Año 1", 5, 15]}, {"code": "SIL 115", "name": "Palabras Cortantes: Convertir Palabras en Armas", "lv": ["Nivel 2.º año", 7, 17]}, {"code": "SIL 120", "name": "Una Palabra Amable: La Magia de los Cumplidos", "lv": ["Año 1", 5, 15]}, {"code": "SIL 125", "name": "Don de Palabra: Técnicas de Oratoria", "lv": ["Año 1", 5, 15]}, {"code": "SIL 130", "name": "Tinta que Recuerda: Caligrafía Secreta", "lv": ["Año 1", 5, 15]}, {"code": "WIT 101", "name": "Arcano-botánica para Principiantes", "lv": ["Año 1", 5, 15]}, {"code": "WIT 110", "name": "C.U.R.A.: Calmar, Hablar, Evaluar, Sanar", "lv": ["Año 1", 5, 15]}, {"code": "WIT 115", "name": "Empantanarse: Principios de Invocación de Espíritus", "lv": ["Año 1", 5, 15]}, {"code": "WIT 120", "name": "Una Espina Clavada: Componentes Mal Identificados", "lv": ["Año 1", 5, 15]}, {"code": "WIT 125", "name": "Arrancar la Mala Hierba: Introducción a la Magia de Plaga", "lv": ["Nivel 2.º año", 7, 17]}, {"code": "WIT 130", "name": "Pociones de Medianoche: Brebajes para Época de Exámenes", "lv": ["Año 1", 5, 15]}];
+  var REQ = ["GEN 101", "GEN 102", "GEN 103"];
+  var KEY = "strix-evaluacion-v1", st = null, ok = true;
+  try { st = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (x) { ok = false; }
+  if (!st || !st.list) st = { list: REQ.map(function(c){ return { code: c, pp: 0, next: "n", dice: 0 }; }) };
+  function save(){ if (!ok) return; try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (x) { ok = false; document.getElementById("trk-warn").hidden = false; } }
+  if (!ok) document.getElementById("trk-warn").hidden = false;
+  var byCode = {}; C.forEach(function(c){ byCode[c.code] = c; });
+  var sel = document.getElementById("trk-sel"), host = document.getElementById("trk");
+  function fillSel(){
+    sel.innerHTML = "";
+    C.forEach(function(c){ if (st.list.some(function(x){ return x.code === c.code; })) return;
+      var o = document.createElement("option"); o.value = c.code; o.textContent = c.code + " · " + c.name; sel.appendChild(o); });
+    document.getElementById("trk-add").disabled = !sel.options.length;
+  }
+  function el(t, cls, txt){ var x = document.createElement(t); if (cls) x.className = cls; if (txt != null) x.textContent = txt; return x; }
+  function render(){
+    host.innerHTML = "";
+    st.list.forEach(function(it, i){
+      var c = byCode[it.code]; if (!c) return;
+      var card = el("section", "tc"), h = el("div", "tc-h");
+      var left = el("div"); left.appendChild(el("span", "code", c.code + " ")); left.appendChild(el("b", "", c.name));
+      h.appendChild(left); h.appendChild(el("span", "lv", c.lv[0] + " · pruebas CD " + c.lv[1] + " · final CD " + c.lv[2]));
+      card.appendChild(h);
+      var pps = el("div", "pps");
+      for (var g = 0; g < 3; g++) {
+        var grp = el("div", "grp");
+        for (var k = 0; k < 3; k++) { (function(n){
+          var b = el("button", "pp"); b.type = "button"; b.setAttribute("aria-pressed", n < it.pp ? "true" : "false");
+          b.setAttribute("aria-label", "Punto de Preparación " + (n + 1));
+          b.onclick = function(){ it.pp = (it.pp === n + 1) ? n : n + 1; save(); render(); };
+          grp.appendChild(b); })(g * 3 + k); }
+        pps.appendChild(grp);
+      }
+      var bonus = Math.min(3, Math.floor(it.pp / 3));
+      pps.appendChild(el("span", "bonus", "+" + bonus)); pps.appendChild(el("span", "muted", it.pp + " PP · bonus en el final"));
+      card.appendChild(pps);
+      var row = el("div", "row");
+      var lab = el("label", "", "Siguiente prueba "); var s2 = document.createElement("select");
+      [["n","normal"],["r","en racha: +1d6"],["a","atrasado: −1"]].forEach(function(o){ var op = document.createElement("option"); op.value = o[0]; op.textContent = o[1]; if (it.next === o[0]) op.selected = true; s2.appendChild(op); });
+      s2.onchange = function(){ it.next = s2.value; save(); }; lab.appendChild(s2); row.appendChild(lab);
+      var dl = el("span", "", "Student Dice de este curso "); var cnt = el("span", "cnt");
+      var m = el("button", "", "−"), out = el("output", "", String(it.dice)), p = el("button", "", "+");
+      m.type = p.type = "button"; m.setAttribute("aria-label", "Quitar un Student Die"); p.setAttribute("aria-label", "Añadir un Student Die");
+      m.onclick = function(){ it.dice = Math.max(0, it.dice - 1); save(); render(); }; p.onclick = function(){ it.dice = Math.min(9, it.dice + 1); save(); render(); };
+      cnt.appendChild(m); cnt.appendChild(out); cnt.appendChild(p); dl.appendChild(cnt); row.appendChild(dl);
+      var reset = el("button", "btn ghost", "Después del final: PP a 0"); reset.type = "button";
+      reset.onclick = function(){ it.pp = 0; it.next = "n"; save(); render(); }; row.appendChild(reset);
+      if (REQ.indexOf(it.code) < 0) { var rm = el("button", "btn ghost", "Quitar curso"); rm.type = "button";
+        rm.onclick = function(){ st.list.splice(i, 1); save(); render(); }; row.appendChild(rm); }
+      card.appendChild(row); host.appendChild(card);
+    });
+    fillSel();
+  }
+  document.getElementById("trk-add").onclick = function(){ if (!sel.value) return; st.list.push({ code: sel.value, pp: 0, next: "n", dice: 0 }); save(); render(); };
+  render();
+})();
+</script>
+</body></html>
