@@ -11,6 +11,7 @@ e = html.escape
 
 FECHA = "30 de noviembre de 2026"
 NEWS = [
+    ("30 nov.", "Evaluación: cada curso tiene dos skills principales (con proficiency, 3d6 y te quedas los 2 mejores) y alguna de apoyo (con proficiency, +1)."),
     ("30 nov.", "Nuevos Mapas de los Colegios (en Mapas): los cinco campus lugar por lugar, con dónde se da cada clase del Año 0 y quién lleva cada colegio. Dos clases de Silverquill y el Strixhaven Star pasan al campus de Silverquill."),
     ("30 nov.", "Tu horario y tu calendario ya marcan los laboratorios, la entrega de cada dracones y los parciales y finales de los dos semestres."),
     ("30 nov.", "Calendario: ya salen las fiestas y los feriados de Heavenfell (Altacosecha, Día de la Carta, Pleno Invierno…). En Orrithia, solo las fechas que conoce todo el mundo."),
