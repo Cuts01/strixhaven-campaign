@@ -67,11 +67,25 @@
     "notes": ""
    },
    {
+    "id": "ev-entrega-s1",
+    "week": 1,
+    "day": 8,
+    "title": "Laboratorios y entrega de la decena (prueba menor de cada curso)",
+    "notes": "Jueves: estudio y horas de despacho (quitan el −1 de una prueba fallada). Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor de 2d6 por curso."
+   },
+   {
     "id": "ev-hf-feria-de-otono-de-everhold",
     "week": 1,
     "day": 9,
     "title": "Feria de Otoño de Everhold (19 y 20 de septiembre)",
     "notes": "Dónde: Everhold. La gran feria del noreste, organizada por los Everhart del Vado, la rama que abastece a la universidad: grano, vino nuevo, lana y caballos. Es el primer fin de semana en que muchos alumnos bajan a la ciudad."
+   },
+   {
+    "id": "ev-entrega-s2",
+    "week": 2,
+    "day": 8,
+    "title": "Laboratorios y entrega de la decena (prueba menor de cada curso)",
+    "notes": "Jueves: estudio y horas de despacho (quitan el −1 de una prueba fallada). Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor de 2d6 por curso."
    },
    {
     "id": "ev-fiesta-altacosecha",
@@ -95,11 +109,46 @@
     "notes": ""
    },
    {
+    "id": "ev-entrega-s3",
+    "week": 3,
+    "day": 8,
+    "title": "Laboratorios y entrega de la decena (prueba menor de cada curso)",
+    "notes": "Jueves: estudio y horas de despacho (quitan el −1 de una prueba fallada). Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor de 2d6 por curso."
+   },
+   {
+    "id": "ev-entrega-s4",
+    "week": 4,
+    "day": 8,
+    "title": "Laboratorios y entrega de la decena (prueba menor de cada curso)",
+    "notes": "Jueves: estudio y horas de despacho (quitan el −1 de una prueba fallada). Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor de 2d6 por curso."
+   },
+   {
+    "id": "ev-descanso-otono",
+    "week": 5,
+    "day": 6,
+    "title": "Descanso de otoño (26 al 30 de octubre)",
+    "notes": ""
+   },
+   {
+    "id": "ev-entrega-s5",
+    "week": 5,
+    "day": 8,
+    "title": "Laboratorios y entrega de la decena (prueba menor de cada curso)",
+    "notes": "Jueves: estudio y horas de despacho (quitan el −1 de una prueba fallada). Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor de 2d6 por curso."
+   },
+   {
     "id": "ev-fiesta-fiesta-de-la-luna",
     "week": 5,
     "day": 10,
     "title": "✦ Fiesta de la Luna: fiesta sin clase",
     "notes": "Fiesta de la Luna es un día suelto entre el domingo 30 de octubre y el lunes 1 de noviembre: no pertenece a ningún mes ni decena, y no hay clase. Dónde: Todo Heavenfell. La noche de los muertos. Se ponen velas en las ventanas para guiar a los difuntos, se visitan los cementerios y se cena con un plato vacío en la mesa. En Highcrown, la Catedral de la Aurora lee los nombres de los nobles fallecidos ese año."
+   },
+   {
+    "id": "ev-entrega-s6",
+    "week": 6,
+    "day": 8,
+    "title": "Laboratorios y entrega de la decena (prueba menor de cada curso)",
+    "notes": "Jueves: estudio y horas de despacho (quitan el −1 de una prueba fallada). Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor de 2d6 por curso."
    },
    {
     "id": "ev-hf-dia-de-la-carta",
@@ -109,11 +158,25 @@
     "notes": "Dónde: Highcrown · Salón del Consejo y Archivo Real. Aniversario de la Carta de Fueros que da a Strixhaven su gobierno propio. Una delegación de la universidad lleva al Archivo Real una copia renovada del texto, y la Guardia Real y la Guardia Dragón forman juntas en la puerta, sin mirarse."
    },
    {
+    "id": "ev-entrega-s7",
+    "week": 7,
+    "day": 8,
+    "title": "Laboratorios y entrega de la decena (prueba menor de cada curso)",
+    "notes": "Jueves: estudio y horas de despacho (quitan el −1 de una prueba fallada). Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor de 2d6 por curso."
+   },
+   {
+    "id": "ev-entrega-s8",
+    "week": 8,
+    "day": 8,
+    "title": "Laboratorios y entrega de la decena (prueba menor de cada curso)",
+    "notes": "Jueves: estudio y horas de despacho (quitan el −1 de una prueba fallada). Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor de 2d6 por curso. Esta decena hay parciales el sábado y el domingo."
+   },
+   {
     "id": "ev-fin-semestre",
     "week": 8,
     "day": 9,
     "title": "Parciales del primer semestre (sábado 29 y domingo 30 de noviembre)",
-    "notes": ""
+    "notes": "Cuentan como una prueba menor doble: dos tiradas de 2d6."
    },
    {
     "id": "ev-vacaciones-invierno",
@@ -151,11 +214,46 @@
     "notes": "Dónde: Highcrown · Palacio de la Corona Alta. Comienza 4566 AR. Los señores del reino, o sus herederos, renuevan su juramento de lealtad ante el Rey. Por orden de rango: primero los Ashborne, luego los duques."
    },
    {
+    "id": "ev-entrega-s12",
+    "week": 12,
+    "day": 8,
+    "title": "Laboratorios y entrega de la decena (prueba menor de cada curso)",
+    "notes": "Jueves: estudio y horas de despacho (quitan el −1 de una prueba fallada). Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor de 2d6 por curso."
+   },
+   {
+    "id": "ev-entrega-s13",
+    "week": 13,
+    "day": 8,
+    "title": "Laboratorios y entrega de la decena (prueba menor de cada curso)",
+    "notes": "Jueves: estudio y horas de despacho (quitan el −1 de una prueba fallada). Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor de 2d6 por curso."
+   },
+   {
+    "id": "ev-entrega-s14",
+    "week": 14,
+    "day": 8,
+    "title": "Laboratorios y entrega de la decena (prueba menor de cada curso)",
+    "notes": "Jueves: estudio y horas de despacho (quitan el −1 de una prueba fallada). Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor de 2d6 por curso. Esta decena hay exámenes finales el sábado y el domingo."
+   },
+   {
     "id": "ev-finales-s1",
     "week": 14,
     "day": 9,
     "title": "Finales del primer semestre (sábado 29 y domingo 30 de enero)",
+    "notes": "1d20 + skill + bonus de Puntos de Preparación. Detalle en la hoja de Evaluación."
+   },
+   {
+    "id": "ev-inicio-s2",
+    "week": 15,
+    "day": 1,
+    "title": "Empieza el segundo semestre, con las mismas optativas y clubes",
     "notes": ""
+   },
+   {
+    "id": "ev-entrega-s15",
+    "week": 15,
+    "day": 8,
+    "title": "Laboratorios y entrega de la decena (prueba menor de cada curso)",
+    "notes": "Jueves: estudio y horas de despacho (quitan el −1 de una prueba fallada). Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor de 2d6 por curso."
    },
    {
     "id": "ev-hf-cumpleanos-del-rey",
@@ -165,11 +263,60 @@
     "notes": "Dónde: Highcrown. Desfile de la Guardia Real, campanas en todas las iglesias y pan y vino gratis en las plazas. En palacio, una cena para la corte."
    },
    {
+    "id": "ev-descanso-invierno",
+    "week": 16,
+    "day": 6,
+    "title": "Descanso de invierno (16 al 20 de febrero)",
+    "notes": ""
+   },
+   {
+    "id": "ev-entrega-s16",
+    "week": 16,
+    "day": 8,
+    "title": "Laboratorios y entrega de la decena (prueba menor de cada curso)",
+    "notes": "Jueves: estudio y horas de despacho (quitan el −1 de una prueba fallada). Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor de 2d6 por curso."
+   },
+   {
+    "id": "ev-entrega-s17",
+    "week": 17,
+    "day": 8,
+    "title": "Laboratorios y entrega de la decena (prueba menor de cada curso)",
+    "notes": "Jueves: estudio y horas de despacho (quitan el −1 de una prueba fallada). Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor de 2d6 por curso."
+   },
+   {
+    "id": "ev-entrega-s18",
+    "week": 18,
+    "day": 8,
+    "title": "Laboratorios y entrega de la decena (prueba menor de cada curso)",
+    "notes": "Jueves: estudio y horas de despacho (quitan el −1 de una prueba fallada). Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor de 2d6 por curso."
+   },
+   {
     "id": "ev-hf-consejo-de-primavera-de-la-corona",
     "week": 19,
     "day": 5,
     "title": "Consejo de Primavera de la Corona (15 al 19 de marzo)",
     "notes": "Dónde: Highcrown · Salón del Consejo. Segunda sesión del Consejo. Se deciden las obras de caminos y puentes del año y los permisos de los gremios. Este año se habla del deshielo y de las crecidas del gran río."
+   },
+   {
+    "id": "ev-entrega-s19",
+    "week": 19,
+    "day": 8,
+    "title": "Laboratorios y entrega de la decena (prueba menor de cada curso)",
+    "notes": "Jueves: estudio y horas de despacho (quitan el −1 de una prueba fallada). Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor de 2d6 por curso."
+   },
+   {
+    "id": "ev-entrega-s20",
+    "week": 20,
+    "day": 8,
+    "title": "Laboratorios y entrega de la decena (prueba menor de cada curso)",
+    "notes": "Jueves: estudio y horas de despacho (quitan el −1 de una prueba fallada). Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor de 2d6 por curso. Esta decena hay parciales el sábado y el domingo."
+   },
+   {
+    "id": "ev-parciales-s2",
+    "week": 20,
+    "day": 9,
+    "title": "Parciales del segundo semestre (sábado 29 y domingo 30 de marzo)",
+    "notes": "Cuentan como una prueba menor doble: dos tiradas de 2d6."
    },
    {
     "id": "ev-fiesta-hierbaverde",
@@ -179,6 +326,13 @@
     "notes": "Hierbaverde es un día suelto entre el domingo 30 de marzo y el lunes 1 de abril: no pertenece a ningún mes ni decena, y no hay clase. Dónde: Todo Heavenfell · Catedral de la Aurora. La fiesta del equinoccio de primavera. En Highcrown sale de la Catedral la Procesión de las Flores; en el campo se siembra el primer surco y se cuelgan ramas verdes en las puertas."
    },
    {
+    "id": "ev-vacaciones-primavera",
+    "week": 21,
+    "day": 1,
+    "title": "Vacaciones de primavera (Hierbaverde y del 1 al 10 de abril)",
+    "notes": ""
+   },
+   {
     "id": "ev-hf-gran-torneo-de-la-corona",
     "week": 21,
     "day": 2,
@@ -186,11 +340,88 @@
     "notes": "Dónde: Highcrown · Liza Real junto al río. Justas, combate a pie, tiro con arco y un torneo de escuderos para jóvenes nobles. Desde hace años hay una exhibición de magia, y la Guardia Real y la Guardia Dragón discuten cada año quién protege el palco."
    },
    {
+    "id": "ev-vuelta-abril",
+    "week": 22,
+    "day": 1,
+    "title": "Vuelta a clase tras las vacaciones de primavera",
+    "notes": ""
+   },
+   {
     "id": "ev-hf-fiesta-de-las-barcazas",
     "week": 22,
     "day": 8,
     "title": "Fiesta de las Barcazas",
     "notes": "Dónde: Vadoancho. Con el río ya deshelado llegan las primeras barcazas de hierro de Grumlet. El puerto lo celebra con carreras de botes y una feria en los muelles."
+   },
+   {
+    "id": "ev-entrega-s22",
+    "week": 22,
+    "day": 8,
+    "title": "Laboratorios y entrega de la decena (prueba menor de cada curso)",
+    "notes": "Jueves: estudio y horas de despacho (quitan el −1 de una prueba fallada). Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor de 2d6 por curso."
+   },
+   {
+    "id": "ev-entrega-s23",
+    "week": 23,
+    "day": 8,
+    "title": "Laboratorios y entrega de la decena (prueba menor de cada curso)",
+    "notes": "Jueves: estudio y horas de despacho (quitan el −1 de una prueba fallada). Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor de 2d6 por curso."
+   },
+   {
+    "id": "ev-entrega-s24",
+    "week": 24,
+    "day": 8,
+    "title": "Laboratorios y entrega de la decena (prueba menor de cada curso)",
+    "notes": "Jueves: estudio y horas de despacho (quitan el −1 de una prueba fallada). Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor de 2d6 por curso."
+   },
+   {
+    "id": "ev-entrega-s25",
+    "week": 25,
+    "day": 8,
+    "title": "Laboratorios y entrega de la decena (prueba menor de cada curso)",
+    "notes": "Jueves: estudio y horas de despacho (quitan el −1 de una prueba fallada). Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor de 2d6 por curso."
+   },
+   {
+    "id": "ev-descanso-primavera",
+    "week": 26,
+    "day": 6,
+    "title": "Descanso de primavera (26 al 30 de mayo)",
+    "notes": ""
+   },
+   {
+    "id": "ev-entrega-s26",
+    "week": 26,
+    "day": 8,
+    "title": "Laboratorios y entrega de la decena (prueba menor de cada curso)",
+    "notes": "Jueves: estudio y horas de despacho (quitan el −1 de una prueba fallada). Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor de 2d6 por curso."
+   },
+   {
+    "id": "ev-entrega-s27",
+    "week": 27,
+    "day": 8,
+    "title": "Laboratorios y entrega de la decena (prueba menor de cada curso)",
+    "notes": "Jueves: estudio y horas de despacho (quitan el −1 de una prueba fallada). Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor de 2d6 por curso."
+   },
+   {
+    "id": "ev-entrega-s28",
+    "week": 28,
+    "day": 8,
+    "title": "Laboratorios y entrega de la decena (prueba menor de cada curso)",
+    "notes": "Jueves: estudio y horas de despacho (quitan el −1 de una prueba fallada). Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor de 2d6 por curso."
+   },
+   {
+    "id": "ev-entrega-s29",
+    "week": 29,
+    "day": 8,
+    "title": "Laboratorios y entrega de la decena (prueba menor de cada curso)",
+    "notes": "Jueves: estudio y horas de despacho (quitan el −1 de una prueba fallada). Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor de 2d6 por curso. Esta decena hay exámenes finales el sábado y el domingo."
+   },
+   {
+    "id": "ev-finales-s2",
+    "week": 29,
+    "day": 9,
+    "title": "Exámenes finales del curso (sábado 29 y domingo 30 de junio)",
+    "notes": "1d20 + skill + bonus de Puntos de Preparación. Detalle en la hoja de Evaluación."
    },
    {
     "id": "ev-fiesta-pleno-verano",
