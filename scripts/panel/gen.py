@@ -11,6 +11,7 @@ e = html.escape
 
 FECHA = "30 de noviembre de 2026"
 NEWS = [
+    ("30 nov.", "Tu horario y tu calendario ya marcan los laboratorios, la entrega de cada dracones y los parciales y finales de los dos semestres."),
     ("30 nov.", "Nueva hoja de Evaluación (en Horario): pruebas menores con 2d6, Puntos de Preparación y examen final con d20, con tu hoja de seguimiento."),
     ("30 nov.", "Los cursos y los clubes duran todo el año: se eligen una vez, en septiembre. El trabajo se puede dejar cuando quieras."),
     ("30 nov.", "Relaciones: al escribir un nombre salen sugerencias para elegir rápido."),
@@ -97,8 +98,8 @@ def fecha(week, day):
     y = st["year"] + m // 12
     return f"{DAYS[day-1].lower()} {d % 30 + 1} de {MONTHS[m % 12]}" + ("" if y == st["year"] else f" de {y}")
 
-evs = sorted(CAMP["events"], key=lambda x: (x["week"], x["day"]))
-ev_html = "".join(f'<li><time>{e(fecha(x["week"], x["day"]))}</time><span>{e(x["title"])}</span></li>' for x in evs)
+evs = sorted([x for x in CAMP["events"] if not x["id"].startswith("ev-entrega-s")], key=lambda x: (x["week"], x["day"]))
+ev_html = '<li><time>cada dracones</time><span>Laboratorios y entrega de la decena: una prueba menor por curso (los viernes y dracones hay laboratorios)</span></li>' + "".join(f'<li><time>{e(fecha(x["week"], x["day"]))}</time><span>{e(x["title"])}</span></li>' for x in evs)
 guide_html = "".join(
     f'<details class="acc"{" open" if i == 0 else ""}><summary>{e(g["title"])}</summary><div class="acc-b">{paras(g["text"])}</div></details>'
     for i, g in enumerate(CAMP["catalog"]["guide"]))
