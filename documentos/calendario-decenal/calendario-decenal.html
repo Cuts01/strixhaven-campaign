@@ -1,0 +1,208 @@
+<title>Calendario Decenal (alumnos)</title>
+<meta content="cover" name="claude:viewport-fit-sides"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&amp;family=Alegreya:ital,wght@0,400;0,600;1,400&amp;family=Alegreya+Sans+SC:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<style>
+/* Layout: Student Life office programme — same crest sheet as the catalogue and directories; one banded section per day, a coloured seal per activity, DM notes inline */
+:root {
+  --paper: #f5f6f8; --sheet: #ffffff; --ink: #1c2233; --muted: #5a6275; --rule: #d6d9e2;
+  --gold: #a07a1f; --gold-soft: #f6efdc; --navy: #1f2a4a;
+  --lor: #b23a2e; --pri: #c4452b; --pri2: #2f5fb3; --qua: #2f8a5b; --qua2: #2a6fa8; --sil: #2a2a2a; --sil2: #c9ccd4; --wit: #2b3a2a; --wit2: #5f8f3c; --gen: #6b5a9a;
+  --d1: #a07a1f; --d2: #2a6fa8; --d3: #2f8a5b; --d4: #6b5a9a; --d5: #b23a2e; --d6: #1f2a4a;
+  --v0: #2c7a47; --v1: #9a6a0c; --v2: #2f5fb3; --v3: #b3261e;
+  --display: "Cinzel", "Trajan Pro", Georgia, serif;
+  --body: "Alegreya", Georgia, "Times New Roman", serif;
+  --label: "Alegreya Sans SC", "Gill Sans", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #10131c; --sheet: #171b27; --ink: #e8e9ee; --muted: #a2a8b8; --rule: #2c3245;
+  --gold: #d8b25a; --gold-soft: #2a2416; --navy: #0b1020; --sil: #d9dbe2; --wit: #8fb46a; --gen: #a593d6;
+  --d1: #d8b25a; --d2: #6fa8de; --d3: #6cc68b; --d4: #a593d6; --d5: #f07a6c; --d6: #8ea2d8;
+  --v0: #6cc68b; --v1: #e0b44f; --v2: #7fa8f0; --v3: #f2685f; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --paper: #10131c; --sheet: #171b27; --ink: #e8e9ee; --muted: #a2a8b8; --rule: #2c3245;
+  --gold: #d8b25a; --gold-soft: #2a2416; --navy: #0b1020; --sil: #d9dbe2; --wit: #8fb46a; --gen: #a593d6;
+  --d1: #d8b25a; --d2: #6fa8de; --d3: #6cc68b; --d4: #a593d6; --d5: #f07a6c; --d6: #8ea2d8;
+  --v0: #6cc68b; --v1: #e0b44f; --v2: #7fa8f0; --v3: #f2685f; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 32px 48px; margin: 0 }
+.sheet { max-width: 920px; margin: 0 auto; background: var(--sheet); border: 1px solid var(--rule); padding: clamp(20px, 5vw, 56px) }
+.crest { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; padding-bottom: 24px; border-bottom: 3px double var(--gold) }
+.crest svg { width: 92px; height: auto }
+.eyebrow { font-family: var(--label); letter-spacing: .14em; font-size: 14px; color: var(--gold); margin: 0 }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(26px, 5vw, 42px); line-height: 1.1; margin: 4px 0 6px; text-wrap: balance; letter-spacing: .02em }
+.subtitle { margin: 0; color: var(--muted); font-style: italic }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 20px 0 0; padding: 0; list-style: none; font-family: var(--label); font-size: 15px; letter-spacing: .04em; color: var(--muted) }
+.meta b { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums }
+.notice { margin: 28px 0 0; padding: 16px 20px; border-left: 4px solid var(--navy); background: color-mix(in srgb, var(--navy) 6%, transparent) }
+.notice.assume { border-left-color: var(--gold); background: var(--gold-soft) }
+.notice p { margin: 0 }
+.notice p + p, .notice ul + p { margin-top: 8px }
+.notice h3 { font-family: var(--display); font-size: 16px; letter-spacing: .06em; margin: 0 0 6px }
+.notice ul.facts { margin: 6px 0 0 }
+.legend { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px }
+.legend li { display: flex; gap: 10px; align-items: baseline; min-width: 0 }
+.legend .verdict { flex: none }
+h2 { font-family: var(--display); font-size: 22px; letter-spacing: .06em; margin: 44px 0 4px; text-wrap: balance }
+.section-lead { margin: 0 0 6px; color: var(--muted); max-width: 70ch }
+.verdict { display: inline-block; font-family: var(--label); font-weight: 700; letter-spacing: .12em; font-size: 12.5px; padding: 3px 9px; border: 1.5px solid var(--vc); color: var(--vc); background: color-mix(in srgb, var(--vc) 9%, transparent); white-space: nowrap }
+.v0 { --vc: var(--v0) } .v1 { --vc: var(--v1) } .v2 { --vc: var(--v2) } .v3 { --vc: var(--v3) }
+.d-vie { --accent: var(--d1) } .d-sab { --accent: var(--d2) } .d-dom { --accent: var(--d3) } .d-lun { --accent: var(--d4) } .d-mar { --accent: var(--d5) } .d-mie { --accent: var(--d6) }
+.c-lor { --accent: var(--lor); --accent2: var(--sil2) } .c-pri { --accent: var(--pri); --accent2: var(--pri2) } .c-qua { --accent: var(--qua); --accent2: var(--qua2) } .c-sil { --accent: var(--sil); --accent2: var(--sil2) } .c-wit { --accent: var(--wit); --accent2: var(--wit2) }
+
+/* week at a glance */
+.glance { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 16px }
+.gday { border: 1px solid var(--rule); border-top: 4px solid var(--accent); padding: 10px 12px; break-inside: avoid }
+.gday h4 { font-family: var(--display); font-size: 16px; letter-spacing: .05em; color: var(--accent); margin: 0 }
+.gday .gsub { font-family: var(--label); font-size: 13px; letter-spacing: .08em; color: var(--muted); margin: 0 0 6px }
+.gday ol { list-style: none; margin: 0; padding: 0 }
+.gday li { display: grid; grid-template-columns: 9px 1fr; gap: 8px; align-items: baseline; padding: 4px 0; border-bottom: 1px dotted var(--rule); font-size: 15px; line-height: 1.3 }
+.gday li:last-child { border-bottom: 0 }
+.gday .dot { width: 9px; height: 9px; background: var(--vc); border-radius: 50%; transform: translateY(-1px) }
+.gday .t { font-family: var(--label); font-size: 12.5px; letter-spacing: .06em; color: var(--muted); display: block }
+.phase { font-family: var(--label); font-size: 13px; letter-spacing: .14em; color: var(--muted); margin: 18px 0 0 }
+
+/* day sections */
+.day { margin-top: 38px }
+.col-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding-bottom: 8px; border-bottom: 2px solid var(--accent) }
+.col-head h3 { font-family: var(--display); font-size: 20px; margin: 0; letter-spacing: .05em; color: var(--accent) }
+.col-head .dayname { font-family: var(--label); font-weight: 700; font-size: 13px; letter-spacing: .16em; color: var(--sheet); background: var(--accent); padding: 2px 9px; align-self: center }
+.col-sub { font-style: italic; color: var(--muted); flex: 1 1 auto }
+.swatch { width: 22px; height: 14px; align-self: center; background: linear-gradient(90deg, var(--accent) 50%, var(--accent2) 50%) }
+.act { display: grid; grid-template-columns: 118px 1fr; gap: 18px; padding: 18px 0; border-bottom: 1px solid var(--rule) }
+.list .act:last-child { border-bottom: 0 }
+.seal { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding-top: 4px }
+.time { font-family: var(--label); font-weight: 700; font-size: 15px; letter-spacing: .04em; font-variant-numeric: tabular-nums }
+.act .body { min-width: 0 }
+h4 { font-family: var(--body); font-weight: 600; font-size: 20px; line-height: 1.25; margin: 0; text-wrap: balance }
+.role { margin: 0 0 6px; color: var(--muted); font-style: italic }
+.desc { margin: 0 0 10px; max-width: 64ch }
+dl { display: grid; grid-template-columns: 1fr; gap: 6px 20px; margin: 0 }
+dt { font-family: var(--label); font-size: 13px; letter-spacing: .12em; color: var(--muted) }
+dd { margin: 0; font-size: 15.5px }
+.note { margin: 12px 0 0; padding: 6px 12px; border-left: 3px solid var(--vc); background: color-mix(in srgb, var(--vc) 7%, transparent); font-size: 16px; max-width: 64ch }
+.note b { font-family: var(--label); letter-spacing: .06em; font-weight: 700; color: var(--vc) }
+
+/* colleges */
+.rooms { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-top: 16px }
+.room { border: 1px solid var(--rule); border-top: 4px solid var(--accent); padding: 12px 14px; break-inside: avoid }
+.room h4 { font-family: var(--display); font-size: 17px; color: var(--accent); margin: 0; letter-spacing: .05em }
+.room .where { margin: 0 0 8px; color: var(--muted); font-style: italic; font-size: 15px }
+.room p.r { margin: 6px 0 0; font-size: 15.5px }
+.room p.r b { font-family: var(--label); font-size: 13px; letter-spacing: .1em; color: var(--muted); font-weight: 700; display: block }
+
+/* tables */
+table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 15.5px }
+th { text-align: left; font-family: var(--label); font-size: 13px; letter-spacing: .12em; color: var(--muted); font-weight: 700; border-bottom: 2px solid var(--gold); padding: 6px 10px 6px 0 }
+td { border-bottom: 1px solid var(--rule); padding: 7px 10px 7px 0; vertical-align: top }
+td:first-child { font-weight: 600 }
+td.loc { font-family: var(--label); letter-spacing: .06em; color: var(--muted); white-space: nowrap }
+td.num { font-family: var(--label); font-weight: 700; color: var(--gold); width: 2.5em }
+.tablewrap { overflow-x: auto }
+h3.sub { font-family: var(--display); font-size: 17px; letter-spacing: .05em; margin: 26px 0 0 }
+.facts { margin: 12px 0 0; padding-left: 20px }
+.facts li { margin: 6px 0 }
+.src { font-family: var(--label); font-size: 13px; letter-spacing: .08em; color: var(--muted) }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px }
+footer { margin-top: 44px; padding-top: 16px; border-top: 3px double var(--gold); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 15px }
+.sig { font-family: var(--display); color: var(--ink) }
+@media (max-width: 640px) {
+  .crest { grid-template-columns: 1fr; justify-items: start }
+  .act { grid-template-columns: 1fr; gap: 8px }
+  .seal { flex-direction: row; align-items: center }
+  .legend, .glance, .two { grid-template-columns: 1fr }
+}
+@media print {
+  body { background: #fff; padding: 0 }
+  .sheet { border: 0; max-width: none }
+  .act, tr, .room, .gday { break-inside: avoid }
+  .col-head, h2, h3.sub { break-after: avoid }
+}
+
+.tt { table-layout: fixed; font-size: 13.5px; min-width: 640px }
+.tt th { text-align: center; font-size: 12px; padding: 6px 3px; line-height: 1.25 }
+.tt td { text-align: center; padding: 6px 3px; border: 1px solid var(--rule); line-height: 1.25; font-weight: 400 }
+.tt td:first-child { font-weight: 600; border-left: 0; text-align: left }
+.tt td.gen { background: color-mix(in srgb, var(--v2) 14%, transparent); font-weight: 600 }
+.tt td.opt { background: color-mix(in srgb, var(--v1) 10%, transparent) }
+.tt td.lab { background: color-mix(in srgb, var(--v0) 10%, transparent) }
+.tt td.empty { color: var(--muted) }
+.glance h4 { font-size: 15px }
+</style>
+<main class="sheet">
+<header class="crest">
+<svg aria-label="Escudo de Strixhaven" role="img" viewbox="0 0 100 110">
+<path d="M50 4 L92 18 V54 C92 80 72 98 50 106 C28 98 8 80 8 54 V18 Z" fill="var(--navy)" stroke="var(--gold)" stroke-width="3"></path>
+<path d="M50 22 C38 22 30 32 30 44 C30 58 40 66 50 76 C60 66 70 58 70 44 C70 32 62 22 50 22 Z" fill="none" stroke="var(--gold)" stroke-width="2.5"></path>
+<circle cx="42" cy="44" fill="var(--gold)" r="6"></circle><circle cx="58" cy="44" fill="var(--gold)" r="6"></circle>
+<circle cx="42" cy="44" fill="var(--navy)" r="2.4"></circle><circle cx="58" cy="44" fill="var(--navy)" r="2.4"></circle>
+<path d="M47 52 L50 58 L53 52 Z" fill="var(--gold)"></path>
+<path d="M30 30 L22 18 M70 30 L78 18" stroke="var(--gold)" stroke-linecap="round" stroke-width="2.5"></path>
+<path d="M24 86 Q50 74 76 86" fill="none" stroke="var(--gold)" stroke-width="2"></path>
+</svg>
+<div>
+<p class="eyebrow">Universidad de Strixhaven · Oficina de Registro Académico · Versión para alumnos</p>
+<h1>Calendario Decenal</h1>
+<p class="subtitle">La llegada, la semana de bienvenida y las clases en semanas de diez días · Arcavios</p>
+</div>
+</header>
+<ul class="meta">
+<li><b>10</b> días por decena</li>
+<li><b>5</b> de clase</li>
+<li><b>3</b> sin clase</li>
+<li><b>2</b> libres</li>
+<li><b>3</b> decenas por mes</li>
+</ul>
+<div class="notice">
+<p>En Arcavios el tiempo se mide en <b>decenas</b>: semanas de diez días. De lunes a miércoles (días 1 a 5) hay clase; jueves, viernes y dracones no hay clase (estudio, laboratorios y entregas); sábado y domingo son el fin de semana, libres. Cada mes tiene tres decenas, es decir, 30 días. </p>
+<p>  Los meses tienen 30 días y sus tres decenas empiezan los días 1, 11 y 21, siempre en lunes.</p>
+</div>
+
+<h2>Los diez días</h2>
+<p class="section-lead">Empieza en lunes, el miércoles va en medio y termina en sábado y domingo; arcanes, astres y dracones son los tres días añadidos. La columna «Días del mes» dice en qué fechas cae cada uno.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Nº</th><th>Nombre</th><th>Tipo</th><th>Días del mes</th></tr></thead>
+<tbody><tr><td class="num">1</td><td>Lunes</td><td><span class="verdict v2">Clase</span></td><td>1, 11, 21</td></tr><tr><td class="num">2</td><td>Martes</td><td><span class="verdict v2">Clase</span></td><td>2, 12, 22</td></tr><tr><td class="num">3</td><td>Arcanes</td><td><span class="verdict v2">Clase</span></td><td>3, 13, 23</td></tr><tr><td class="num">4</td><td>Astres</td><td><span class="verdict v2">Clase</span></td><td>4, 14, 24</td></tr><tr><td class="num">5</td><td>Miércoles</td><td><span class="verdict v2">Clase</span></td><td>5, 15, 25</td></tr><tr><td class="num">6</td><td>Jueves</td><td><span class="verdict v1">Sin clase</span></td><td>6, 16, 26</td></tr><tr><td class="num">7</td><td>Viernes</td><td><span class="verdict v1">Sin clase</span></td><td>7, 17, 27</td></tr><tr><td class="num">8</td><td>Dracones</td><td><span class="verdict v1">Sin clase</span></td><td>8, 18, 28</td></tr><tr><td class="num">9</td><td>Sábado</td><td><span class="verdict v0">Libre</span></td><td>9, 19, 29</td></tr><tr><td class="num">10</td><td>Domingo</td><td><span class="verdict v0">Libre</span></td><td>10, 20, 30</td></tr></tbody>
+</table></div>
+<h2>Calendario de llegada</h2>
+<p class="section-lead">Los alumnos llegan el dracones, exploran el fin de semana y la semana de bienvenida ocupa los tres primeros días de la primera decena. Las clases empiezan el día 4, astres. El color del punto indica el tipo de actividad: verde exploración, ocre social, azul obligatoria, rojo evento.</p>
+<h3 class="sub">Decena de llegada · 8 a 10 de septiembre de 4565</h3><div class="glance"><div class="gday d-sab"><h4>Día 8 · Dracones</h4><p class="gsub">Llegada · Semana de Llegada</p><ol><li class="v2"><span class="dot"></span><span><span class="t">10:00 – 16:00</span>Llegada a la estación de lanzaderas</span></li><li class="v1"><span class="dot"></span><span><span class="t">12:00 – 17:00</span>Instalarse en la residencia del Año 0</span></li><li class="v0"><span class="dot"></span><span><span class="t">16:00 – 18:00</span>Tienda de estudiantes</span></li><li class="v1"><span class="dot"></span><span><span class="t">19:00</span>Cena de bienvenida</span></li><li class="v3"><span class="dot"></span><span><span class="t">22:00</span>Toque de queda</span></li></ol></div><div class="gday d-dom"><h4>Día 9 · Sábado</h4><p class="gsub">Explorar el campus · Semana de Llegada</p><ol><li class="v1"><span class="dot"></span><span><span class="t">Mañana</span>Café en el Firejolt</span></li><li class="v0"><span class="dot"></span><span><span class="t">Mañana</span>Paseo por Archway Commons</span></li><li class="v0"><span class="dot"></span><span><span class="t">Mediodía</span>Visita al primer colegio</span></li><li class="v0"><span class="dot"></span><span><span class="t">Tarde</span>Visita al segundo colegio</span></li><li class="v1"><span class="dot"></span><span><span class="t">18:00 – 2:00</span>Noche en Bow's End</span></li></ol></div><div class="gday d-dom"><h4>Día 10 · Domingo</h4><p class="gsub">Más campus y primeros amigos · Semana de Llegada</p><ol><li class="v0"><span class="dot"></span><span><span class="t">Mañana</span>Visita al tercer colegio</span></li><li class="v1"><span class="dot"></span><span><span class="t">Mediodía</span>Reunión de los Magos Estudiantes de la Fe</span></li><li class="v0"><span class="dot"></span><span><span class="t">Tarde</span>Entrenamiento abierto en el Estadio</span></li><li class="v3"><span class="dot"></span><span><span class="t">16:00</span>Llegada por el portal de los Jardines de la Paradoja</span></li><li class="v1"><span class="dot"></span><span><span class="t">17:00</span>Carruaje exprés al campus</span></li><li class="v2"><span class="dot"></span><span><span class="t">18:30 – 21:30</span>Entrada a contrarreloj</span></li><li class="v1"><span class="dot"></span><span><span class="t">20:00 – 22:00</span>Noche de juegos en la residencia</span></li></ol></div></div><h3 class="sub">Primera decena del curso · 11 a 20 de septiembre</h3><div class="glance"><div class="gday d-lun"><h4>Día 1 · Lunes</h4><p class="gsub">Día de orientación · Semana de Llegada</p><ol><li class="v2"><span class="dot"></span><span><span class="t">9:00</span>Orientación en el Salón de los Oráculos</span></li><li class="v1"><span class="dot"></span><span><span class="t">Mañana</span>Captadores en la Biblioplex</span></li><li class="v2"><span class="dot"></span><span><span class="t">15:00</span>Sesión «Planifica tu curso»</span></li><li class="v1"><span class="dot"></span><span><span class="t">19:00</span>Picnic y «Contempladores contra Behires»</span></li></ol></div><div class="gday d-lun"><h4>Día 2 · Martes</h4><p class="gsub">Feria de clubes · Semana de Llegada</p><ol><li class="v1"><span class="dot"></span><span><span class="t">10:00 – 16:00</span>Feria de actividades extracurriculares</span></li><li class="v0"><span class="dot"></span><span><span class="t">10:00 – 16:00</span>Tablón de empleo</span></li><li class="v1"><span class="dot"></span><span><span class="t">12:00</span>Exhibiciones deportivas</span></li><li class="v3"><span class="dot"></span><span><span class="t">15:00</span>Danza acuática con banco de peces</span></li><li class="v1"><span class="dot"></span><span><span class="t">20:00</span>Concierto de la Banda de Espectáculos</span></li></ol></div><div class="gday d-lun"><h4>Día 3 · Arcanes</h4><p class="gsub">Día de colegios y baile · Semana de Llegada</p><ol><li class="v0"><span class="dot"></span><span><span class="t">10:00 – 13:00</span>Puertas abiertas de los cinco colegios</span></li><li class="v3"><span class="dot"></span><span><span class="t">13:00</span>Mercadillo de los Futuros Emprendedores</span></li><li class="v2"><span class="dot"></span><span><span class="t">16:00</span>Inscripción definitiva de asignaturas</span></li><li class="v1"><span class="dot"></span><span><span class="t">20:00 – 23:00</span>Baile de bienvenida</span></li></ol></div><div class="gday d-sab"><h4>Día 4 · Astres</h4><p class="gsub">Primer día de clase · Catálogo de Cursos</p><ol><li class="v2"><span class="dot"></span><span><span class="t">9:00</span>Auras Mágicas Básicas (GEN 102)</span></li><li class="v2"><span class="dot"></span><span><span class="t">11:00 · 14:00 · 16:00</span>Optativas del astres del catálogo</span></li><li class="v2"><span class="dot"></span><span><span class="t">20:00</span>Optativa nocturna del astres</span></li></ol></div><div class="gday d-sab"><h4>Día 5 · Miércoles</h4><p class="gsub">Clases · Catálogo de Cursos</p><ol><li class="v2"><span class="dot"></span><span><span class="t">9:00</span>Optativas de primera hora del miércoles</span></li><li class="v2"><span class="dot"></span><span><span class="t">11:00</span>Notación Mágica (GEN 103)</span></li><li class="v2"><span class="dot"></span><span><span class="t">14:00 / 16:00</span>Optativas del miércoles (WIT 101 a las 16:00)</span></li></ol></div><div class="gday d-sab"><h4>Día 6 · Jueves</h4><p class="gsub">Estudio y horas de despacho · Nuevo</p><ol><li class="v1"><span class="dot"></span><span><span class="t">Mañana</span>Primera visita a Mavinda Sharpbeak: ¿estás contento con tus optativas?</span></li><li class="v1"><span class="dot"></span><span><span class="t">Tarde</span>Tutorías de Dina en Widdershins para Fisiologías Mágicas</span></li><li class="v1"><span class="dot"></span><span><span class="t">Noche</span>Primera reunión de cada club</span></li></ol></div><div class="gday d-sab"><h4>Día 7 · Viernes</h4><p class="gsub">Laboratorios · Nuevo</p><ol><li class="v2"><span class="dot"></span><span><span class="t">Mañana</span>Primer laboratorio de Fisiologías Mágicas con Verelda Lang</span></li><li class="v2"><span class="dot"></span><span><span class="t">Tarde</span>Prácticas de optativas con laboratorio</span></li><li class="v1"><span class="dot"></span><span><span class="t">Noche</span>Primer turno de los que tienen trabajo</span></li></ol></div><div class="gday d-sab"><h4>Día 8 · Dracones</h4><p class="gsub">Laboratorios y entrega · Nuevo</p><ol><li class="v2"><span class="dot"></span><span><span class="t">Mañana</span>Laboratorios y prácticas</span></li><li class="v2"><span class="dot"></span><span><span class="t">Tarde</span>Entrega de las tareas de la decena</span></li><li class="v1"><span class="dot"></span><span><span class="t">Noche</span>Bow's End celebra el fin de la primera decena</span></li></ol></div><div class="gday d-dom"><h4>Día 9 · Sábado</h4><p class="gsub">Primer fin de semana del curso · Nuevo</p><ol><li class="v0"><span class="dot"></span><span><span class="t">Todo el día</span>Cinco ratos libres: clubes, trabajo, estudio o paseo</span></li><li class="v3"><span class="dot"></span><span><span class="t">Noche</span>Cada colegio da una fiesta de bienvenida a sus nuevos alumnos de 1.º</span></li></ol></div><div class="gday d-dom"><h4>Día 10 · Domingo</h4><p class="gsub">Descanso · Nuevo</p><ol><li class="v0"><span class="dot"></span><span><span class="t">Todo el día</span>Cinco ratos libres</span></li><li class="v2"><span class="dot"></span><span><span class="t">Tarde</span>Clases de refuerzo para quien lo necesite (solo a partir del primer examen)</span></li></ol></div></div>
+<h2>Las clases del catálogo en la decena</h2>
+<p class="section-lead">Horario del Año 0 en una decena. Las asignaturas y los profesores son los del Catálogo de Cursos; solo cambian los nombres de los días.</p>
+<div class="tablewrap"><table class="tt"><tr><th></th><th>1<br/>Lunes</th><th>2<br/>Martes</th><th>3<br/>Arcanes</th><th>4<br/>Astres</th><th>5<br/>Miércoles</th><th>6<br/>Jueves</th><th>7<br/>Viernes</th><th>8<br/>Dracones</th></tr><tr><td class="loc">9:00</td><td class="gen">GEN 101 Fisiologías Mágicas</td><td class="gen">GEN 102 Auras Mágicas Básicas</td><td class="gen">GEN 101 Fisiologías Mágicas</td><td class="gen">GEN 102 Auras Mágicas Básicas</td><td class="opt">Optativas</td><td class="lab">Horas de despacho</td><td class="lab">Laboratorio (turno a elegir)</td><td class="lab">Laboratorio (turno a elegir)</td></tr><tr><td class="loc">11:00</td><td class="opt">Optativas</td><td class="gen">GEN 103 Notación Mágica</td><td class="opt">Optativas</td><td class="opt">Optativas</td><td class="gen">GEN 103 Notación Mágica</td><td class="lab">Estudio libre</td><td class="lab">Laboratorio (turno a elegir)</td><td class="lab">Laboratorio (turno a elegir)</td></tr><tr><td class="loc">14:00</td><td class="opt">Optativas</td><td class="opt">Optativas</td><td class="opt">Optativas</td><td class="opt">Optativas</td><td class="opt">Optativas</td><td class="empty">—</td><td class="lab">Prácticas</td><td class="lab">Entrega de tareas</td></tr><tr><td class="loc">16:00</td><td class="opt">Optativas</td><td class="opt">Optativas</td><td class="opt">Optativas</td><td class="opt">Optativas</td><td class="opt">Optativas</td><td class="lab">Tutorías</td><td class="empty">—</td><td class="empty">—</td></tr><tr><td class="loc">20:00</td><td class="opt">Nocturna</td><td class="opt">Nocturna</td><td class="opt">Nocturna</td><td class="opt">Nocturna</td><td class="empty">—</td><td class="lab">Clubes</td><td class="empty">—</td><td class="empty">—</td></tr></table></div>
+<ul class="facts">
+<li><b>Obligatorias:</b> Fisiologías Mágicas los días 1 y 3 a las 9:00 (Verelda Lang), Auras Mágicas Básicas los días 2 y 4 a las 9:00 (Nils) y Notación Mágica los días 2 y 5 a las 11:00 (Brenneth Blackstone).</li>
+<li><b>Optativas:</b> una sesión por decena, en los huecos que dejan las obligatorias (9:00 o 11:00, 14:00 o 16:00), el día que marque el catálogo. Las nocturnas de las 20:00 van de los días 1 a 4. Las cinco clases 101 son a las 16:00, una cada día, y las optativas de un mismo colegio nunca coinciden. Ningún club ni trabajo se reúne en horario de clase: en los días 1 a 5, solo a partir de las 18:00 y hasta las 19:30.</li>
+<li><b>Días 6 a 8:</b> hay los laboratorios en los días sin clase y la entrega de tareas al final de la decena. Los laboratorios no tienen hora fija: cada alumno reserva su turno con el docente, así que se pueden cuadrar con los entrenamientos y clubes de esos días. El día 6 queda para horas de despacho, tutorías y la primera reunión de los clubes.</li>
+<li><b>Altas y bajas:</b> hasta el cierre de la tercera decena del curso, como dice el catálogo.</li>
+<li><b>Más sesiones:</b> si quieres seguir al suplemento, que pide cuatro sesiones por asignatura en cada decena, repite las obligatorias en los días 6 a 8 (en ese caso, revisa los clubes y entrenamientos de esos días).</li>
+</ul>
+<h2>Tiempo libre en una decena</h2>
+<ul class="facts">
+<li>En los días lectivos cada alumno tiene <b>tres ratos libres</b> por la tarde y la noche; en los de descanso, <b>cinco ratos libres</b> por día. </li>
+<li>Cada club y cada trabajo ocupa un rato libre. Un trabajo paga 5 po por decena.</li>
+<li>Las clases de refuerzo, para quien suspenda un examen, son por la noche entre semana y en el fin de semana.</li>
+<li>Los exámenes son en fin de semana (días 29 y 30): parciales en noviembre y en marzo, el último fin de semana del tercer mes, y finales en enero y en junio.</li>
+</ul>
+<h2>Fechas clave del curso</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Fecha</th><th>Qué pasa</th></tr></thead>
+<tbody>
+<tr><td>Dracones 8 sep. 4565</td><td style="font-weight:400">Llegada de los alumnos nuevos.</td></tr>
+<tr><td>11 a 13 sep.</td><td style="font-weight:400">Semana de bienvenida (lunes, martes y arcanes).</td></tr>
+<tr><td>14 sep. a 30 ene.</td><td style="font-weight:400">Primer semestre. Parciales el 29 y el 30 de noviembre; finales el 29 y el 30 de enero.</td></tr>
+<tr><td>Diciembre</td><td style="font-weight:400">Vacaciones de invierno, con la fiesta de Pleno Invierno.</td></tr>
+<tr><td>1 ene. 4566</td><td style="font-weight:400">Vuelta a clase: termina el primer semestre con las mismas optativas.</td></tr>
+<tr><td>1 feb. a 30 jun.</td><td style="font-weight:400">Segundo semestre, con optativas, clubes y trabajo nuevos. Parciales el 29 y el 30 de marzo; finales el 29 y el 30 de junio.</td></tr>
+<tr><td>1 a 10 abr.</td><td style="font-weight:400">Vacaciones de primavera, tras la fiesta de Hierbaverde.</td></tr>
+<tr><td>20 jul.</td><td style="font-weight:400">Fin de curso. Agosto es de vacaciones.</td></tr>
+</tbody>
+</table></div>
+<p class="section-lead" style="margin-top:10px">Las cinco fiestas del año van fuera de los meses y no tienen clase: Altacosecha (entre septiembre y octubre), Fiesta de la Luna (entre octubre y noviembre), Pleno Invierno (entre diciembre y enero), Hierbaverde (entre marzo y abril) y Pleno Verano (entre junio y julio).</p>
+
+<footer>
+<span>Calendario decenal, curso 4565–4566 AR.</span>
+<span class="sig">Registro Académico · Vida Estudiantil</span>
+</footer>
+</main>

@@ -1,0 +1,181 @@
+# Genera el Panel del Alumno: una sola página con pestañas y TODO el contenido dentro (sin abrir pestañas nuevas).
+# Uso: python3 gen.py <carpeta documentos/ del repo> <campaign.json> <salida.html>
+# Solo usa documentos para alumnos (los del repo). Nunca añadir aquí material del DM ni PNJ fuera de NPC's conocidos.
+import base64, html, json, pathlib, re, sys
+
+DOCS_DIR = pathlib.Path(sys.argv[1])
+CAMP = json.loads(pathlib.Path(sys.argv[2]).read_text())["campaign"]
+OUT = pathlib.Path(sys.argv[3])
+HERE = pathlib.Path(__file__).parent
+e = html.escape
+
+FECHA = "30 de noviembre de 2026"
+NEWS = [
+    ("30 nov.", "Relaciones: al escribir un nombre salen sugerencias para elegir rápido."),
+    ("30 nov.", "El portal pasa a ser un panel: todo se ve aquí mismo, por pestañas. Nueva pestaña de Relaciones."),
+    ("29 nov.", "Nuevas hojas: Líderes de Clubes y NPC's Conocidos."),
+]
+
+# clave -> (archivo dentro de documentos/, modo) ; modo "auto" = alto según contenido, "app" = alto de pantalla con su propio scroll
+FRAMES = {
+    "mi-horario": ("cursos/selector-de-horario.html", "auto"),
+    "catalogo": ("cursos/catalogo-de-cursos.html", "auto"),
+    "inscripcion": ("cursos/inscripcion-ano-0.html", "auto"),
+    "planificador": ("planificador/planificador-decenal.html", "auto"),
+    "decena": ("calendario-decenal/calendario-decenal.html", "auto"),
+    "orrithia": ("calendario-de-orrithia/eventos-conocidos.html", "auto"),
+    "lideres": ("lideres-de-clubes/lideres-de-clubes.html", "auto"),
+    "becas": ("becas/becas-deportivas.html", "auto"),
+    "npcs": ("npcs-conocidos/npcs-conocidos.html", "auto"),
+    "mapas": ("mapas/mapa-del-campus.html", "auto"),
+}
+
+# Script que se mete en cada documento: avisa del alto, resuelve enlaces internos (#...) y recibe el tema claro/oscuro.
+BRIDGE = """<script>(function(){
+var key=%s;
+function h(){var d=document.documentElement,b=document.body;return Math.max(d.scrollHeight,b?b.scrollHeight:0);}
+function send(){try{parent.postMessage({panel:1,key:key,height:h()},'*');}catch(_){}}
+window.addEventListener('load',send);
+try{new ResizeObserver(send).observe(document.documentElement);}catch(_){setInterval(send,1000);}
+document.addEventListener('click',function(ev){
+  var a=ev.target.closest&&ev.target.closest('a[href]');if(!a)return;
+  var href=a.getAttribute('href')||'';
+  if(href.charAt(0)==='#'){ev.preventDefault();var el=href.length>1&&document.getElementById(decodeURIComponent(href.slice(1)));
+    if(el){var r=el.getBoundingClientRect();try{parent.postMessage({panel:1,key:key,scrollTo:r.top+window.scrollY},'*');}catch(_){}
+      try{window.scrollTo({top:r.top+window.scrollY-12,behavior:'smooth'});}catch(_){}}
+    return;}
+  ev.preventDefault();
+},true);
+window.addEventListener('message',function(m){var d=m.data;if(d&&d.panelTheme!==undefined){
+  if(d.panelTheme)document.documentElement.setAttribute('data-theme',d.panelTheme);else document.documentElement.removeAttribute('data-theme');}});
+try{parent.postMessage({panel:1,key:key,ready:1},'*');}catch(_){}
+})();</script>"""
+
+
+def data_uri(p: pathlib.Path) -> str:
+    mime = {"jpg": "image/jpeg", "jpeg": "image/jpeg", "png": "image/png", "webp": "image/webp"}[p.suffix[1:].lower()]
+    return f"data:{mime};base64," + base64.b64encode(p.read_bytes()).decode()
+
+
+def load(key, rel):
+    p = DOCS_DIR / rel
+    s = p.read_text()
+    # imágenes locales -> data URI
+    def rep(m):
+        attr, val = m.group(1), m.group(2)
+        if val.startswith(("http", "data:", "#")):
+            return m.group(0)
+        f = (p.parent / val)
+        if f.exists() and f.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp"):
+            return f'{attr}="{data_uri(f)}"'
+        return m.group(0)
+    s = re.sub(r'\b(src|href)="([^"]+)"', rep, s)
+    s = s.replace('target="_blank"', "")
+    bridge = BRIDGE % json.dumps(key)
+    s = s.replace("</body>", bridge + "</body>") if "</body>" in s else s + bridge
+    return s
+
+
+docs = {k: load(k, rel) for k, (rel, _) in FRAMES.items()}
+modes = {k: m for k, (_, m) in FRAMES.items()}
+
+# ---- Inicio: reglas y guía (de campaign.json, que ya es público) ----
+def paras(t):
+    return "".join(f"<p>{e(x)}</p>" for x in t.split("\n") if x.strip())
+
+DAYS = CAMP["calendar"]["dayNames"]
+MONTHS = CAMP["calendar"]["monthNames"]
+st = CAMP["calendar"]["start"]
+
+def fecha(week, day):
+    n = (week - 1) * 10 + (day - 1)
+    d = st["day"] - 1 + n
+    m = st["month"] - 1 + d // 30
+    y = st["year"] + m // 12
+    return f"{DAYS[day-1].lower()} {d % 30 + 1} de {MONTHS[m % 12]}" + ("" if y == st["year"] else f" de {y}")
+
+evs = sorted(CAMP["events"], key=lambda x: (x["week"], x["day"]))
+ev_html = "".join(f'<li><time>{e(fecha(x["week"], x["day"]))}</time><span>{e(x["title"])}</span></li>' for x in evs)
+guide_html = "".join(
+    f'<details class="acc"{" open" if i == 0 else ""}><summary>{e(g["title"])}</summary><div class="acc-b">{paras(g["text"])}</div></details>'
+    for i, g in enumerate(CAMP["catalog"]["guide"]))
+rules_html = "".join(f"<li>{e(x)}</li>" for x in CAMP["notes"].split("\n") if x.strip())
+news_html = "".join(f"<li><time>{e(f)}</time><span>{e(t)}</span></li>" for f, t in NEWS[:5])
+
+# ---- Relaciones: personas de NPC's conocidos (nombre + subtítulo) ----
+npc_src = (DOCS_DIR / "npcs-conocidos/npcs-conocidos.html").read_text()
+known = []
+for m in re.finditer(r'<h2[^>]*>([^<]+)</h2>\s*(?:<p class="linea">([^<]*)</p>)?', npc_src):
+    known.append({"name": html.unescape(m.group(1).strip()), "tag": html.unescape((m.group(2) or "").strip())})
+assert known, "no se encontraron personas en NPC's conocidos"
+
+# ---- Sugerencias para Relaciones: SOLO nombres que los jugadores ya ven (NPC's conocidos, campaign.json y los PJ) ----
+PJ = ["Liora Rosethorn", "Bastian Everhart", "Barty", "Fern Berry", "Pispirus Nais", "Luka Doe"]
+TITLES = r"^(Profesor(?:a|es|as)?|Decan(?:o|a|os|as)|Instructor(?:a)?|Entrenador(?:a)?)\s+"
+people = {}
+def add(name, role):
+    name = re.sub(r"\s+", " ", name).strip(" .;,")
+    if len(name) < 3 or len(name) > 60 or not name[0].isupper():
+        return
+    r = people.setdefault(name, [])
+    if role not in r:
+        r.append(role)
+def staff(txt, role):
+    for part in re.split(r"\s+·\s+ayudante:\s+", txt or ""):
+        part = part.split(" · ")[0].split(";")[0]
+        part = re.sub(TITLES, "", part.strip())
+        for n in re.split(r"\s+[ye]\s+(?:la |el )?", part):
+            n = re.split(r",| es | que | prepara ", n)[0]
+            n = re.sub(TITLES, "", n.strip())
+            add(n, role)
+def student(txt, role):
+    if not txt:
+        return
+    m = re.match(r"([^(]+?)\s*\(([^)]*)\)", txt)
+    extra = ""
+    if m:
+        bits = [b for b in m.group(2).split(" · ") if b not in role]
+        extra = " · " + " · ".join(bits) if bits else ""
+    add(m.group(1) if m else txt, role + extra)
+for k in known:
+    add(k["name"], "NPC conocido · " + k["tag"] if k["tag"] else "NPC conocido")
+for n in PJ:
+    add(n, "Personaje jugador")
+cat = CAMP["catalog"]
+for c in cat["courses"]:
+    parts = re.split(r"\s+·\s+ayudante:\s+", c.get("prof") or "")
+    staff(parts[0], f"Profesorado · {c['code']}")
+    for a in parts[1:]:
+        staff(a, f"Ayudante · {c['code']}")
+for c in cat["clubs"]:
+    student(c.get("president"), f"Presidencia · {c['name']}")
+    student(c.get("vice"), f"Vicepresidencia · {c['name']}")
+    staff(c.get("sponsor"), f"Patrocina · {c['name']}")
+for t in cat["teams"]:
+    student(t.get("captain"), f"Capitanía · {t['name']}")
+    student(t.get("vice"), f"Cocapitanía · {t['name']}")
+    staff(t.get("coach"), f"Entrena · {t['name']}")
+for j in cat["jobs"]:
+    staff(j.get("boss"), f"Jefatura · {j['name']}")
+# une «Shaile» con «Shaile Talonrook»: un nombre de una palabra que empieza un nombre más largo
+for short in [n for n in people if " " not in n]:
+    longs = [n for n in people if n != short and n.startswith(short + " ")]
+    if len(longs) == 1:
+        for r in people.pop(short):
+            if r not in people[longs[0]]:
+                people[longs[0]].append(r)
+suggest = [{"name": n, "tag": " / ".join(r[:2]) + (" …" if len(r) > 2 else "")} for n, r in sorted(people.items(), key=lambda x: x[0].lower())]
+
+tpl = (HERE / "tpl.html").read_text()
+page = (tpl.replace("%%FECHA%%", FECHA)
+        .replace("%%NEWS%%", news_html)
+        .replace("%%RULES%%", rules_html)
+        .replace("%%GUIDE%%", guide_html)
+        .replace("%%EVENTS%%", ev_html)
+        .replace("%%TERM%%", e(CAMP["calendar"]["term"]))
+        .replace("%%KNOWN%%", json.dumps(known, ensure_ascii=False).replace("<", "\\u003c"))
+        .replace("%%SUGGEST%%", json.dumps(suggest, ensure_ascii=False).replace("<", "\\u003c"))
+        .replace("%%MODES%%", json.dumps(modes))
+        .replace("%%DOCS%%", json.dumps(docs, ensure_ascii=False).replace("<", "\\u003c")))
+OUT.write_text(page)
+print(OUT, f"{len(page)/1e6:.1f} MB", "conocidos:", [k["name"] for k in known], "sugerencias:", len(suggest))

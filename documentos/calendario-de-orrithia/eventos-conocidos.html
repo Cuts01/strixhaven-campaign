@@ -1,0 +1,350 @@
+<title>Calendario de Orrithia (alumnos)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Alegreya:ital,wght@0,400;0,600;1,400&family=Alegreya+Sans+SC:wght@500;700&display=swap">
+<style>
+/* Layout: registrar's guide — same crest sheet as the catalogue and directories; one banded chapter per college */
+:root {
+  --paper: #f5f6f8; --sheet: #ffffff; --ink: #1c2233; --muted: #5a6275; --rule: #d6d9e2;
+  --gold: #a07a1f; --gold-soft: #f6efdc; --navy: #1f2a4a;
+  --lor: #b23a2e; --pri: #c4452b; --pri2: #2f5fb3; --qua: #2f8a5b; --qua2: #2a6fa8; --sil: #2a2a2a; --sil2: #c9ccd4; --wit: #2b3a2a; --wit2: #5f8f3c; --gen: #6b5a9a; --adm: #1f2a4a;
+  --v0: #2c7a47; --v1: #9a6a0c; --v2: #c0561f; --v3: #b3261e;
+  --display: "Cinzel", "Trajan Pro", Georgia, serif;
+  --body: "Alegreya", Georgia, "Times New Roman", serif;
+  --label: "Alegreya Sans SC", "Gill Sans", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #10131c; --sheet: #171b27; --ink: #e8e9ee; --muted: #a2a8b8; --rule: #2c3245;
+  --gold: #d8b25a; --gold-soft: #2a2416; --navy: #0b1020; --sil: #d9dbe2; --wit: #8fb46a; --gen: #a593d6; --adm: #8ea2d8;
+  --v0: #6cc68b; --v1: #e0b44f; --v2: #f08a52; --v3: #f2685f; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --paper: #10131c; --sheet: #171b27; --ink: #e8e9ee; --muted: #a2a8b8; --rule: #2c3245;
+  --gold: #d8b25a; --gold-soft: #2a2416; --navy: #0b1020; --sil: #d9dbe2; --wit: #8fb46a; --gen: #a593d6; --adm: #8ea2d8;
+  --v0: #6cc68b; --v1: #e0b44f; --v2: #f08a52; --v3: #f2685f; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 32px 48px }
+.sheet { max-width: 920px; margin: 0 auto; background: var(--sheet); border: 1px solid var(--rule); padding: clamp(20px, 5vw, 56px) }
+.crest { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; padding-bottom: 24px; border-bottom: 3px double var(--gold) }
+.crest svg { width: 92px; height: auto }
+.eyebrow { font-family: var(--label); letter-spacing: .14em; font-size: 14px; color: var(--gold); margin: 0 }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(26px, 5vw, 42px); line-height: 1.1; margin: 4px 0 6px; text-wrap: balance; letter-spacing: .02em }
+.subtitle { margin: 0; color: var(--muted); font-style: italic }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 20px 0 0; padding: 0; list-style: none; font-family: var(--label); font-size: 15px; letter-spacing: .04em; color: var(--muted) }
+.meta b { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums }
+.notice { margin: 28px 0 0; padding: 16px 20px; border-left: 4px solid var(--navy); background: color-mix(in srgb, var(--navy) 6%, transparent) }
+.notice p { margin: 0 }
+.notice p + p, .notice ul + p { margin-top: 8px }
+.legend { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px }
+.legend li { display: flex; gap: 10px; align-items: baseline; min-width: 0 }
+.intro { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 28px; margin: 12px 0 0 }
+.intro h4 { font-family: var(--label); font-weight: 700; letter-spacing: .08em; font-size: 15px; margin: 0 0 2px; color: var(--navy) }
+.intro p { margin: 0; font-size: 16px }
+h2 { font-family: var(--display); font-size: 24px; letter-spacing: .04em; margin: 48px 0 10px; color: var(--navy) }
+.c-lor { --accent: var(--lor) } .c-pri { --accent: var(--pri) } .c-qua { --accent: var(--qua) } .c-sil { --accent: var(--sil) } .c-wit { --accent: var(--wit) }
+.motto { margin: 30px auto 0; max-width: 64ch; text-align: center; font-style: italic; font-size: 18px; padding: 0 12px }
+.motto cite { display: block; margin-top: 6px; font-style: normal; font-family: var(--label); letter-spacing: .1em; font-size: 14px; color: var(--gold) }
+.toc { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 14px }
+.toc a { display: block; text-decoration: none; color: inherit; border-top: 4px solid var(--gold); background: var(--gold-soft); padding: 10px 12px; min-width: 0 }
+.toc b { display: block; font-family: var(--display); font-size: 20px; color: var(--gold) }
+.toc span { display: block; font-size: 15px; line-height: 1.3 }
+.toc i { display: block; font-size: 13.5px; color: var(--muted) }
+.chapter { margin-top: 52px }
+.ch-head { display: grid; grid-template-columns: auto 1fr; gap: 0 16px; align-items: end; padding-bottom: 8px; border-bottom: 3px solid var(--navy) }
+.ch-num { font-family: var(--display); font-size: 44px; line-height: 1; color: var(--gold); grid-row: span 2 }
+.ch-head h3 { font-family: var(--display); font-size: 27px; margin: 0; letter-spacing: .04em; color: var(--navy); line-height: 1.15 }
+.ch-when { font-family: var(--label); letter-spacing: .1em; font-size: 14px; color: var(--muted) }
+.chapter p.p { margin: 14px 0 0; max-width: 70ch }
+.box { margin: 18px 0 0; padding: 12px 16px; border-left: 4px solid var(--gold); background: var(--gold-soft); max-width: 70ch }
+.box h4 { font-family: var(--label); font-size: 14px; letter-spacing: .1em; color: var(--gold); margin: 0 0 4px }
+.box p { margin: 0; font-size: 16px }
+.founders { display: grid; gap: 12px; margin-top: 12px }
+.founder { display: grid; grid-template-columns: 170px 1fr 1fr; gap: 6px 18px; border: 1px solid var(--rule); border-left: 6px solid var(--accent); padding: 12px 16px }
+.founder h4 { font-family: var(--display); font-size: 17px; letter-spacing: .03em; margin: 0; color: var(--accent); line-height: 1.2 }
+.founder .col { margin: 2px 0 0; font-family: var(--label); letter-spacing: .08em; font-size: 13.5px; color: var(--muted) }
+.founder dt { font-family: var(--label); font-size: 12.5px; letter-spacing: .12em; color: var(--muted) }
+.founder dd { margin: 0; font-size: 15.5px }
+.founder > div { min-width: 0 }
+.timeline { list-style: none; margin: 14px 0 0; padding: 0; position: relative }
+.timeline::before { content: ""; position: absolute; left: 150px; top: 6px; bottom: 6px; width: 2px; background: var(--rule) }
+.ev { display: grid; grid-template-columns: 150px 1fr; gap: 0 26px; padding: 10px 0; position: relative }
+.ev::before { content: ""; position: absolute; left: 145px; top: 17px; width: 12px; height: 12px; border-radius: 50%; background: var(--sheet); border: 2.5px solid var(--gold) }
+.ev.dm::before { border-color: var(--v3); background: var(--v3) }
+.ev .when { text-align: right; padding-right: 8px; font-family: var(--label); letter-spacing: .06em; font-size: 14px; color: var(--muted); line-height: 1.3 }
+.ev .when b { display: block; color: var(--ink); font-size: 15px; font-variant-numeric: tabular-nums }
+.ev h4 { font-family: var(--body); font-weight: 600; font-size: 18px; margin: 0; line-height: 1.25 }
+.ev p { margin: 2px 0 0; font-size: 16px; max-width: 64ch }
+.tags { display: inline-flex; gap: 6px; margin-left: 8px; vertical-align: 2px }
+.tag { font-family: var(--label); font-weight: 700; letter-spacing: .1em; font-size: 11.5px; padding: 1px 7px; border: 1.5px solid var(--tc); color: var(--tc); white-space: nowrap }
+.t-L { --tc: var(--navy) } .t-S { --tc: var(--v1) } .t-C { --tc: var(--muted) } .t-dm { --tc: var(--v3); background: var(--v3); color: var(--sheet) }
+.secrets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 12px }
+.secret { border: 2px solid var(--v3); padding: 12px 16px; min-width: 0 }
+.secret h4 { font-family: var(--display); font-size: 17px; margin: 0 0 6px; color: var(--v3); letter-spacing: .03em }
+.secret p { margin: 0; font-size: 15.5px }
+.lead { margin: 0; color: var(--muted); font-style: italic; max-width: 70ch }
+.world { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 12px }
+.wcard { padding: 12px 16px; background: color-mix(in srgb, var(--navy) 6%, transparent); min-width: 0 }
+.wcard h4 { font-family: var(--label); font-size: 14px; letter-spacing: .1em; color: var(--navy); margin: 0 0 4px }
+.wcard p { margin: 0; font-size: 15.5px }
+.notes { margin-top: 52px; padding: 18px 22px; border: 2px dashed var(--gold); background: var(--gold-soft) }
+.notes h2 { margin: 0 0 8px; font-size: 19px }
+.notes ul { margin: 0; padding-left: 20px } .notes li { margin: 6px 0; font-size: 15.5px }
+footer { margin-top: 44px; padding-top: 16px; border-top: 3px double var(--gold); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 15px }
+.sig { font-family: var(--display); color: var(--ink) }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ch-head, :root:not([data-theme="light"]) .ch-head h3, :root:not([data-theme="light"]) h2 { color: var(--ink) } }
+:root[data-theme="dark"] .ch-head h3, :root[data-theme="dark"] h2 { color: var(--ink) }
+@media (max-width: 760px) { .toc { grid-template-columns: repeat(2, minmax(0, 1fr)) } .founder { grid-template-columns: 1fr } }
+@media (max-width: 640px) {
+  .crest { grid-template-columns: 1fr; justify-items: start }
+  .intro, .secrets, .world { grid-template-columns: 1fr }
+  .timeline::before { left: 6px } .ev { grid-template-columns: 1fr; padding-left: 26px } .ev::before { left: 1px }
+  .ev .when { text-align: left; padding: 0 0 2px }
+}
+@media print {
+  body { background: #fff; padding: 0 }
+  .sheet { border: 0; max-width: none }
+  .chapter { break-before: page; margin-top: 0 }
+  .founder, .ev, .secret, .box, .wcard { break-inside: avoid }
+  h2, .ch-head { break-after: avoid }
+  .notes { break-inside: avoid }
+}
+
+/* ── Calendario de Orrithia ── */
+:root { --hc: #7a3b8f; --hf: #2c7a47; --ot: #2a6fa8;
+  --s-mt: #f6efdc; --s-va: #e3f1e7; --s-ex: #f8e1dc; --s-ll: #e2e7f4; --s-fs: #f1f2f5; --s-fu: #f6f6f6 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --hc: #c58ad8; --hf: #6cc68b; --ot: #7fb2e6;
+  --s-mt: #2a2416; --s-va: #17291e; --s-ex: #34201c; --s-ll: #1c2338; --s-fs: #1d2230; --s-fu: #1a1d26 } }
+:root[data-theme="dark"] { --hc: #c58ad8; --hf: #6cc68b; --ot: #7fb2e6;
+  --s-mt: #2a2416; --s-va: #17291e; --s-ex: #34201c; --s-ll: #1c2338; --s-fs: #1d2230; --s-fu: #1a1d26 }
+.r-hc { --rc: var(--hc) } .r-hf { --rc: var(--hf) } .r-ot { --rc: var(--ot) }
+.t-G { --tc: var(--hf) } .t-P { --tc: var(--muted) } .t-C { --tc: var(--gold) }
+.legend2 { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 14px 0 0; font-size: 15px; align-items: center }
+.legend2 span { display: inline-flex; gap: 6px; align-items: center }
+.sw { width: 14px; height: 14px; border: 1px solid var(--rule); display: inline-block }
+.rdot { width: 10px; height: 10px; border-radius: 50%; background: var(--rc); display: inline-block }
+.year { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 12px }
+.mini { display: block; text-decoration: none; color: inherit; border: 1px solid var(--rule); padding: 8px 8px 10px; min-width: 0 }
+.mini:hover { border-color: var(--gold) }
+.mini h4 { font-family: var(--display); font-size: 14.5px; margin: 0 0 6px; letter-spacing: .04em; color: var(--navy) }
+.mini h4 small { font-family: var(--label); color: var(--muted); font-size: 12px; letter-spacing: .06em }
+.mini .g { display: grid; grid-template-columns: repeat(10, 1fr); gap: 1px; font-size: 11px; text-align: center; font-variant-numeric: tabular-nums }
+.mini .g span { position: relative; padding: 2px 0 5px; line-height: 1.2 }
+.mini .g .h { font-family: var(--label); color: var(--muted); font-size: 9px; padding: 0 0 2px; letter-spacing: 0 }
+.festmini { position: relative; margin: 6px 0 0; padding: 2px 6px 6px; font-family: var(--label); font-size: 12.5px; letter-spacing: .04em; border: 1px dashed var(--gold); color: var(--gold) }
+.festmini.has { font-weight: 700 }
+.evs .when b.fest { color: var(--gold) }
+.month.fest .mh { border-bottom-color: var(--gold); border-bottom-style: double }
+.month.fest .mh h3 { color: var(--gold) }
+.s-cl { background: transparent } .s-fs { background: var(--s-fs) } .s-mt { background: var(--s-mt) } .s-va { background: var(--s-va) } .s-ex { background: var(--s-ex) } .s-ll { background: var(--s-ll) } .s-fu { background: var(--s-fu) } .s-ci { background: var(--s-ll) } .s-fi { background: var(--gold-soft) }
+.mini .g .has { font-weight: 700 }
+.dots { position: absolute; left: 0; right: 0; bottom: 1px; display: flex; justify-content: center; gap: 1px }
+.dots u { width: 4px; height: 4px; border-radius: 50%; background: var(--rc); text-decoration: none }
+table.terms { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 15.5px }
+table.terms td { padding: 6px 10px; border-bottom: 1px solid var(--rule); vertical-align: top }
+table.terms td:first-child { font-weight: 600 }
+.st { display: inline-block; font-family: var(--label); font-size: 12.5px; letter-spacing: .06em; padding: 1px 8px; margin: 0 4px 2px 0; border: 1px solid var(--rule); color: var(--ink); white-space: nowrap }
+.st.s-cl { background: var(--sheet) }
+.month { margin-top: 44px }
+.mh { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding-bottom: 6px; border-bottom: 3px solid var(--navy) }
+.mh h3 { font-family: var(--display); font-size: 27px; margin: 0; letter-spacing: .04em; color: var(--navy) }
+.mh .yr { font-family: var(--display); color: var(--gold); font-size: 18px }
+.mh .term { margin-left: auto; font-family: var(--label); letter-spacing: .08em; font-size: 14px; color: var(--muted) }
+.evs { list-style: none; margin: 0; padding: 0 }
+.evs .none { padding: 14px 0; color: var(--muted); font-style: italic }
+.evs .ev { grid-template-columns: 92px 1fr; gap: 0 18px; padding: 14px 0; border-bottom: 1px solid var(--rule) }
+.evs .ev::before { display: none }
+.evs .when { text-align: left; border-left: 5px solid var(--rc); padding: 0 0 0 10px; color: var(--muted) }
+.evs .when b { font-family: var(--display); font-size: 30px; line-height: 1; color: var(--ink) }
+.evs .when b.rng { font-size: 19px; line-height: 1.15 }
+.evs .when span { display: block; font-size: 13px; letter-spacing: .1em; text-transform: uppercase }
+.evs .when i { display: block; font-style: normal; font-size: 13px }
+.evs .body { min-width: 0 }
+.place { margin: 0; font-family: var(--label); letter-spacing: .06em; font-size: 14px; color: var(--muted) }
+.place .rg { color: var(--rc); font-weight: 700; margin-right: 8px }
+.evs h4 { font-size: 19px; margin: 2px 0 0 }
+.txt { margin: 4px 0 0; font-size: 16px; max-width: 68ch }
+.hook { margin: 8px 0 0; padding: 6px 12px; border-left: 3px solid var(--gold); background: var(--gold-soft); font-size: 15.5px; max-width: 68ch }
+.hook b { font-family: var(--label); letter-spacing: .08em; color: var(--gold) }
+.sts { margin: 8px 0 0; font-family: var(--label); font-size: 13px; letter-spacing: .06em; color: var(--muted) }
+.terrs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 12px }
+.terr { border-top: 5px solid var(--rc); padding: 10px 12px; background: color-mix(in srgb, var(--rc) 6%, transparent); min-width: 0 }
+.terr h4 { font-family: var(--display); margin: 0 0 6px; font-size: 17px; color: var(--rc) }
+.terr h4 small { font-family: var(--label); color: var(--muted); font-size: 13px }
+.terr ul { list-style: none; margin: 0; padding: 0 }
+.terr li { padding: 4px 0; border-bottom: 1px dotted var(--rule); font-size: 15px; line-height: 1.3 }
+.terr a { color: inherit; text-decoration: none } .terr a:hover { text-decoration: underline }
+.terr .d { display: inline-block; min-width: 52px; font-family: var(--label); color: var(--muted); font-size: 13px; letter-spacing: .04em }
+.terr small { display: block; padding-left: 52px; color: var(--muted); font-size: 13px }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mh h3, :root:not([data-theme="light"]) .mini h4 { color: var(--ink) } }
+:root[data-theme="dark"] .mh h3, :root[data-theme="dark"] .mini h4 { color: var(--ink) }
+@media (max-width: 760px) { .year { grid-template-columns: repeat(2, minmax(0, 1fr)) } .terrs { grid-template-columns: 1fr } }
+@media (max-width: 520px) { .year { grid-template-columns: 1fr } .mini .g { font-size: 12.5px } .mini .g .h { font-size: 10.5px } }
+@media (max-width: 640px) {
+  table.terms td { display: block; border: 0; padding: 2px 0 } table.terms tr { display: block; padding: 8px 0; border-bottom: 1px solid var(--rule) } .st { white-space: normal }
+  .evs .ev { grid-template-columns: 1fr; padding-left: 0 } .evs .when { margin-bottom: 6px; display: flex; gap: 8px; align-items: baseline }
+  .evs .when b { font-size: 22px } .evs .when span, .evs .when i { display: inline }
+  .mh .term { margin-left: 0; width: 100% }
+}
+@media print {
+  .month { break-inside: auto } .evs .ev, .mini, .terr, .wcard { break-inside: avoid }
+  .mh { break-after: avoid } .yearsec { break-before: page }
+}
+</style>
+
+<main class="sheet">
+  <header class="crest">
+    <svg viewBox="0 0 100 110" role="img" aria-label="Escudo de Strixhaven">
+      <path d="M50 4 L92 18 V54 C92 80 72 98 50 106 C28 98 8 80 8 54 V18 Z" fill="var(--navy)" stroke="var(--gold)" stroke-width="3"/>
+      <path d="M50 22 C38 22 30 32 30 44 C30 58 40 66 50 76 C60 66 70 58 70 44 C70 32 62 22 50 22 Z" fill="none" stroke="var(--gold)" stroke-width="2.5"/>
+      <circle cx="42" cy="44" r="6" fill="var(--gold)"/><circle cx="58" cy="44" r="6" fill="var(--gold)"/>
+      <circle cx="42" cy="44" r="2.4" fill="var(--navy)"/><circle cx="58" cy="44" r="2.4" fill="var(--navy)"/>
+      <path d="M47 52 L50 58 L53 52 Z" fill="var(--gold)"/>
+      <path d="M30 30 L22 18 M70 30 L78 18" stroke="var(--gold)" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M24 86 Q50 74 76 86" fill="none" stroke="var(--gold)" stroke-width="2"/>
+    </svg>
+    <div>
+      <p class="eyebrow">Universidad de Strixhaven · Oficina de Registro Académico</p>
+      <h1>Calendario de Orrithia</h1>
+      <p class="subtitle">Eventos conocidos del continente · curso 4565–4566 AR</p>
+    </div>
+  </header>
+  <ul class="meta"><li><b>34</b> eventos</li><li><b>12</b> en Highcrown</li><li><b>6</b> en el resto de Heavenfell</li><li><b>16</b> en otros territorios</li><li><b>15</b> en vacaciones o descansos</li></ul>
+
+  <div class="notice">
+    <p><b>Para todo el alumnado.</b> Fechas públicas del continente, recogidas por la Oficina de Registro para que planifiques tus descansos.</p>
+    <div class="intro"><div><h4>Qué es esta hoja</h4><p>Las fiestas, cortes, ferias y ceremonias que se celebran en el continente de Orrithia durante el curso 4565–4566. Son fechas que conoce cualquiera que viva en el reino o lea los pregones: lo que pasa en el mundo mientras estudias, y lo que puedes vivir en vacaciones.</p></div><div><h4>Dónde</h4><p>Sobre todo en el Reino de Heavenfell, donde está Strixhaven, y en su capital, Highcrown. También hay fechas señaladas de los demás territorios, del Imperio Kathorrano a las Islas Pinzari.</p></div><div><h4>Las fechas</h4><p>Calendario decenal: meses de 30 días en tres decenas (clases de lunes a miércoles, días 1 a 5; jueves, viernes y dracones sin clase; sábado y domingo, descanso) y cinco fiestas que no pertenecen a ningún mes. El curso empieza con la llegada del dracones 8 de septiembre de 4565.</p></div><div><h4>Strixhaven en cada fecha</h4><p>Junto a cada evento se ve si cae en día de clase, en sábado o domingo, en una fiesta, en un descanso o en vacaciones, para que sepas si puedes ir.</p></div></div>
+    <div class="legend2">
+      <span class="r-hc"><i class="rdot"></i> Highcrown</span><span class="r-hf"><i class="rdot"></i> Heavenfell</span><span class="r-ot"><i class="rdot"></i> Otros territorios</span>
+    </div>
+  </div>
+
+  <section class="yearsec">
+  <h2>El año de un vistazo</h2>
+  <p class="lead">Cada mes son tres decenas (del lunes al domingo). Cada punto es un evento, del color de su región, y el fondo indica qué pasa en Strixhaven ese día. Las fiestas fuera de mes van debajo del mes al que siguen. Pulsa un mes para ir a él.</p>
+  <div class="legend2">
+    <span><i class="sw s-cl"></i> Clases</span><span><i class="sw s-fs"></i> Sábado y domingo (descanso)</span><span><i class="sw s-fi"></i> Fiesta fuera de mes</span><span><i class="sw s-ll"></i> Llegada y bienvenida</span><span><i class="sw s-mt"></i> Descanso de temporada</span><span><i class="sw s-ex"></i> Exámenes</span><span><i class="sw s-ci"></i> Cierre del curso</span><span><i class="sw s-va"></i> Vacaciones</span>
+  </div>
+  <div class="year"><a class="mini" href="#m456509"><h4>Septiembre <small>4565</small></h4><div class="g"><span class="h">Lu</span><span class="h">Ma</span><span class="h">Ar</span><span class="h">As</span><span class="h">Mi</span><span class="h">Ju</span><span class="h">Vi</span><span class="h">Dr</span><span class="h">Sá</span><span class="h">Do</span><span class="s-fu">1</span><span class="s-fu">2</span><span class="s-fu">3</span><span class="s-fu">4</span><span class="s-fu has">5<i class="dots"><u class="r-ot"></u></i></span><span class="s-fu has">6<i class="dots"><u class="r-ot"></u></i></span><span class="s-fu has">7<i class="dots"><u class="r-ot"></u></i></span><span class="s-ll has">8<i class="dots"><u class="r-ot"></u><u class="r-hf"></u></i></span><span class="s-ll has">9<i class="dots"><u class="r-ot"></u></i></span><span class="s-ll has">10<i class="dots"><u class="r-ot"></u></i></span><span class="s-ll">11</span><span class="s-ll">12</span><span class="s-ll">13</span><span class="s-cl">14</span><span class="s-cl has">15<i class="dots"><u class="r-ot"></u></i></span><span class="s-cl">16</span><span class="s-cl">17</span><span class="s-cl">18</span><span class="s-fs has">19<i class="dots"><u class="r-hf"></u></i></span><span class="s-fs has">20<i class="dots"><u class="r-hf"></u></i></span><span class="s-cl">21</span><span class="s-cl">22</span><span class="s-cl">23</span><span class="s-cl">24</span><span class="s-cl">25</span><span class="s-cl">26</span><span class="s-cl">27</span><span class="s-cl">28</span><span class="s-fs">29</span><span class="s-fs">30</span></div><p class="festmini s-fi has">✦ Altacosecha<i class="dots"><u class="r-hc"></u></i></p></a><a class="mini" href="#m456510"><h4>Octubre <small>4565</small></h4><div class="g"><span class="h">Lu</span><span class="h">Ma</span><span class="h">Ar</span><span class="h">As</span><span class="h">Mi</span><span class="h">Ju</span><span class="h">Vi</span><span class="h">Dr</span><span class="h">Sá</span><span class="h">Do</span><span class="s-cl has">1<i class="dots"><u class="r-hc"></u></i></span><span class="s-cl has">2<i class="dots"><u class="r-hc"></u></i></span><span class="s-cl has">3<i class="dots"><u class="r-hc"></u></i></span><span class="s-cl has">4<i class="dots"><u class="r-hc"></u></i></span><span class="s-cl has">5<i class="dots"><u class="r-hc"></u></i></span><span class="s-cl">6</span><span class="s-cl">7</span><span class="s-cl">8</span><span class="s-fs">9</span><span class="s-fs">10</span><span class="s-cl">11</span><span class="s-cl has">12<i class="dots"><u class="r-ot"></u></i></span><span class="s-cl has">13<i class="dots"><u class="r-ot"></u></i></span><span class="s-cl has">14<i class="dots"><u class="r-ot"></u></i></span><span class="s-cl has">15<i class="dots"><u class="r-ot"></u></i></span><span class="s-cl has">16<i class="dots"><u class="r-ot"></u></i></span><span class="s-cl has">17<i class="dots"><u class="r-ot"></u></i></span><span class="s-cl">18</span><span class="s-fs">19</span><span class="s-fs">20</span><span class="s-cl has">21<i class="dots"><u class="r-ot"></u></i></span><span class="s-cl has">22<i class="dots"><u class="r-ot"></u></i></span><span class="s-cl has">23<i class="dots"><u class="r-ot"></u></i></span><span class="s-cl has">24<i class="dots"><u class="r-ot"></u></i></span><span class="s-cl has">25<i class="dots"><u class="r-ot"></u></i></span><span class="s-mt">26</span><span class="s-mt">27</span><span class="s-mt has">28<i class="dots"><u class="r-ot"></u></i></span><span class="s-mt">29</span><span class="s-mt">30</span></div><p class="festmini s-fi has">✦ Fiesta de la Luna<i class="dots"><u class="r-hf"></u></i></p></a><a class="mini" href="#m456511"><h4>Noviembre <small>4565</small></h4><div class="g"><span class="h">Lu</span><span class="h">Ma</span><span class="h">Ar</span><span class="h">As</span><span class="h">Mi</span><span class="h">Ju</span><span class="h">Vi</span><span class="h">Dr</span><span class="h">Sá</span><span class="h">Do</span><span class="s-cl">1</span><span class="s-cl">2</span><span class="s-cl">3</span><span class="s-cl">4</span><span class="s-cl">5</span><span class="s-cl">6</span><span class="s-cl">7</span><span class="s-cl">8</span><span class="s-fs">9</span><span class="s-fs">10</span><span class="s-cl">11</span><span class="s-cl has">12<i class="dots"><u class="r-hc"></u></i></span><span class="s-cl">13</span><span class="s-cl">14</span><span class="s-cl">15</span><span class="s-cl">16</span><span class="s-cl">17</span><span class="s-cl">18</span><span class="s-fs">19</span><span class="s-fs has">20<i class="dots"><u class="r-ot"></u></i></span><span class="s-cl">21</span><span class="s-cl">22</span><span class="s-cl">23</span><span class="s-cl">24</span><span class="s-cl">25</span><span class="s-cl">26</span><span class="s-cl">27</span><span class="s-cl">28</span><span class="s-ex">29</span><span class="s-ex">30</span></div></a><a class="mini" href="#m456512"><h4>Diciembre <small>4565</small></h4><div class="g"><span class="h">Lu</span><span class="h">Ma</span><span class="h">Ar</span><span class="h">As</span><span class="h">Mi</span><span class="h">Ju</span><span class="h">Vi</span><span class="h">Dr</span><span class="h">Sá</span><span class="h">Do</span><span class="s-va">1</span><span class="s-va">2</span><span class="s-va">3</span><span class="s-va">4</span><span class="s-va">5</span><span class="s-va">6</span><span class="s-va">7</span><span class="s-va">8</span><span class="s-va">9</span><span class="s-va">10</span><span class="s-va has">11<i class="dots"><u class="r-hc"></u></i></span><span class="s-va has">12<i class="dots"><u class="r-hc"></u></i></span><span class="s-va has">13<i class="dots"><u class="r-hc"></u></i></span><span class="s-va has">14<i class="dots"><u class="r-hc"></u></i></span><span class="s-va has">15<i class="dots"><u class="r-hc"></u></i></span><span class="s-va has">16<i class="dots"><u class="r-hc"></u></i></span><span class="s-va has">17<i class="dots"><u class="r-hc"></u></i></span><span class="s-va has">18<i class="dots"><u class="r-hc"></u></i></span><span class="s-va has">19<i class="dots"><u class="r-hc"></u></i></span><span class="s-va has">20<i class="dots"><u class="r-hc"></u></i></span><span class="s-va has">21<i class="dots"><u class="r-hc"></u></i></span><span class="s-va has">22<i class="dots"><u class="r-hc"></u></i></span><span class="s-va has">23<i class="dots"><u class="r-hc"></u></i></span><span class="s-va has">24<i class="dots"><u class="r-hc"></u></i></span><span class="s-va has">25<i class="dots"><u class="r-hc"></u><u class="r-hf"></u></i></span><span class="s-va has">26<i class="dots"><u class="r-hc"></u></i></span><span class="s-va has">27<i class="dots"><u class="r-hc"></u></i></span><span class="s-va has">28<i class="dots"><u class="r-hc"></u></i></span><span class="s-va has">29<i class="dots"><u class="r-hc"></u></i></span><span class="s-va has">30<i class="dots"><u class="r-hc"></u></i></span></div><p class="festmini s-va has">✦ Pleno Invierno<i class="dots"><u class="r-hc"></u><u class="r-ot"></u></i></p></a><a class="mini" href="#m456601"><h4>Enero <small>4566</small></h4><div class="g"><span class="h">Lu</span><span class="h">Ma</span><span class="h">Ar</span><span class="h">As</span><span class="h">Mi</span><span class="h">Ju</span><span class="h">Vi</span><span class="h">Dr</span><span class="h">Sá</span><span class="h">Do</span><span class="s-cl has">1<i class="dots"><u class="r-hc"></u></i></span><span class="s-cl">2</span><span class="s-cl">3</span><span class="s-cl">4</span><span class="s-cl">5</span><span class="s-cl">6</span><span class="s-cl">7</span><span class="s-cl">8</span><span class="s-fs">9</span><span class="s-fs">10</span><span class="s-cl">11</span><span class="s-cl">12</span><span class="s-cl">13</span><span class="s-cl">14</span><span class="s-cl">15</span><span class="s-cl">16</span><span class="s-cl">17</span><span class="s-cl">18</span><span class="s-fs">19</span><span class="s-fs">20</span><span class="s-cl">21</span><span class="s-cl">22</span><span class="s-cl">23</span><span class="s-cl">24</span><span class="s-cl">25</span><span class="s-cl">26</span><span class="s-cl">27</span><span class="s-cl">28</span><span class="s-ex">29</span><span class="s-ex">30</span></div></a><a class="mini" href="#m456602"><h4>Febrero <small>4566</small></h4><div class="g"><span class="h">Lu</span><span class="h">Ma</span><span class="h">Ar</span><span class="h">As</span><span class="h">Mi</span><span class="h">Ju</span><span class="h">Vi</span><span class="h">Dr</span><span class="h">Sá</span><span class="h">Do</span><span class="s-cl">1</span><span class="s-cl">2</span><span class="s-cl">3</span><span class="s-cl">4</span><span class="s-cl">5</span><span class="s-cl">6</span><span class="s-cl">7</span><span class="s-cl">8</span><span class="s-fs">9</span><span class="s-fs">10</span><span class="s-cl">11</span><span class="s-cl">12</span><span class="s-cl">13</span><span class="s-cl">14</span><span class="s-cl">15</span><span class="s-mt has">16<i class="dots"><u class="r-hc"></u></i></span><span class="s-mt">17</span><span class="s-mt">18</span><span class="s-mt">19</span><span class="s-mt">20</span><span class="s-cl has">21<i class="dots"><u class="r-ot"></u></i></span><span class="s-cl has">22<i class="dots"><u class="r-ot"></u></i></span><span class="s-cl has">23<i class="dots"><u class="r-ot"></u></i></span><span class="s-cl has">24<i class="dots"><u class="r-ot"></u></i></span><span class="s-cl has">25<i class="dots"><u class="r-ot"></u></i></span><span class="s-cl has">26<i class="dots"><u class="r-ot"></u></i></span><span class="s-cl has">27<i class="dots"><u class="r-ot"></u></i></span><span class="s-cl has">28<i class="dots"><u class="r-ot"></u></i></span><span class="s-fs has">29<i class="dots"><u class="r-ot"></u></i></span><span class="s-fs has">30<i class="dots"><u class="r-ot"></u></i></span></div></a><a class="mini" href="#m456603"><h4>Marzo <small>4566</small></h4><div class="g"><span class="h">Lu</span><span class="h">Ma</span><span class="h">Ar</span><span class="h">As</span><span class="h">Mi</span><span class="h">Ju</span><span class="h">Vi</span><span class="h">Dr</span><span class="h">Sá</span><span class="h">Do</span><span class="s-cl has">1<i class="dots"><u class="r-ot"></u></i></span><span class="s-cl has">2<i class="dots"><u class="r-ot"></u></i></span><span class="s-cl has">3<i class="dots"><u class="r-ot"></u></i></span><span class="s-cl has">4<i class="dots"><u class="r-ot"></u></i></span><span class="s-cl has">5<i class="dots"><u class="r-ot"></u></i></span><span class="s-cl has">6<i class="dots"><u class="r-ot"></u></i></span><span class="s-cl has">7<i class="dots"><u class="r-ot"></u></i></span><span class="s-cl has">8<i class="dots"><u class="r-ot"></u></i></span><span class="s-fs has">9<i class="dots"><u class="r-ot"></u></i></span><span class="s-fs has">10<i class="dots"><u class="r-ot"></u></i></span><span class="s-cl">11</span><span class="s-cl">12</span><span class="s-cl">13</span><span class="s-cl">14</span><span class="s-cl has">15<i class="dots"><u class="r-hc"></u></i></span><span class="s-cl has">16<i class="dots"><u class="r-hc"></u></i></span><span class="s-cl has">17<i class="dots"><u class="r-hc"></u></i></span><span class="s-cl has">18<i class="dots"><u class="r-hc"></u></i></span><span class="s-fs has">19<i class="dots"><u class="r-hc"></u></i></span><span class="s-fs">20</span><span class="s-cl">21</span><span class="s-cl">22</span><span class="s-cl">23</span><span class="s-cl">24</span><span class="s-cl">25</span><span class="s-cl">26</span><span class="s-cl">27</span><span class="s-cl">28</span><span class="s-ex">29</span><span class="s-ex">30</span></div><p class="festmini s-va has">✦ Hierbaverde<i class="dots"><u class="r-hc"></u></i></p></a><a class="mini" href="#m456604"><h4>Abril <small>4566</small></h4><div class="g"><span class="h">Lu</span><span class="h">Ma</span><span class="h">Ar</span><span class="h">As</span><span class="h">Mi</span><span class="h">Ju</span><span class="h">Vi</span><span class="h">Dr</span><span class="h">Sá</span><span class="h">Do</span><span class="s-va">1</span><span class="s-va has">2<i class="dots"><u class="r-hc"></u></i></span><span class="s-va has">3<i class="dots"><u class="r-hc"></u></i></span><span class="s-va has">4<i class="dots"><u class="r-hc"></u></i></span><span class="s-va has">5<i class="dots"><u class="r-hc"></u></i></span><span class="s-va">6</span><span class="s-va">7</span><span class="s-va">8</span><span class="s-va">9</span><span class="s-va">10</span><span class="s-cl">11</span><span class="s-cl">12</span><span class="s-cl">13</span><span class="s-cl">14</span><span class="s-cl">15</span><span class="s-cl">16</span><span class="s-cl">17</span><span class="s-cl has">18<i class="dots"><u class="r-hf"></u></i></span><span class="s-fs">19</span><span class="s-fs">20</span><span class="s-cl">21</span><span class="s-cl">22</span><span class="s-cl">23</span><span class="s-cl">24</span><span class="s-cl">25</span><span class="s-cl">26</span><span class="s-cl">27</span><span class="s-cl">28</span><span class="s-fs">29</span><span class="s-fs">30</span></div></a><a class="mini" href="#m456605"><h4>Mayo <small>4566</small></h4><div class="g"><span class="h">Lu</span><span class="h">Ma</span><span class="h">Ar</span><span class="h">As</span><span class="h">Mi</span><span class="h">Ju</span><span class="h">Vi</span><span class="h">Dr</span><span class="h">Sá</span><span class="h">Do</span><span class="s-cl has">1<i class="dots"><u class="r-ot"></u></i></span><span class="s-cl">2</span><span class="s-cl">3</span><span class="s-cl">4</span><span class="s-cl">5</span><span class="s-cl">6</span><span class="s-cl">7</span><span class="s-cl">8</span><span class="s-fs">9</span><span class="s-fs">10</span><span class="s-cl">11</span><span class="s-cl has">12<i class="dots"><u class="r-ot"></u></i></span><span class="s-cl">13</span><span class="s-cl has">14<i class="dots"><u class="r-ot"></u></i></span><span class="s-cl has">15<i class="dots"><u class="r-ot"></u></i></span><span class="s-cl has">16<i class="dots"><u class="r-ot"></u></i></span><span class="s-cl">17</span><span class="s-cl">18</span><span class="s-fs">19</span><span class="s-fs">20</span><span class="s-cl">21</span><span class="s-cl">22</span><span class="s-cl">23</span><span class="s-cl">24</span><span class="s-cl">25</span><span class="s-mt has">26<i class="dots"><u class="r-ot"></u></i></span><span class="s-mt has">27<i class="dots"><u class="r-ot"></u></i></span><span class="s-mt has">28<i class="dots"><u class="r-ot"></u></i></span><span class="s-mt has">29<i class="dots"><u class="r-ot"></u></i></span><span class="s-mt">30</span></div></a><a class="mini" href="#m456606"><h4>Junio <small>4566</small></h4><div class="g"><span class="h">Lu</span><span class="h">Ma</span><span class="h">Ar</span><span class="h">As</span><span class="h">Mi</span><span class="h">Ju</span><span class="h">Vi</span><span class="h">Dr</span><span class="h">Sá</span><span class="h">Do</span><span class="s-cl">1</span><span class="s-cl">2</span><span class="s-cl">3</span><span class="s-cl">4</span><span class="s-cl">5</span><span class="s-cl">6</span><span class="s-cl">7</span><span class="s-cl has">8<i class="dots"><u class="r-ot"></u></i></span><span class="s-fs">9</span><span class="s-fs">10</span><span class="s-cl">11</span><span class="s-cl">12</span><span class="s-cl">13</span><span class="s-cl">14</span><span class="s-cl">15</span><span class="s-cl">16</span><span class="s-cl">17</span><span class="s-cl">18</span><span class="s-fs">19</span><span class="s-fs">20</span><span class="s-cl">21</span><span class="s-cl">22</span><span class="s-cl">23</span><span class="s-cl">24</span><span class="s-cl">25</span><span class="s-cl">26</span><span class="s-cl">27</span><span class="s-cl">28</span><span class="s-ex">29</span><span class="s-ex">30</span></div><p class="festmini s-fi has">✦ Pleno Verano<i class="dots"><u class="r-hc"></u></i></p></a><a class="mini" href="#m456607"><h4>Julio <small>4566</small></h4><div class="g"><span class="h">Lu</span><span class="h">Ma</span><span class="h">Ar</span><span class="h">As</span><span class="h">Mi</span><span class="h">Ju</span><span class="h">Vi</span><span class="h">Dr</span><span class="h">Sá</span><span class="h">Do</span><span class="s-ci">1</span><span class="s-ci">2</span><span class="s-ci">3</span><span class="s-ci">4</span><span class="s-ci">5</span><span class="s-ci">6</span><span class="s-ci">7</span><span class="s-ci">8</span><span class="s-ci">9</span><span class="s-ci has">10<i class="dots"><u class="r-hc"></u></i></span><span class="s-ci">11</span><span class="s-ci">12</span><span class="s-ci">13</span><span class="s-ci">14</span><span class="s-ci">15</span><span class="s-ci">16</span><span class="s-ci">17</span><span class="s-ci">18</span><span class="s-ci">19</span><span class="s-ci">20</span><span class="s-va">21</span><span class="s-va">22</span><span class="s-va">23</span><span class="s-va">24</span><span class="s-va">25</span><span class="s-va has">26<i class="dots"><u class="r-ot"></u></i></span><span class="s-va has">27<i class="dots"><u class="r-ot"></u></i></span><span class="s-va has">28<i class="dots"><u class="r-ot"></u></i></span><span class="s-va has">29<i class="dots"><u class="r-ot"></u></i></span><span class="s-va has">30<i class="dots"><u class="r-ot"></u></i></span></div></a><a class="mini" href="#m456608"><h4>Agosto <small>4566</small></h4><div class="g"><span class="h">Lu</span><span class="h">Ma</span><span class="h">Ar</span><span class="h">As</span><span class="h">Mi</span><span class="h">Ju</span><span class="h">Vi</span><span class="h">Dr</span><span class="h">Sá</span><span class="h">Do</span><span class="s-va has">1<i class="dots"><u class="r-ot"></u></i></span><span class="s-va has">2<i class="dots"><u class="r-ot"></u></i></span><span class="s-va has">3<i class="dots"><u class="r-ot"></u></i></span><span class="s-va has">4<i class="dots"><u class="r-ot"></u></i></span><span class="s-va has">5<i class="dots"><u class="r-ot"></u></i></span><span class="s-va has">6<i class="dots"><u class="r-ot"></u></i></span><span class="s-va has">7<i class="dots"><u class="r-ot"></u></i></span><span class="s-va has">8<i class="dots"><u class="r-ot"></u></i></span><span class="s-va">9</span><span class="s-va">10</span><span class="s-va">11</span><span class="s-va">12</span><span class="s-va">13</span><span class="s-va has">14<i class="dots"><u class="r-ot"></u></i></span><span class="s-va has">15<i class="dots"><u class="r-ot"></u></i></span><span class="s-va has">16<i class="dots"><u class="r-ot"></u></i></span><span class="s-va">17</span><span class="s-va">18</span><span class="s-va">19</span><span class="s-va">20</span><span class="s-va has">21<i class="dots"><u class="r-hf"></u></i></span><span class="s-va has">22<i class="dots"><u class="r-hf"></u></i></span><span class="s-va has">23<i class="dots"><u class="r-hf"></u></i></span><span class="s-va">24</span><span class="s-va">25</span><span class="s-va">26</span><span class="s-va">27</span><span class="s-va">28</span><span class="s-va">29</span><span class="s-va">30</span></div></a></div>
+  </section>
+
+  <h2>El curso de Strixhaven</h2>
+  <p class="lead">Las fechas del curso, para saber cuándo tienes clase y cuándo vacaciones.</p>
+  <table class="terms"><tbody><tr><td>Llegada (dracones 8), exploración y semana de bienvenida</td><td>Dracones 8 de septiembre – Arcanes 13 de septiembre</td><td><span class="st s-ll">Llegada y bienvenida</span></td></tr><tr><td>Primer semestre</td><td>Astres 14 de septiembre – Domingo 30 de noviembre</td><td><span class="st s-cl">Clases</span></td></tr><tr><td>Descanso de otoño</td><td>Jueves 26 de octubre – Domingo 30 de octubre</td><td><span class="st s-mt">Descanso de temporada</span></td></tr><tr><td>Parciales del 1.er semestre</td><td>Sábado 29 de noviembre – Domingo 30 de noviembre</td><td><span class="st s-ex">Exámenes</span></td></tr><tr><td>Vacaciones de invierno (todo diciembre y Pleno Invierno)</td><td>Lunes 1 de diciembre – Pleno Invierno</td><td><span class="st s-va">Vacaciones</span></td></tr><tr><td>Primer semestre (final)</td><td>Lunes 1 de enero – Domingo 30 de enero</td><td><span class="st s-cl">Clases</span></td></tr><tr><td>Finales del 1.er semestre</td><td>Sábado 29 de enero – Domingo 30 de enero</td><td><span class="st s-ex">Exámenes</span></td></tr><tr><td>Segundo semestre</td><td>Lunes 1 de febrero – Domingo 30 de marzo</td><td><span class="st s-cl">Clases</span></td></tr><tr><td>Descanso de invierno</td><td>Jueves 16 de febrero – Domingo 20 de febrero</td><td><span class="st s-mt">Descanso de temporada</span></td></tr><tr><td>Parciales del 2.º semestre</td><td>Sábado 29 de marzo – Domingo 30 de marzo</td><td><span class="st s-ex">Exámenes</span></td></tr><tr><td>Vacaciones de primavera (Hierbaverde y 1-10 de abril)</td><td>Hierbaverde – Domingo 10 de abril</td><td><span class="st s-va">Vacaciones</span></td></tr><tr><td>Segundo semestre</td><td>Lunes 11 de abril – Domingo 30 de junio</td><td><span class="st s-cl">Clases</span></td></tr><tr><td>Descanso de primavera</td><td>Jueves 26 de mayo – Domingo 30 de mayo</td><td><span class="st s-mt">Descanso de temporada</span></td></tr><tr><td>Finales del 2.º semestre</td><td>Sábado 29 de junio – Domingo 30 de junio</td><td><span class="st s-ex">Exámenes</span></td></tr><tr><td>Cierre del curso: notas (4), final de Mage Tower (9), graduación y banquete (18), fin de curso (20)</td><td>Lunes 1 de julio – Domingo 20 de julio</td><td><span class="st s-ci">Cierre del curso</span></td></tr><tr><td>Vacaciones de verano</td><td>Lunes 21 de julio – Domingo 30 de agosto</td><td><span class="st s-va">Vacaciones</span></td></tr></tbody></table>
+
+  <h2>Las fiestas y la fe</h2>
+  <div class="world"><div class="wcard"><h4>La fe de la Aurora</h4><p>La religión de la corte de Heavenfell, con sede en la Catedral de la Aurora de Highcrown. Sus obispos salen de las ramas menores de la Casa Valcrest. Celebra el regreso de la luz: por eso su gran fiesta es el amanecer que sigue a la noche más larga.</p></div><div class="wcard"><h4>Las cinco fiestas del año</h4><p>En Arcavios se celebran cinco grandes fiestas: Pleno Invierno (Midwinter), Hierbaverde (Greengrass), Pleno Verano (Midsummer), Altacosecha (Highharvestide) y la Fiesta de la Luna (Feast of the Moon). Son cinco días sueltos que no pertenecen a ningún mes ni a ninguna decena, y no hay clase. Se celebran en todo el este de Orrithia, cada región a su manera.</p></div><div class="wcard"><h4>Gonnorth en Turrau</h4><p>Turrau sigue a Gonnorth, dios de la pasión y las llamas. Sus fiestas giran alrededor de los Siete Braseros.</p></div><div class="wcard"><h4>En el campus</h4><p>El club Student-Mages of Faith (Melwythorne y Shuvadri Glintmantle) celebra las fiestas sagradas de todos sus miembros. Si quieres celebrar alguna de estas fiestas en el campus, es el sitio.</p></div></div>
+
+  <h2>Mes a mes</h2>
+<section class="month" id="m456509"><header class="mh"><h3>Septiembre</h3><span class="yr">4565 AR</span><span class="term">Llegada</span></header><ol class="evs"><li class="ev r-ot" id="ev0"><div class="when"><b class="rng">5–10</b><span>sep</span><i>Miércoles–Domingo</i></div><div class="body">
+<p class="place"><span class="rg">Otros territorios</span>Jardines de la Paradoja · El Umbral</p>
+<h4>Semana del Portal</h4>
+<p class="txt">Cerca de un centenar de alumnos nuevos de otros planos cruzan el portal y pasan por la Estación de Acogida de Lysandre Vey antes de subir a los carruajes hacia el campus. Los últimos cruzan el domingo 10 por la tarde, con el tiempo justo para la bienvenida. Los Hortelanos montan puestos de semillas y amuletos para los recién llegados.</p><p class="sts">Strixhaven: <span class="st s-fu">Antes del curso</span><span class="st s-ll">Llegada y bienvenida</span></p></div></li><li class="ev r-hf" id="ev1"><div class="when"><b>8</b><span>sep</span><i>Dracones</i></div><div class="body">
+<p class="place"><span class="rg">Heavenfell</span>Puente del Búho</p>
+<h4>Llegada de los alumnos a Strixhaven</h4>
+<p class="txt">El pueblo junto al campus vive su día más lleno del año: carruajes de todo el reino, baúles, familias que se despiden y posaderos que doblan los precios.</p><p class="sts">Strixhaven: <span class="st s-ll">Llegada y bienvenida</span></p></div></li><li class="ev r-ot" id="ev2"><div class="when"><b>15</b><span>sep</span><i>Miércoles</i></div><div class="body">
+<p class="place"><span class="rg">Otros territorios</span>Islas Pinzari · Sareno</p>
+<h4>Cierre de los puertos</h4>
+<p class="txt">Empieza la temporada de tormentas. La Mesa de las Mareas da la última salida a la flota grande y los barcos pequeños quedan en puerto hasta la primavera.</p><p class="sts">Strixhaven: <span class="st s-cl">Clases</span></p></div></li><li class="ev r-hf" id="ev3"><div class="when"><b class="rng">19–20</b><span>sep</span><i>Sábado–Domingo</i></div><div class="body">
+<p class="place"><span class="rg">Heavenfell</span>Everhold</p>
+<h4>Feria de Otoño de Everhold</h4>
+<p class="txt">La gran feria del noreste, organizada por los Everhart del Vado, la rama que abastece a la universidad: grano, vino nuevo, lana y caballos. Es el primer fin de semana en que muchos alumnos bajan a la ciudad.</p><p class="sts">Strixhaven: <span class="st s-fs">Descanso (sábado o domingo)</span></p></div></li></ol></section><section class="month fest" id="falta"><header class="mh"><h3>✦ Altacosecha</h3><span class="yr">4565 AR</span><span class="term">Día fuera de mes · Fiesta sin clase</span></header><ol class="evs"><li class="ev r-hc" id="ev4"><div class="when"><b class="fest">✦</b><span>Fiesta</span><i>fuera de mes</i></div><div class="body">
+<p class="place"><span class="rg">Highcrown</span>Todo Heavenfell · Catedral de la Aurora</p>
+<h4>Altacosecha</h4>
+<p class="txt">Fiesta de la cosecha en el equinoccio de otoño. En Highcrown, los obispos bendicen el primer pan del trigo nuevo en la Catedral y el Rey lo reparte en las escalinatas. En los pueblos hay banquetes en las eras y bailes hasta tarde.</p><p class="sts">Strixhaven: <span class="st s-fi">Fiesta sin clase</span></p></div></li></ol></section><section class="month" id="m456510"><header class="mh"><h3>Octubre</h3><span class="yr">4565 AR</span><span class="term">Descanso de otoño</span></header><ol class="evs"><li class="ev r-hc" id="ev5"><div class="when"><b class="rng">1–5</b><span>oct</span><i>Lunes–Miércoles</i></div><div class="body">
+<p class="place"><span class="rg">Highcrown</span>Highcrown · Salón del Consejo</p>
+<h4>Consejo de Otoño de la Corona</h4>
+<p class="txt">La primera sesión del año del Consejo de la Corona. Con la cosecha contada, se fijan los impuestos y los soldados que cada casa debe a la Corona. Los Everhart vuelven a pedir más voz y los Ashborne vuelven a impedirlo.</p><p class="sts">Strixhaven: <span class="st s-cl">Clases</span></p></div></li><li class="ev r-ot" id="ev6"><div class="when"><b class="rng">12–17</b><span>oct</span><i>Martes–Viernes</i></div><div class="body">
+<p class="place"><span class="rg">Otros territorios</span>Silkmeadow · Gran Bazar</p>
+<h4>Gran Bazar de Otoño</h4>
+<p class="txt">Las últimas caravanas antes de que la nieve cierre los pasos del norte. Es el mercado más grande del año en la Puerta del Mundo: seda nueva, especias del oeste y metal de Grumlet.</p><p class="sts">Strixhaven: <span class="st s-cl">Clases</span></p></div></li><li class="ev r-ot" id="ev7"><div class="when"><b>17</b><span>oct</span><i>Viernes</i></div><div class="body">
+<p class="place"><span class="rg">Otros territorios</span>Gran Imperio Kathorrano · Kathorra</p>
+<h4>Triunfo de Kaerdoon</h4>
+<p class="txt">El Imperio celebra el aniversario de la conquista de Kaerdoon con un desfile de legiones y juegos en las arenas de la capital. En Nuevo Kaerdoon, en Eljor, es día de luto, y el Senado en el exilio enciende una vela por cada familia perdida.</p><p class="sts">Strixhaven: <span class="st s-cl">Clases</span></p></div></li><li class="ev r-ot" id="ev8"><div class="when"><b class="rng">21–25</b><span>oct</span><i>Lunes–Miércoles</i></div><div class="body">
+<p class="place"><span class="rg">Otros territorios</span>Marismas de Bozarth · pueblo de Bozarth</p>
+<h4>Mercado de la Ciénaga</h4>
+<p class="txt">Con la niebla de otoño, el Clan Escamaverde saca la mejor cosecha del año: sanguijuelas, juncos y hierbas de ciénaga. Witherbloom manda a comprar en cantidad.</p><p class="sts">Strixhaven: <span class="st s-cl">Clases</span></p></div></li><li class="ev r-ot" id="ev9"><div class="when"><b>28</b><span>oct</span><i>Dracones</i></div><div class="body">
+<p class="place"><span class="rg">Otros territorios</span>Feradorn · laderas del este</p>
+<h4>Cierre de los Pasos</h4>
+<p class="txt">Caen las primeras ventiscas y las tribus cierran los pasos de montaña hasta la primavera. Los Halcones Grises bajan a Heavenfell con lo último que queda por vender.</p><p class="sts">Strixhaven: <span class="st s-mt">Descanso de temporada</span></p></div></li></ol></section><section class="month fest" id="fluna"><header class="mh"><h3>✦ Fiesta de la Luna</h3><span class="yr">4565 AR</span><span class="term">Día fuera de mes · Fiesta sin clase</span></header><ol class="evs"><li class="ev r-hf" id="ev10"><div class="when"><b class="fest">✦</b><span>Fiesta</span><i>fuera de mes</i></div><div class="body">
+<p class="place"><span class="rg">Heavenfell</span>Todo Heavenfell</p>
+<h4>Fiesta de la Luna</h4>
+<p class="txt">La noche de los muertos. Se ponen velas en las ventanas para guiar a los difuntos, se visitan los cementerios y se cena con un plato vacío en la mesa. En Highcrown, la Catedral de la Aurora lee los nombres de los nobles fallecidos ese año.</p><p class="sts">Strixhaven: <span class="st s-fi">Fiesta sin clase</span></p></div></li></ol></section><section class="month" id="m456511"><header class="mh"><h3>Noviembre</h3><span class="yr">4565 AR</span><span class="term">Parciales del 1.er semestre</span></header><ol class="evs"><li class="ev r-hc" id="ev11"><div class="when"><b>12</b><span>nov</span><i>Martes</i></div><div class="body">
+<p class="place"><span class="rg">Highcrown</span>Highcrown · Salón del Consejo y Archivo Real</p>
+<h4>Día de la Carta</h4>
+<p class="txt">Aniversario de la Carta de Fueros que da a Strixhaven su gobierno propio. Una delegación de la universidad lleva al Archivo Real una copia renovada del texto, y la Guardia Real y la Guardia Dragón forman juntas en la puerta, sin mirarse.</p><p class="sts">Strixhaven: <span class="st s-cl">Clases</span></p></div></li><li class="ev r-ot" id="ev12"><div class="when"><b>20</b><span>nov</span><i>Domingo</i></div><div class="body">
+<p class="place"><span class="rg">Otros territorios</span>Grumlet</p>
+<h4>Día del Tratado</h4>
+<p class="txt">Aniversario de los tratados con Heavenfell. La familia Cobrehondo lo celebra con el delegado de la Corona; la Galería Negra lo llama «día de la cadena» y para las minas.</p><p class="sts">Strixhaven: <span class="st s-fs">Descanso (sábado o domingo)</span></p></div></li></ol></section><section class="month" id="m456512"><header class="mh"><h3>Diciembre</h3><span class="yr">4565 AR</span><span class="term">Vacaciones de invierno</span></header><ol class="evs"><li class="ev r-hc" id="ev13"><div class="when"><b class="rng">11 dic – Pleno Invierno</b><span></span><i>Lunes – fiesta</i></div><div class="body">
+<p class="place"><span class="rg">Highcrown</span>Highcrown · Mercado del Puente de Plata</p>
+<h4>Mercado de Invierno</h4>
+<p class="txt">El puente cubierto se llena de faroles, castañas, paño grueso y regalos de Pleno Invierno. Los tintoreros Merriwether presentan aquí sus colores de la temporada.</p><p class="sts">Strixhaven: <span class="st s-va">Vacaciones</span></p></div></li><li class="ev r-hf" id="ev14"><div class="when"><b>25</b><span>dic</span><i>Miércoles</i></div><div class="body">
+<p class="place"><span class="rg">Heavenfell</span>Everhold · castillo de los Everhart</p>
+<h4>Banquete de los Arrendatarios</h4>
+<p class="txt">Los duques de Everhart abren el castillo a sus arrendatarios, a sus clientes y a los Everhart del Vado, la rama que abastece a la universidad, como cada invierno antes de Pleno Invierno. Es su manera de recordar que en el noreste nada se mueve sin ellos.</p><p class="sts">Strixhaven: <span class="st s-va">Vacaciones</span></p></div></li></ol></section><section class="month fest" id="finv"><header class="mh"><h3>✦ Pleno Invierno</h3><span class="yr">4565 AR</span><span class="term">Día fuera de mes · Vacaciones</span></header><ol class="evs"><li class="ev r-ot" id="ev15"><div class="when"><b class="fest">✦</b><span>Fiesta</span><i>fuera de mes</i></div><div class="body">
+<p class="place"><span class="rg">Otros territorios</span>Turrau · las Bóvedas</p>
+<h4>Lectura de los Braseros</h4>
+<p class="txt">En la noche más larga, los sacerdotes miran qué fuego de Gonnorth arde más alto. Esa familia tendrá la última palabra durante el año. La Casa Ashkarra gana desde hace diez años.</p><p class="sts">Strixhaven: <span class="st s-va">Vacaciones</span></p></div></li><li class="ev r-hc" id="ev16"><div class="when"><b class="fest">✦</b><span>Fiesta</span><i>fuera de mes</i></div><div class="body">
+<p class="place"><span class="rg">Highcrown</span>Highcrown · Catedral de la Aurora y Palacio de la Corona Alta</p>
+<h4>Pleno Invierno y Misa de la Aurora</h4>
+<p class="txt">La gran fiesta del reino. La noche más larga se pasa en vela y al amanecer se celebra la Misa de la Aurora en la Catedral. Esa noche hay baile en el Palacio de la Corona Alta: los Valcrest y los Ashborne reciben a las grandes casas del reino.</p><p class="sts">Strixhaven: <span class="st s-va">Vacaciones</span></p></div></li></ol></section><section class="month" id="m456601"><header class="mh"><h3>Enero</h3><span class="yr">4566 AR</span><span class="term">Finales del 1.er semestre</span></header><ol class="evs"><li class="ev r-hc" id="ev17"><div class="when"><b>1</b><span>ene</span><i>Lunes</i></div><div class="body">
+<p class="place"><span class="rg">Highcrown</span>Highcrown · Palacio de la Corona Alta</p>
+<h4>Año Nuevo y Día de los Juramentos</h4>
+<p class="txt">Comienza 4566 AR. Los señores del reino, o sus herederos, renuevan su juramento de lealtad ante el Rey. Por orden de rango: primero los Ashborne, luego los duques.</p><p class="sts">Strixhaven: <span class="st s-cl">Clases</span></p></div></li></ol></section><section class="month" id="m456602"><header class="mh"><h3>Febrero</h3><span class="yr">4566 AR</span><span class="term">Descanso de invierno</span></header><ol class="evs"><li class="ev r-hc" id="ev18"><div class="when"><b>16</b><span>feb</span><i>Jueves</i></div><div class="body">
+<p class="place"><span class="rg">Highcrown</span>Highcrown</p>
+<h4>Cumpleaños del Rey</h4>
+<p class="txt">Desfile de la Guardia Real, campanas en todas las iglesias y pan y vino gratis en las plazas. En palacio, una cena para la corte.</p><p class="sts">Strixhaven: <span class="st s-mt">Descanso de temporada</span></p></div></li><li class="ev r-ot" id="ev19"><div class="when"><b class="rng">21 feb – 10 mar</b><span></span><i>Lunes–Domingo</i></div><div class="body">
+<p class="place"><span class="rg">Otros territorios</span>Gran Imperio Kathorrano · Tor-Kathorra</p>
+<h4>El desierto florece</h4>
+<p class="txt">La breve temporada de lluvias de final de invierno hace florecer el desierto durante dos decenas. Los kathorranos lo celebran con mercados de flores y bodas.</p><p class="sts">Strixhaven: <span class="st s-cl">Clases</span></p></div></li></ol></section><section class="month" id="m456603"><header class="mh"><h3>Marzo</h3><span class="yr">4566 AR</span><span class="term">Parciales del 2.º semestre</span></header><ol class="evs"><li class="ev r-hc" id="ev20"><div class="when"><b class="rng">15–19</b><span>mar</span><i>Miércoles–Sábado</i></div><div class="body">
+<p class="place"><span class="rg">Highcrown</span>Highcrown · Salón del Consejo</p>
+<h4>Consejo de Primavera de la Corona</h4>
+<p class="txt">Segunda sesión del Consejo. Se deciden las obras de caminos y puentes del año y los permisos de los gremios. Este año se habla del deshielo y de las crecidas del gran río.</p><p class="sts">Strixhaven: <span class="st s-cl">Clases</span></p></div></li></ol></section><section class="month fest" id="fhier"><header class="mh"><h3>✦ Hierbaverde</h3><span class="yr">4566 AR</span><span class="term">Día fuera de mes · Vacaciones</span></header><ol class="evs"><li class="ev r-hc" id="ev21"><div class="when"><b class="fest">✦</b><span>Fiesta</span><i>fuera de mes</i></div><div class="body">
+<p class="place"><span class="rg">Highcrown</span>Todo Heavenfell · Catedral de la Aurora</p>
+<h4>Hierbaverde</h4>
+<p class="txt">La fiesta del equinoccio de primavera. En Highcrown sale de la Catedral la Procesión de las Flores; en el campo se siembra el primer surco y se cuelgan ramas verdes en las puertas.</p><p class="sts">Strixhaven: <span class="st s-va">Vacaciones</span></p></div></li></ol></section><section class="month" id="m456604"><header class="mh"><h3>Abril</h3><span class="yr">4566 AR</span><span class="term">Vacaciones de primavera</span></header><ol class="evs"><li class="ev r-hc" id="ev22"><div class="when"><b class="rng">2–5</b><span>abr</span><i>Martes–Miércoles</i></div><div class="body">
+<p class="place"><span class="rg">Highcrown</span>Highcrown · Liza Real junto al río</p>
+<h4>Gran Torneo de la Corona</h4>
+<p class="txt">Justas, combate a pie, tiro con arco y un torneo de escuderos para jóvenes nobles. Desde hace años hay una exhibición de magia, y la Guardia Real y la Guardia Dragón discuten cada año quién protege el palco.</p><p class="sts">Strixhaven: <span class="st s-va">Vacaciones</span></p></div></li><li class="ev r-hf" id="ev23"><div class="when"><b>18</b><span>abr</span><i>Dracones</i></div><div class="body">
+<p class="place"><span class="rg">Heavenfell</span>Vadoancho</p>
+<h4>Fiesta de las Barcazas</h4>
+<p class="txt">Con el río ya deshelado llegan las primeras barcazas de hierro de Grumlet. El puerto lo celebra con carreras de botes y una feria en los muelles.</p><p class="sts">Strixhaven: <span class="st s-cl">Clases</span></p></div></li></ol></section><section class="month" id="m456605"><header class="mh"><h3>Mayo</h3><span class="yr">4566 AR</span><span class="term">Descanso de primavera</span></header><ol class="evs"><li class="ev r-ot" id="ev24"><div class="when"><b>1</b><span>may</span><i>Lunes</i></div><div class="body">
+<p class="place"><span class="rg">Otros territorios</span>Eljor · Nuevo Kaerdoon</p>
+<h4>Elección de cónsules en el exilio</h4>
+<p class="txt">Kaerdoon elegía cada año a sus dos cónsules en esta fecha. El Senado en el exilio mantiene la votación. Los refugiados de todo el continente votan por carta, también los de la embajada de Highcrown.</p><p class="sts">Strixhaven: <span class="st s-cl">Clases</span></p></div></li><li class="ev r-ot" id="ev25"><div class="when"><b>12</b><span>may</span><i>Martes</i></div><div class="body">
+<p class="place"><span class="rg">Otros territorios</span>Feradorn</p>
+<h4>Apertura de los Pasos</h4>
+<p class="txt">Se abren los pasos de montaña. Bajan las primeras tribus con lana y sal de roca.</p><p class="sts">Strixhaven: <span class="st s-cl">Clases</span></p></div></li><li class="ev r-ot" id="ev26"><div class="when"><b class="rng">14–16</b><span>may</span><i>Astres–Jueves</i></div><div class="body">
+<p class="place"><span class="rg">Otros territorios</span>Silkmeadow · Palacio de la Puerta</p>
+<h4>Jubileo de la Reina de Silkmeadow</h4>
+<p class="txt">Veinte años de reinado de la Casa Saffrane. Silkmeadow celebra tres días de fiesta y baja sus peajes a la mitad. En Highcrown, la embajada de Silkmeadow da una recepción a la que quiere ir toda la corte.</p><p class="sts">Strixhaven: <span class="st s-cl">Clases</span></p></div></li><li class="ev r-ot" id="ev27"><div class="when"><b class="rng">26–29</b><span>may</span><i>Jueves–Sábado</i></div><div class="body">
+<p class="place"><span class="rg">Otros territorios</span>Chimneycomb · Mercado de Chatarra</p>
+<h4>Exhibición del Gran Taller</h4>
+<p class="txt">Los aspirantes presentan sus inventos ante el Gran Taller para ganarse un asiento. A la vez, el Mercado de Chatarra pone a la venta lo que el Taller dio por viejo este año.</p><p class="sts">Strixhaven: <span class="st s-mt">Descanso de temporada</span></p></div></li></ol></section><section class="month" id="m456606"><header class="mh"><h3>Junio</h3><span class="yr">4566 AR</span><span class="term">Finales del 2.º semestre</span></header><ol class="evs"><li class="ev r-ot" id="ev28"><div class="when"><b>8</b><span>jun</span><i>Dracones</i></div><div class="body">
+<p class="place"><span class="rg">Otros territorios</span>Doradur · Alto Filón</p>
+<h4>Primera fundición del mithral</h4>
+<p class="txt">Con la nieve ya fuera de las minas altas se funde el primer mithral del año. Los bancos de Dorahold fijan su precio para todo el continente.</p><p class="sts">Strixhaven: <span class="st s-cl">Clases</span></p></div></li></ol></section><section class="month fest" id="fver"><header class="mh"><h3>✦ Pleno Verano</h3><span class="yr">4566 AR</span><span class="term">Día fuera de mes · Fiesta sin clase</span></header><ol class="evs"><li class="ev r-hc" id="ev29"><div class="when"><b class="fest">✦</b><span>Fiesta</span><i>fuera de mes</i></div><div class="body">
+<p class="place"><span class="rg">Highcrown</span>Todo Heavenfell · jardines del Palacio</p>
+<h4>Pleno Verano</h4>
+<p class="txt">La noche más corta del año. Hay hogueras en las colinas, música en las calles y fiesta en los jardines del Palacio de la Corona Alta hasta el amanecer.</p><p class="sts">Strixhaven: <span class="st s-fi">Fiesta sin clase</span></p></div></li></ol></section><section class="month" id="m456607"><header class="mh"><h3>Julio</h3><span class="yr">4566 AR</span><span class="term">Cierre del curso: notas · Vacaciones de verano</span></header><ol class="evs"><li class="ev r-hc" id="ev30"><div class="when"><b>10</b><span>jul</span><i>Domingo</i></div><div class="body">
+<p class="place"><span class="rg">Highcrown</span>Highcrown · Palacio de la Corona Alta</p>
+<h4>Aniversario de la boda real</h4>
+<p class="txt">Se celebra la boda del Rey con su pareja de la Casa Ashborne. Los Ashborne lo convierten cada año en una exhibición de poder: banquete, regalos y nombramientos para sus aliados.</p><p class="sts">Strixhaven: <span class="st s-ci">Cierre del curso</span></p></div></li><li class="ev r-ot" id="ev31"><div class="when"><b class="rng">26 jul – 8 ago</b><span></span><i>Jueves–Dracones</i></div><div class="body">
+<p class="place"><span class="rg">Otros territorios</span>Feradorn · Valle del Encuentro</p>
+<h4>El Encuentro de las tribus</h4>
+<p class="txt">La reunión anual de todas las tribus de Feradorn: comercio, banquetes, bodas y decisiones sobre el Nexillok.</p><p class="sts">Strixhaven: <span class="st s-va">Vacaciones</span></p></div></li></ol></section><section class="month" id="m456608"><header class="mh"><h3>Agosto</h3><span class="yr">4566 AR</span><span class="term">Vacaciones de verano</span></header><ol class="evs"><li class="ev r-ot" id="ev32"><div class="when"><b class="rng">14–16</b><span>ago</span><i>Astres–Jueves</i></div><div class="body">
+<p class="place"><span class="rg">Otros territorios</span>Islas Pinzari · Sareno</p>
+<h4>Regata de la Mesa de las Mareas</h4>
+<p class="txt">Las grandes casas compiten con sus barcos más rápidos. La casa ganadora elige primero las rutas del año siguiente.</p><p class="sts">Strixhaven: <span class="st s-va">Vacaciones</span></p></div></li><li class="ev r-hf" id="ev33"><div class="when"><b class="rng">21–23</b><span>ago</span><i>Lunes–Arcanes</i></div><div class="body">
+<p class="place"><span class="rg">Heavenfell</span>Everhold</p>
+<h4>Torneo del Duque</h4>
+<p class="txt">El torneo de verano de los Everhart, más pequeño que el de la Corona pero muy querido en el noreste. Los jóvenes de la casa abren las justas.</p><p class="sts">Strixhaven: <span class="st s-va">Vacaciones</span></p></div></li></ol></section>
+
+  <h2>Por territorio</h2>
+  <div class="terrs"><div class="terr r-hc"><h4>Highcrown <small>12</small></h4><ul><li><a href="#ev4"><span class="d">✦</span>Altacosecha</a><small>Todo Heavenfell</small></li><li><a href="#ev5"><span class="d">1 oct</span>Consejo de Otoño de la Corona</a><small>Highcrown</small></li><li><a href="#ev11"><span class="d">12 nov</span>Día de la Carta</a><small>Highcrown</small></li><li><a href="#ev13"><span class="d">11 dic</span>Mercado de Invierno</a><small>Highcrown</small></li><li><a href="#ev16"><span class="d">✦</span>Pleno Invierno y Misa de la Aurora</a><small>Highcrown</small></li><li><a href="#ev17"><span class="d">1 ene</span>Año Nuevo y Día de los Juramentos</a><small>Highcrown</small></li><li><a href="#ev18"><span class="d">16 feb</span>Cumpleaños del Rey</a><small>Highcrown</small></li><li><a href="#ev20"><span class="d">15 mar</span>Consejo de Primavera de la Corona</a><small>Highcrown</small></li><li><a href="#ev21"><span class="d">✦</span>Hierbaverde</a><small>Todo Heavenfell</small></li><li><a href="#ev22"><span class="d">2 abr</span>Gran Torneo de la Corona</a><small>Highcrown</small></li><li><a href="#ev29"><span class="d">✦</span>Pleno Verano</a><small>Todo Heavenfell</small></li><li><a href="#ev30"><span class="d">10 jul</span>Aniversario de la boda real</a><small>Highcrown</small></li></ul></div><div class="terr r-hf"><h4>Heavenfell <small>6</small></h4><ul><li><a href="#ev1"><span class="d">8 sep</span>Llegada de los alumnos a Strixhaven</a><small>Puente del Búho</small></li><li><a href="#ev3"><span class="d">19 sep</span>Feria de Otoño de Everhold</a><small>Everhold</small></li><li><a href="#ev10"><span class="d">✦</span>Fiesta de la Luna</a><small>Todo Heavenfell</small></li><li><a href="#ev14"><span class="d">25 dic</span>Banquete de los Arrendatarios</a><small>Everhold</small></li><li><a href="#ev23"><span class="d">18 abr</span>Fiesta de las Barcazas</a><small>Vadoancho</small></li><li><a href="#ev33"><span class="d">21 ago</span>Torneo del Duque</a><small>Everhold</small></li></ul></div><div class="terr r-ot"><h4>Otros territorios <small>16</small></h4><ul><li><a href="#ev0"><span class="d">5 sep</span>Semana del Portal</a><small>Jardines de la Paradoja</small></li><li><a href="#ev2"><span class="d">15 sep</span>Cierre de los puertos</a><small>Islas Pinzari</small></li><li><a href="#ev6"><span class="d">12 oct</span>Gran Bazar de Otoño</a><small>Silkmeadow</small></li><li><a href="#ev7"><span class="d">17 oct</span>Triunfo de Kaerdoon</a><small>Gran Imperio Kathorrano</small></li><li><a href="#ev8"><span class="d">21 oct</span>Mercado de la Ciénaga</a><small>Marismas de Bozarth</small></li><li><a href="#ev9"><span class="d">28 oct</span>Cierre de los Pasos</a><small>Feradorn</small></li><li><a href="#ev12"><span class="d">20 nov</span>Día del Tratado</a><small>Grumlet</small></li><li><a href="#ev15"><span class="d">✦</span>Lectura de los Braseros</a><small>Turrau</small></li><li><a href="#ev19"><span class="d">21 feb</span>El desierto florece</a><small>Gran Imperio Kathorrano</small></li><li><a href="#ev24"><span class="d">1 may</span>Elección de cónsules en el exilio</a><small>Eljor</small></li><li><a href="#ev25"><span class="d">12 may</span>Apertura de los Pasos</a><small>Feradorn</small></li><li><a href="#ev26"><span class="d">14 may</span>Jubileo de la Reina de Silkmeadow</a><small>Silkmeadow</small></li><li><a href="#ev27"><span class="d">26 may</span>Exhibición del Gran Taller</a><small>Chimneycomb</small></li><li><a href="#ev28"><span class="d">8 jun</span>Primera fundición del mithral</a><small>Doradur</small></li><li><a href="#ev31"><span class="d">26 jul</span>El Encuentro de las tribus</a><small>Feradorn</small></li><li><a href="#ev32"><span class="d">14 ago</span>Regata de la Mesa de las Mareas</a><small>Islas Pinzari</small></li></ul></div></div>
+
+
+  <footer>
+    <span>Calendario de fiestas y eventos de Orrithia, curso 4565–4566 AR. Las fechas pueden cambiar por decisión de la Corona o de cada territorio.</span>
+    <span class="sig">Oficina de Registro · Biblioplex</span>
+  </footer>
+</main>

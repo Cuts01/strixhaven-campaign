@@ -1,13 +1,31 @@
 # Strixhaven · Año 0
 
-Datos de la campaña para la app [DnDSheet](https://cuts01.github.io/DnDSheet/): calendario, cursos, clubes, equipos de Mage Tower, trabajos, reglas y guía.
+Datos y documentos de la campaña para los jugadores. Todo lo que hay aquí es **público**: no pongas secretos de DM.
 
-## Para jugadores
+## La app (DnDSheet)
+
+`campaign.json` lleva los datos de la campaña para la app [DnDSheet](https://cuts01.github.io/DnDSheet/): calendario, cursos, clubes, equipos de Mage Tower, trabajos, reglas y guía.
 
 1. En la app, activa **Datos > Campañas > Usar campañas**.
 2. En la pestaña **Campaña**, toca **Importar campaña** y elige `campaign.json` (o pega este link en **Link de actualización**):
    `https://github.com/Cuts01/strixhaven-campaign`
 3. Listo. Cada vez que abres la app con internet, revisa este repo y se actualiza sola. Tu horario, notas y día actual no se tocan.
+
+## Documentos para alumnos
+
+En la carpeta [`documentos/`](documentos/). Los `.html` se abren en el navegador (descárgalos y ábrelos) y los `.pdf` sirven para imprimir.
+
+| Carpeta | Qué es |
+|---|---|
+| [`panel-del-alumno/`](documentos/panel-del-alumno/) | **Empieza aquí.** Todo lo de esta carpeta en una sola página con pestañas (Inicio, Horario, Calendario, Clubes y becas, Relaciones, Mapas), más un registro de tus relaciones que se guarda en tu navegador. |
+| [`calendario-decenal/`](documentos/calendario-decenal/) | La decena de 10 días, el calendario del curso 4565–4566 y qué días hay clase, cuáles no y cuáles son libres. |
+| [`calendario-de-orrithia/`](documentos/calendario-de-orrithia/) | Fiestas, ferias y eventos conocidos de Orrithia a lo largo del año. |
+| [`cursos/`](documentos/cursos/) | Catálogo de cursos, hoja de inscripción del Año 0 y el selector de horario interactivo. |
+| [`planificador/`](documentos/planificador/) | Planificador decenal para apuntar clases, clubes, trabajo y estudio (A4 apaisado). |
+| [`lideres-de-clubes/`](documentos/lideres-de-clubes/) | Qué hace cada club y equipo de Mage Tower, con su capitán y cocapitán. |
+| [`becas/`](documentos/becas/) | Becas deportivas: quién las da, cuánto y qué piden. |
+| [`mapas/`](documentos/mapas/) | Mapa del campus central y mapa general de Strixhaven, con los lugares numerados. |
+| [`npcs-conocidos/`](documentos/npcs-conocidos/) | La gente que vas conociendo. El DM lo va llenando poco a poco. |
 
 ## Para el DM
 
@@ -15,4 +33,4 @@ Edita `campaign.json` (a mano o pidiéndoselo a Claude; las instrucciones para C
 
 Al subir un cambio, GitHub revisa que el archivo siga siendo válido (pestaña **Actions**). Si sale en rojo, la app de los jugadores ignora esa versión hasta que se arregle.
 
-Lo que se sube aquí es **público**: no pongas secretos de DM.
+Los documentos de `documentos/` son copias de las versiones para alumnos. Los originales y sus generadores se quedan fuera del repo porque llevan notas del DM. El panel sí se genera aquí: `python3 scripts/panel/gen.py documentos campaign.json documentos/panel-del-alumno/panel-del-alumno.html`.

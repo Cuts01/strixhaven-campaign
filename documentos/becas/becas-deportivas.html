@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Becas Deportivas (alumnos)</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&amp;family=Alegreya:ital,wght@0,400;0,600;1,400&amp;family=Alegreya+Sans+SC:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --paper: #f5f6f8; --sheet: #ffffff; --ink: #1c2233; --muted: #5a6275; --rule: #d6d9e2;
+  --gold: #a07a1f; --gold-soft: #f6efdc; --navy: #1f2a4a;
+  --lor: #b23a2e; --pri: #c4452b; --pri2: #2f5fb3; --qua: #2f8a5b; --qua2: #2a6fa8; --sil: #2a2a2a; --sil2: #c9ccd4; --wit: #2b3a2a; --wit2: #5f8f3c; --gen: #6b5a9a; --inv: #8a6d3b;
+  --display: "Cinzel", "Trajan Pro", Georgia, serif;
+  --body: "Alegreya", Georgia, "Times New Roman", serif;
+  --label: "Alegreya Sans SC", "Gill Sans", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #10131c; --sheet: #171b27; --ink: #e8e9ee; --muted: #a2a8b8; --rule: #2c3245;
+  --gold: #d8b25a; --gold-soft: #2a2416; --navy: #0b1020; --sil: #d9dbe2; --wit: #8fb46a; --gen: #a593d6; --inv: #c9a66b; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --paper: #10131c; --sheet: #171b27; --ink: #e8e9ee; --muted: #a2a8b8; --rule: #2c3245;
+  --gold: #d8b25a; --gold-soft: #2a2416; --navy: #0b1020; --sil: #d9dbe2; --wit: #8fb46a; --gen: #a593d6; --inv: #c9a66b; color-scheme: dark }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 32px 48px }
+.sheet { max-width: 920px; margin: 0 auto; background: var(--sheet); border: 1px solid var(--rule); padding: clamp(20px, 5vw, 56px) }
+.crest { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; padding-bottom: 24px; border-bottom: 3px double var(--gold) }
+.crest svg { width: 92px; height: auto }
+.eyebrow { font-family: var(--label); letter-spacing: .14em; font-size: 14px; color: var(--gold); margin: 0 }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(26px, 5vw, 42px); line-height: 1.1; margin: 4px 0 6px; text-wrap: balance; letter-spacing: .02em }
+.subtitle { margin: 0; color: var(--muted); font-style: italic }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 20px 0 0; padding: 0; list-style: none; font-family: var(--label); font-size: 15px; letter-spacing: .04em; color: var(--muted) }
+.meta b { color: var(--ink); font-weight: 700 }
+.notice { margin: 28px 0 0; padding: 16px 20px; border-left: 4px solid var(--navy); background: color-mix(in srgb, var(--navy) 6%, transparent) }
+.notice p { margin: 0 }
+.notice ul { margin: 6px 0 0; padding-left: 20px }
+.notice li + li { margin-top: 4px }
+h2 { font-family: var(--display); font-size: 22px; letter-spacing: .06em; margin: 48px 0 4px; text-wrap: balance }
+.section-lead { margin: 0 0 18px; color: var(--muted); max-width: 70ch }
+.required { border: 2px solid var(--gold); background: var(--gold-soft); padding: 18px 20px 12px; position: relative; margin-top: 14px }
+.stamp { position: absolute; top: -14px; right: 18px; background: var(--gold); color: var(--sheet); font-family: var(--label); font-weight: 700; letter-spacing: .16em; font-size: 13px; padding: 4px 12px }
+.required h3 { font-family: var(--display); font-size: 18px; letter-spacing: .05em; margin: 0 0 6px }
+.required p, .required ul { margin: 0 0 8px }
+.required ul { padding-left: 20px }
+.paytable { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 15.5px }
+.paytable th { font-family: var(--label); font-weight: 700; letter-spacing: .1em; font-size: 13px; color: var(--muted); text-align: left; border-bottom: 1px solid var(--gold); padding: 4px 8px 4px 0 }
+.paytable td { padding: 6px 8px 6px 0; border-bottom: 1px solid color-mix(in srgb, var(--gold) 30%, transparent); vertical-align: top }
+.fairt td:first-child { font-weight: 600 }
+.paytable td.n { white-space: nowrap; font-weight: 600; font-variant-numeric: tabular-nums }
+.tag { font-family: var(--label); font-size: 12px; letter-spacing: .12em; padding: 1px 7px; border: 1px solid currentColor; color: var(--gold); white-space: nowrap; vertical-align: 2px }
+.tag.prop { color: var(--muted) }
+.course { display: grid; grid-template-columns: 92px 1fr; gap: 18px; padding: 20px 0; border-bottom: 1px solid var(--rule) }
+.list .course:last-child { border-bottom: 0 }
+.code { font-family: var(--label); font-weight: 700; letter-spacing: .08em; font-size: 14px; color: var(--accent, var(--muted)); padding-top: 3px; display: flex; flex-direction: column; gap: 2px; font-variant-numeric: tabular-nums }
+.code .hr { color: var(--muted); font-weight: 500 }
+.code .pay { font-family: var(--display); font-size: 24px; color: var(--gold); letter-spacing: .02em }
+.course .body { min-width: 0 }
+h4 { font-family: var(--body); font-weight: 600; font-size: 20px; line-height: 1.25; margin: 0; text-wrap: balance }
+.orig { margin: 0 0 6px; font-style: italic; color: var(--muted); font-size: 15px }
+.desc { margin: 4px 0 10px; max-width: 64ch }
+dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 22px; margin: 0 }
+dl div { min-width: 0 }
+dl .wide { grid-column: 1 / -1 }
+dt { font-family: var(--label); font-size: 13px; letter-spacing: .12em; color: var(--muted) }
+dd { margin: 0; font-size: 15.5px }
+.src { font-family: var(--label); font-size: 11.5px; letter-spacing: .12em; color: var(--gold); border: 1px solid var(--gold); padding: 0 5px; margin-left: 6px; white-space: nowrap; vertical-align: 1px }
+.members { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 12px }
+.members .lbl { font-family: var(--label); font-size: 13px; letter-spacing: .12em; color: var(--muted); margin-right: 4px }
+.who { display: inline-flex; align-items: baseline; gap: 6px; padding: 3px 10px 3px 8px; border: 1px solid var(--rule); background: color-mix(in srgb, var(--accent) 7%, transparent); font-size: 15px; line-height: 1.3 }
+.who i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); align-self: center; flex: none }
+.who small { font-family: var(--label); font-size: 12.5px; letter-spacing: .06em; color: var(--muted) }
+.who.sug { border-style: dashed; background: transparent }
+.college { margin-top: 30px }
+.col-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding-bottom: 8px; border-bottom: 2px solid var(--accent) }
+.col-head h3 { font-family: var(--display); font-size: 20px; margin: 0; letter-spacing: .05em; color: var(--accent) }
+.col-sub { font-style: italic; color: var(--muted) }
+.count { margin-left: auto; font-family: var(--label); font-weight: 700; color: var(--muted); font-size: 15px }
+.swatch { width: 22px; height: 14px; align-self: center; background: linear-gradient(90deg, var(--accent) 50%, var(--accent2) 50%) }
+.c-gen { --accent: var(--gen); --accent2: var(--gold) }
+.c-lor { --accent: var(--lor); --accent2: var(--sil2) }
+.c-pri { --accent: var(--pri); --accent2: var(--pri2) }
+.c-qua { --accent: var(--qua); --accent2: var(--qua2) }
+.c-sil { --accent: var(--sil); --accent2: var(--sil2) }
+.c-wit { --accent: var(--wit); --accent2: var(--wit2) }
+.c-inv { --accent: var(--inv); --accent2: var(--gold) }
+.fair { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px }
+.fair li { border-top: 1px solid var(--rule); padding-top: 8px; font-size: 15.5px }
+.minis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; margin-top: 8px }
+.mini { padding: 14px 0; border-bottom: 1px solid var(--rule); break-inside: avoid; --accent: var(--gen) }
+.mini h4 { font-size: 18px }
+.mini .spon { margin: 2px 0 0; font-family: var(--label); font-size: 14px; letter-spacing: .05em; color: var(--gen) }
+.mini .spon span { color: var(--muted) }
+.mini .desc { margin: 4px 0 4px; font-size: 15.5px }
+.mini .sk { margin: 0; font-size: 14.5px; color: var(--muted) }
+.mini .sk b { font-family: var(--label); letter-spacing: .08em; font-weight: 700 }
+.mini .members { margin-top: 8px }
+.mini.secret { --accent: var(--sil) }
+.mini.secret .spon { color: var(--ink) }
+.secretbox { margin-top: 26px; border: 1px dashed var(--muted); padding: 6px 20px 4px }
+.secretbox h3 { font-family: var(--display); font-size: 18px; letter-spacing: .05em; margin: 12px 0 0 }
+.secretbox p.section-lead { margin-bottom: 0 }
+.secretbox .mini:last-child, .minis .mini:nth-last-child(-n+2) { border-bottom: 0 }
+.notes { margin: 0; padding-left: 20px }
+.notes li + li { margin-top: 6px }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 15px; color: var(--muted); margin: 0 0 6px }
+footer { margin-top: 44px; padding-top: 16px; border-top: 3px double var(--gold); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 15px }
+.sig { font-family: var(--display); color: var(--ink) }
+@media (max-width: 640px) {
+  .paytable td.n { white-space: normal }
+  .paytable { font-size: 14.5px }
+  .crest { grid-template-columns: 1fr; justify-items: start }
+  .course { grid-template-columns: 1fr; gap: 4px }
+  .code { flex-direction: row; gap: 10px }
+  dl, .fair, .minis { grid-template-columns: 1fr }
+  .minis .mini:nth-last-child(2) { border-bottom: 1px solid var(--rule) }
+}
+@media print {
+  body { background: #fff; padding: 0 }
+  .sheet { border: 0; max-width: none; padding: 0 }
+  .course, .mini, .required, .fair li { break-inside: avoid }
+  .col-head, h2 { break-after: avoid }
+}
+.lvl { font-family: var(--display); font-weight: 700; white-space: nowrap }
+.lvl.full { color: var(--gold) }
+.becas td { font-size: 15.5px }
+@media print { .becas tr { break-inside: avoid } }
+</style></head><body>
+<main class="sheet">
+<header class="crest">
+<svg aria-label="Escudo de Strixhaven" role="img" viewbox="0 0 100 110">
+<path d="M50 4 L92 18 V54 C92 80 72 98 50 106 C28 98 8 80 8 54 V18 Z" fill="var(--navy)" stroke="var(--gold)" stroke-width="3"></path>
+<path d="M50 22 C38 22 30 32 30 44 C30 58 40 66 50 76 C60 66 70 58 70 44 C70 32 62 22 50 22 Z" fill="none" stroke="var(--gold)" stroke-width="2.5"></path>
+<circle cx="42" cy="44" fill="var(--gold)" r="6"></circle><circle cx="58" cy="44" fill="var(--gold)" r="6"></circle>
+<circle cx="42" cy="44" fill="var(--navy)" r="2.4"></circle><circle cx="58" cy="44" fill="var(--navy)" r="2.4"></circle>
+<path d="M47 52 L50 58 L53 52 Z" fill="var(--gold)"></path>
+<path d="M30 30 L22 18 M70 30 L78 18" stroke="var(--gold)" stroke-linecap="round" stroke-width="2.5"></path>
+<path d="M24 86 Q50 74 76 86" fill="none" stroke="var(--gold)" stroke-width="2"></path>
+</svg>
+<div>
+<p class="eyebrow">Universidad de Strixhaven · Oficina de Vida Estudiantil · Versión para alumnos</p>
+<h1>Becas Deportivas</h1>
+<p class="subtitle">Curso 4565 AR · Niveles, clubes con beca y reglas</p>
+</div>
+</header>
+<ul class="meta">
+<li><b>3</b> niveles</li>
+<li><b>15</b> clubes con beca o premio</li>
+<li>Beca completa: <b>5 po</b> por decena</li>
+<li>Media beca: <b>2 po 5 pp</b> por decena</li>
+</ul>
+<h2>Los niveles</h2>
+<p class="section-lead">El reparto sigue la popularidad de cada deporte en el campus. Cuanto más público mueve, más paga la universidad.</p>
+<table class="paytable becas">
+<thead><tr><th>Nivel</th><th>Para quién</th><th>Plazas</th><th>Qué cubre</th></tr></thead>
+<tbody><tr><td><span class="lvl full">Beca completa</span></td><td><b>Mage Tower</b>: titulares del equipo, solo de 1.º a 3.º.</td><td>5 o 6 por año</td><td>Toda la matrícula + <b>5 po por decena</b> (55 po en el primer semestre), igual que un trabajo.</td></tr><tr><td><span class="lvl">Media beca</span></td><td>Suplentes de <b>Mage Tower</b>. Los mejores de los <b>deportes de duelo</b>: duelos arcanos de Silverquill o Prismari y, si se usan en la campaña, carreras de escoba o de grifos. Los clubes de la lista de abajo marcados con media beca. <b>Es el máximo para un alumno de Año 0.</b></td><td>Pocas; las concede la Oficina de Vida Estudiantil</td><td>Media matrícula + <b>2 po 5 pp por decena</b> (27 po 5 pp en el primer semestre).</td></tr><tr><td><span class="lvl">Sin beca, con premio</span></td><td><b>Ajedrez dragón</b> y otros deportes mentales o de club (ver la lista de abajo).</td><td>—</td><td>Nada durante el curso. Quien gana el <b>torneo anual</b> se lleva una bolsa de oro o un objeto mágico.</td></tr></tbody>
+</table>
+<h2>Becas por club</h2>
+<p class="section-lead">Los clubes de la Guía de Clubes y Trabajos que tienen beca o premio. Las reglas de abajo valen para todos, incluida la de Año 0.</p>
+<table class="paytable becas">
+<thead><tr><th>Club</th><th>Nivel</th><th>Por qué</th></tr></thead>
+<tbody><tr><td>Club Intramuros de Silkball</td><td><span class="lvl">Media beca</span></td><td>El deporte de equipo más visto después de Mage Tower. Media beca para los titulares.</td></tr><tr><td>Asociación de Lanzadores Competitivos</td><td><span class="lvl">Media beca</span></td><td>Puntería mágica: cuenta como deporte de duelo. Media beca para los mejores de la competición de cada estación.</td></tr><tr><td>Orden de la Espada</td><td><span class="lvl">Media beca</span></td><td>Combate con armas; cuenta como deporte de duelo. Media beca para quien llega a la final del torneo anual.</td></tr><tr><td>Club de Lucha</td><td><span class="lvl">Media beca</span></td><td>Combate sin magia; cuenta como deporte de duelo. Media beca para los campeones de luchador y de escapista.</td></tr><tr><td>Liga de Corredores Extraordinarios</td><td><span class="lvl">Media beca</span></td><td>Carrera anual por categorías. Media beca para el ganador de cada categoría.</td></tr><tr><td>Animadores de la Torre de Magos</td><td><span class="lvl">Media beca</span></td><td>Van a todos los partidos de Mage Tower. Media beca solo para los capitanes.</td></tr><tr><td>Asociación de la Banda de Espectáculos</td><td><span class="lvl">Media beca</span></td><td>Toca en los partidos del Estadio. Media beca para los músicos fijos de la banda.</td></tr><tr><td>Club de Ajedrez Dragón</td><td><span class="lvl">Premio</span></td><td>Torneo anual con bolsa de oro u objeto mágico.</td></tr><tr><td>Club Intramuros de Gimnasia</td><td><span class="lvl">Premio</span></td><td>Compiten entre ellos; premio para el mejor ejercicio del año.</td></tr><tr><td>Club Intramuros de Danza Acuática</td><td><span class="lvl">Premio</span></td><td>Premio a la mejor coreografía del año.</td></tr><tr><td>Sociedad de Levantadores de Hierro</td><td><span class="lvl">Premio</span></td><td>Premio a quien bate el récord del año.</td></tr><tr><td>Club de Debate</td><td><span class="lvl">Premio</span></td><td>Premio al ganador del debate público de cada estación.</td></tr><tr><td>Club de Oratoria</td><td><span class="lvl">Premio</span></td><td>Premio al ganador del concurso anual.</td></tr><tr><td>Alianza Matemática</td><td><span class="lvl">Premio</span></td><td>Premio al ganador del concurso anual de velocidad.</td></tr><tr><td>Club de Preguntas</td><td><span class="lvl">Premio</span></td><td>Premio al equipo ganador del concurso anual.</td></tr></tbody>
+</table>
+<p><b>Sin beca:</b> Gremio Dramático de los Comediantes, Distinguida Sociedad de Bellas Artes, Sociedad de Lenguas Muertas, Sociedad Histórica de la Guardia Dragón, Gremio de Rol en Vivo, Strixhaven Star, Futuros Emprendedores de Strixhaven, Club de Horticultura Fantástica, Magos Estudiantes de la Fe y todos los demás clubes de la guía. Son clubes de afición o de estudio, no de competición. Los clubes secretos, por supuesto, tampoco.</p>
+<h2>Reglas</h2>
+<ul class="notes"><li><b>La beca ocupa un club y el trabajo.</b> El equipo cuenta como uno de los 3 clubes que puede tener cada alumno, y la beca sustituye al trabajo. Un becado no puede trabajar, pero sí estar en otros 2 clubes.</li><li><b>Se cobra igual que un trabajo:</b> al empezar cada decena.</li><li><b>Se pierde si bajan las notas.</b> Quien suspende un examen y va a tutorías pierde la beca hasta que apruebe otro, igual que pierde los clubes y el trabajo.</li><li><b>Se pierde si te mandan al banquillo.</b> Un titular de Mage Tower que pasa a suplente baja a media beca. Quien deja el equipo la pierde del todo.</li><li><b>Los de Año 0 solo optan a media beca.</b> Pueden ganarla jugando en el equipo de Mage Tower del colegio al que tienden o destacando en un deporte de duelo, pero no a la beca completa. Al entrar en su colegio en 1.º, un titular puede subir a beca completa.</li><li><b>El equipo da lo mismo que un club:</b> un dado de estudiante (d4) y un punto de relación con un PNJ del equipo.</li></ul>
+<footer>
+<span>Las pruebas de los equipos se hacen durante la Semana de Bienvenida.</span>
+<span class="sig">Zoei · Vida Estudiantil</span>
+</footer>
+</main>
+</body></html>

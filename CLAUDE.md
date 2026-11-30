@@ -122,3 +122,14 @@ Agregar una optativa nueva de Quandrix, martes y jueves de 11:00 a 12:30:
 { "id": "QUA135", "code": "QUA 135", "name": "...", "college": "Quandrix", "required": false, "level2": false,
   "desc": "...", "room": "...", "prof": "...", "blocks": [ { "day": 2, "start": 660, "end": 750 }, { "day": 6, "start": 660, "end": 750 } ] }
 ```
+
+## Carpeta `documentos/`
+
+Guarda las versiones **para alumnos** de los documentos de la campaña (HTML y PDF), una carpeta por documento, listadas en el `README.md`. No son leídas por la app. Reglas:
+
+- Solo material que los jugadores puedan ver: nada de notas del DM, motivaciones, secretos, ganchos de trama ni fichas de personajes.
+- **Nada de PNJ** (directorios de alumnos o profesores, galería, descripciones, dónde se les ve, rumores). La única excepción es `documentos/npcs-conocidos/`, que el DM va llenando poco a poco: añade a alguien solo cuando el DM lo pida, con lo que el DM indique que se revela.
+- Los nombres que ya salen en `campaign.json` (profesores de cada curso, presidencia y vicepresidencia de clubes, capitanes) se pueden quedar.
+- Al añadir o quitar un documento, actualiza la tabla del `README.md`.
+- No subas PDF de libros oficiales (copyright).
+- `documentos/panel-del-alumno/panel-del-alumno.html` junta todos los documentos en una página con pestañas. Si cambias cualquier documento, `campaign.json` (notas, guía o eventos) o `npcs-conocidos/`, regenéralo con `python3 scripts/panel/gen.py documentos campaign.json documentos/panel-del-alumno/panel-del-alumno.html`. Para añadir un documento al panel, añádelo a `FRAMES` en `scripts/panel/gen.py` y su botón en `scripts/panel/tpl.html`. Todo debe verse dentro del panel: nada de enlaces que abran pestañas nuevas.

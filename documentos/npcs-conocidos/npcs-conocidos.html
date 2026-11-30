@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NPC's Conocidos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Alegreya:ital,wght@0,400;0,600;1,400&family=Alegreya+Sans+SC:wght@500;700&display=swap">
+<style>
+:root{--paper:#f5f6f8;--sheet:#fff;--ink:#1c2233;--muted:#5a6275;--rule:#d6d9e2;--gold:#a07a1f;--gold-soft:#f6efdc;--navy:#1f2a4a;
+--display:"Cinzel",Georgia,serif;--body:"Alegreya",Georgia,serif;--label:"Alegreya Sans SC","Gill Sans",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#10131c;--sheet:#171b27;--ink:#e8e9ee;--muted:#a2a8b8;--rule:#2c3245;--gold:#d8b25a;--gold-soft:#2a2416;--navy:#0b1020;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#10131c;--sheet:#171b27;--ink:#e8e9ee;--muted:#a2a8b8;--rule:#2c3245;--gold:#d8b25a;--gold-soft:#2a2416;--navy:#0b1020;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;padding:32px 16px 48px}
+.sheet{max-width:920px;margin:0 auto;background:var(--sheet);border:1px solid var(--rule);padding:clamp(20px,4vw,48px)}
+header{border-bottom:2px solid var(--gold);padding-bottom:16px;margin-bottom:24px;text-align:center}
+.kicker{font-family:var(--label);letter-spacing:.08em;color:var(--gold);margin:0}
+h1{font-family:var(--display);font-size:clamp(28px,5vw,40px);margin:4px 0;color:var(--ink)}
+.sub{color:var(--muted);margin:0}
+h2{font-family:var(--display);font-size:22px;border-bottom:1px solid var(--rule);padding-bottom:4px;margin:32px 0 12px}
+.lead{color:var(--muted);margin:-4px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.club{border:1px solid var(--rule);border-top:3px solid var(--gold);padding:12px 14px;break-inside:avoid;background:var(--sheet)}
+.club h3{font-family:var(--display);font-size:17px;margin:0 0 6px}
+.club p{margin:0 0 10px;font-size:15.5px}
+dl{margin:0;display:grid;gap:4px}
+dl div{display:grid;grid-template-columns:92px 1fr;gap:6px}
+dt{font-family:var(--label);color:var(--gold);font-size:14px}
+dd{margin:0;font-size:15px}
+footer{margin-top:32px;color:var(--muted);font-size:14px;text-align:center}
+@page{size:A4;margin:12mm}
+@media print{body{background:#fff;padding:0}.sheet{border:0;padding:0}}
+.npc{display:grid;grid-template-columns:minmax(0,280px) 1fr;gap:20px;border:1px solid var(--rule);border-top:3px solid var(--gold);padding:16px;margin:0 0 16px;break-inside:avoid}
+.npc img{width:100%;height:auto;display:block;border:1px solid var(--rule)}
+.npc h2{margin:0;border:0;padding:0;font-size:24px}
+.npc .linea{font-family:var(--label);color:var(--gold);margin:2px 0 10px}
+.npc .txt>p{margin:0 0 8px;font-size:16px}
+.npc dl{margin-top:10px}
+.npc dl div{grid-template-columns:110px 1fr}
+@media (max-width:640px){.npc{grid-template-columns:1fr}}
+</style></head>
+<body><div class="sheet">
+<header><p class="kicker">Universidad de Strixhaven · Cuaderno del alumno</p>
+<h1>NPC's Conocidos</h1>
+<p class="sub">La gente que ya conoces en Strixhaven. Esta hoja crece a medida que conoces a más gente.</p></header>
+<article class="npc"><img src="img/rowan-kenrith.jpg" alt="Retrato de Rowan Kenrith" width="560" height="420">
+<div class="txt"><h2>Rowan Kenrith</h2><p class="linea">Chispa impulsiva</p>
+<p>Pelo rubio en una trenza larga, ojos azules y gesto decidido. Cuando se enfada le chisporrotean los dedos. Lleva el uniforme como si fuera una armadura.</p><p>Impulsiva y directa: se lanza antes de pensar. Su magia es de rayos.</p>
+<dl><div><dt>Raza</dt><dd>Humana</dd></div><div><dt>Edad y altura</dt><dd>19 años · 165 cm</dd></div><div><dt>Curso</dt><dd>Año 0 · Estudios Generales (se inclina por Lorehold)</dd></div><div><dt>Origen</dt><dd>De otro plano; llegó por el portal de los Jardines de la Paradoja con su gemelo, Will.</dd></div><div><dt>Club</dt><dd>Asociación de Lanzadores Competitivos</dd></div><div><dt>Trabajo</dt><dd>Ninguno</dd></div></dl></div></article><article class="npc"><img src="img/will-kenrith.jpg" alt="Retrato de Will Kenrith" width="560" height="420">
+<div class="txt"><h2>Will Kenrith</h2><p class="linea">Escarcha metódica</p>
+<p>Pelo rubio corto y ordenado, ojos azules y gesto serio. Cuando se pone nervioso el aire a su alrededor se enfría. Lleva el uniforme abrochado hasta arriba.</p><p>Metódico y estudioso; prefiere entender antes de actuar. Su magia es de hielo.</p>
+<dl><div><dt>Raza</dt><dd>Humano</dd></div><div><dt>Edad y altura</dt><dd>19 años · 175 cm</dd></div><div><dt>Curso</dt><dd>Año 0 · Estudios Generales (se inclina por Quandrix)</dd></div><div><dt>Origen</dt><dd>De otro plano; llegó por el portal de los Jardines de la Paradoja con su gemela, Rowan.</dd></div><div><dt>Club</dt><dd>Entusiastas de Artefactos Antiguos</dd></div><div><dt>Trabajo</dt><dd>Ninguno</dd></div></dl></div></article><article class="npc"><img src="img/rootha-squallheart.jpg" alt="Retrato de Rootha Squallheart" width="560" height="420">
+<div class="txt"><h2>Rootha Squallheart</h2><p class="linea">Artista volcánica</p>
+<p>Piel verde, melena roja y rebelde, colmillos pequeños y manos manchadas de pintura y ceniza. Su ropa casi siempre tiene alguna quemadura de magia.</p><p>Temperamental: empieza obras enormes y a veces las destruye. Su magia es imprevisible.</p>
+<dl><div><dt>Raza</dt><dd>Orca</dd></div><div><dt>Edad y altura</dt><dd>21 años · 179 cm</dd></div><div><dt>Curso</dt><dd>2.º de Prismari</dd></div><div><dt>Origen</dt><dd>Arcavios. Quinta generación de su familia en Prismari; su madre, Samara Squallheart, es una lanzadora famosa.</dd></div><div><dt>Club</dt><dd>Distinguida Sociedad de Bellas Artes</dd></div><div><dt>Trabajo</dt><dd>Ninguno</dd></div></dl></div></article><article class="npc"><img src="img/nora-ann-wu.jpg" alt="Retrato de Nora Ann Wu" width="560" height="420">
+<div class="txt"><h2>Nora Ann Wu</h2><p class="linea">Monitora de la residencia del Año 0</p>
+<p>Pelo negro corto, sonrisa constante, delantal de cerámica sobre el uniforme y manos manchadas de barro. Siempre lleva una taza torcida de regalo en el bolso.</p><p>Siempre sonriente y generosa con su tiempo; ayuda a quien lo necesite. Hace tazas horribles en el torno y se las regala a sus amigos.</p>
+<dl><div><dt>Raza</dt><dd>Humana</dd></div><div><dt>Edad y altura</dt><dd>22 años · 163 cm</dd></div><div><dt>Curso</dt><dd>2.º de Prismari</dd></div><div><dt>Origen</dt><dd>Arcavios.</dd></div><div><dt>Club</dt><dd>Distinguida Sociedad de Bellas Artes</dd></div><div><dt>Trabajo</dt><dd>Monitora de las residencias</dd></div></dl></div></article>
+<footer>Solo lo que se sabe a simple vista. Lo demás tendrás que descubrirlo.</footer>
+</div></body></html>
+
