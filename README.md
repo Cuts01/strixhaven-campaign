@@ -17,6 +17,7 @@ En la carpeta [`documentos/`](documentos/). Los `.html` se abren en el navegador
 
 | Carpeta | Qué es |
 |---|---|
+| [`panel-del-alumno/`](documentos/panel-del-alumno/) | **Empieza aquí.** Todo lo de esta carpeta en una sola página con pestañas (Inicio, Horario, Calendario, Clubes y becas, Relaciones, Mapas), más un registro de tus relaciones que se guarda en tu navegador. |
 | [`calendario-decenal/`](documentos/calendario-decenal/) | La decena de 10 días, el calendario del curso 4565–4566 y qué días hay clase, cuáles no y cuáles son libres. |
 | [`calendario-de-orrithia/`](documentos/calendario-de-orrithia/) | Fiestas, ferias y eventos conocidos de Orrithia a lo largo del año. |
 | [`cursos/`](documentos/cursos/) | Catálogo de cursos, hoja de inscripción del Año 0 y el selector de horario interactivo. |
@@ -32,4 +33,4 @@ Edita `campaign.json` (a mano o pidiéndoselo a Claude; las instrucciones para C
 
 Al subir un cambio, GitHub revisa que el archivo siga siendo válido (pestaña **Actions**). Si sale en rojo, la app de los jugadores ignora esa versión hasta que se arregle.
 
-Los documentos de `documentos/` son copias de las versiones para alumnos. Los originales y sus generadores se quedan fuera del repo porque llevan notas del DM.
+Los documentos de `documentos/` son copias de las versiones para alumnos. Los originales y sus generadores se quedan fuera del repo porque llevan notas del DM. El panel sí se genera aquí: `python3 scripts/panel/gen.py documentos campaign.json documentos/panel-del-alumno/panel-del-alumno.html`.

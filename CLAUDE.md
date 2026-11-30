@@ -132,3 +132,4 @@ Guarda las versiones **para alumnos** de los documentos de la campaña (HTML y P
 - Los nombres que ya salen en `campaign.json` (profesores de cada curso, presidencia y vicepresidencia de clubes, capitanes) se pueden quedar.
 - Al añadir o quitar un documento, actualiza la tabla del `README.md`.
 - No subas PDF de libros oficiales (copyright).
+- `documentos/panel-del-alumno/panel-del-alumno.html` junta todos los documentos en una página con pestañas. Si cambias cualquier documento, `campaign.json` (notas, guía o eventos) o `npcs-conocidos/`, regenéralo con `python3 scripts/panel/gen.py documentos campaign.json documentos/panel-del-alumno/panel-del-alumno.html`. Para añadir un documento al panel, añádelo a `FRAMES` en `scripts/panel/gen.py` y su botón en `scripts/panel/tpl.html`. Todo debe verse dentro del panel: nada de enlaces que abran pestañas nuevas.
