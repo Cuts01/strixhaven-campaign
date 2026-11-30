@@ -21,7 +21,7 @@ En la carpeta [`documentos/`](documentos/). Los `.html` se abren en el navegador
 | [`calendario-de-orrithia/`](documentos/calendario-de-orrithia/) | Fiestas, ferias y eventos conocidos de Orrithia a lo largo del año. |
 | [`cursos/`](documentos/cursos/) | Catálogo de cursos, hoja de inscripción del Año 0 y el selector de horario interactivo. |
 | [`planificador/`](documentos/planificador/) | Planificador decenal para apuntar clases, clubes, trabajo y estudio (A4 apaisado). |
-| [`clubes-y-trabajos/`](documentos/clubes-y-trabajos/) | Guía de clubes y trabajos del campus, con presidencia y vicepresidencia de cada club. |
+| [`lideres-de-clubes/`](documentos/lideres-de-clubes/) | Qué hace cada club y equipo de Mage Tower, con su capitán y cocapitán. |
 | [`becas/`](documentos/becas/) | Becas deportivas: quién las da, cuánto y qué piden. |
 | [`mapas/`](documentos/mapas/) | Mapa del campus central y mapa general de Strixhaven, con los lugares numerados. |
 | [`npcs-conocidos/`](documentos/npcs-conocidos/) | La gente que vas conociendo. El DM lo va llenando poco a poco. |
