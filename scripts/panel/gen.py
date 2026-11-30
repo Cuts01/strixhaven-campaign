@@ -11,7 +11,7 @@ e = html.escape
 
 FECHA = "30 de noviembre de 2026"
 NEWS = [
-    ("30 nov.", "Los cursos duran todo el año: las optativas se eligen una vez, en septiembre, y siguen hasta junio. Clubes y trabajo, cada semestre."),
+    ("30 nov.", "Los cursos y los clubes duran todo el año: se eligen una vez, en septiembre. El trabajo se puede dejar cuando quieras."),
     ("30 nov.", "Relaciones: al escribir un nombre salen sugerencias para elegir rápido."),
     ("30 nov.", "El portal pasa a ser un panel: todo se ve aquí mismo, por pestañas. Nueva pestaña de Relaciones."),
     ("29 nov.", "Nuevas hojas: Líderes de Clubes y NPC's Conocidos."),

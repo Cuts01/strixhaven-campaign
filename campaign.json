@@ -5,7 +5,7 @@
   "id": "strixhaven-4565-ano0",
   "name": "Strixhaven · Año 0",
   "dm": "",
-  "notes": "Año 0 · Estudios Generales · curso 4565-4566 AR (primer semestre, otoño de 4565).\nObligatorias: GEN 101, GEN 102 y GEN 103 (ya inscrito).\nOptativas: de 1 a 3. Las de Nivel 2.º año no tienen límite, pero no se recomiendan (DC 7).\nLos cursos duran todo el año: las optativas se eligen una vez, en septiembre, y siguen hasta junio. Los clubes y el trabajo se eligen cada semestre.\nChecks de clase: 2d6 contra DC 3; estudiar da dados extra.\nClubes: hasta 3 (el equipo de Mage Tower cuenta como uno; no da Student Die, da un favor).\nTrabajo: uno como máximo, 5 gp por semana.\nBecas: Mage Tower es el único deporte con beca completa; los demás deportes dan media beca (2 gp por semana).\nAlgunos cursos dan media proficiency en una skill si te va bien.\nMeses de 30 días. Todo confirmado por el DM.",
+  "notes": "Año 0 · Estudios Generales · curso 4565-4566 AR (primer semestre, otoño de 4565).\nObligatorias: GEN 101, GEN 102 y GEN 103 (ya inscrito).\nOptativas: de 1 a 3. Las de Nivel 2.º año no tienen límite, pero no se recomiendan (DC 7).\nOptativas y clubes se eligen una vez, en septiembre, y duran todo el año, hasta junio.\nChecks de clase: 2d6 contra DC 3; estudiar da dados extra.\nClubes: hasta 3 (el equipo de Mage Tower cuenta como uno; no da Student Die, da un favor).\nTrabajo: uno como máximo, 5 gp por semana; puedes dejarlo cuando quieras.\nBecas: Mage Tower es el único deporte con beca completa; los demás deportes dan media beca (2 gp por semana).\nAlgunos cursos dan media proficiency en una skill si te va bien.\nMeses de 30 días. Todo confirmado por el DM.",
   "strixhaven": true,
   "calendar": {
    "dayNames": [
@@ -91,15 +91,8 @@
     "id": "ev-vuelta-clase",
     "week": 12,
     "day": 1,
-    "title": "Vuelta a clase, con las mismas optativas",
+    "title": "Vuelta a clase, con las mismas optativas y clubes",
     "notes": ""
-   },
-   {
-    "id": "ev-eleccion-s2",
-    "week": 13,
-    "day": 1,
-    "title": "Se abre la elección de clubes y trabajo del segundo semestre (hasta el dracones 28 de enero)",
-    "notes": "Las optativas no se vuelven a elegir: duran todo el curso."
    },
    {
     "id": "ev-finales-s1",
@@ -2950,7 +2943,7 @@
    "guide": [
     {
      "title": "Fechas del curso",
-     "text": "Arcanes 13 de septiembre, 16:00: último momento para entregar las optativas (mostrador B4 de la Biblioplex).\nAstres 14 de septiembre: empiezan las clases.\nLas tres primeras semanas son de prueba: puedes asistir, cambiar o dejar optativas.\nDracones 8 de octubre: cierre de altas y bajas, al terminar la tercera semana. Desde ahí tus optativas quedan fijas hasta junio y dejar una clase cuenta como suspenso.\nLos cursos duran todo el año, de septiembre a junio, en dos semestres. Primer semestre: del 14 de septiembre al 30 de enero, con parciales el 29 y 30 de noviembre, vacaciones todo diciembre y finales el 29 y 30 de enero. Segundo semestre: del 1 de febrero al 30 de junio, con parciales el 29 y 30 de marzo y finales el 29 y 30 de junio.\nLas optativas se eligen una sola vez. Los clubes y el trabajo se vuelven a elegir para el segundo semestre (del 11 al 28 de enero)."
+     "text": "Arcanes 13 de septiembre, 16:00: último momento para entregar las optativas (mostrador B4 de la Biblioplex).\nAstres 14 de septiembre: empiezan las clases.\nLas tres primeras semanas son de prueba: puedes asistir, cambiar o dejar optativas.\nDracones 8 de octubre: cierre de altas y bajas, al terminar la tercera semana. Desde ahí tus optativas quedan fijas hasta junio y dejar una clase cuenta como suspenso.\nLos cursos duran todo el año, de septiembre a junio, en dos semestres. Primer semestre: del 14 de septiembre al 30 de enero, con parciales el 29 y 30 de noviembre, vacaciones todo diciembre y finales el 29 y 30 de enero. Segundo semestre: del 1 de febrero al 30 de junio, con parciales el 29 y 30 de marzo y finales el 29 y 30 de junio.\nLas optativas y los clubes se eligen una sola vez y duran todo el curso. El trabajo es uno solo y puedes dejarlo cuando quieras."
     },
     {
      "title": "Optativas y colegio",
