@@ -11,6 +11,7 @@ e = html.escape
 
 FECHA = "30 de noviembre de 2026"
 NEWS = [
+    ("30 nov.", "Relaciones: al escribir un nombre salen sugerencias para elegir rápido."),
     ("30 nov.", "El portal pasa a ser un panel: todo se ve aquí mismo, por pestañas. Nueva pestaña de Relaciones."),
     ("29 nov.", "Nuevas hojas: Líderes de Clubes y NPC's Conocidos."),
 ]
@@ -108,6 +109,63 @@ for m in re.finditer(r'<h2[^>]*>([^<]+)</h2>\s*(?:<p class="linea">([^<]*)</p>)?
     known.append({"name": html.unescape(m.group(1).strip()), "tag": html.unescape((m.group(2) or "").strip())})
 assert known, "no se encontraron personas en NPC's conocidos"
 
+# ---- Sugerencias para Relaciones: SOLO nombres que los jugadores ya ven (NPC's conocidos, campaign.json y los PJ) ----
+PJ = ["Liora Rosethorn", "Bastian Everhart", "Barty", "Fern Berry", "Pispirus Nais", "Luka Doe"]
+TITLES = r"^(Profesor(?:a|es|as)?|Decan(?:o|a|os|as)|Instructor(?:a)?|Entrenador(?:a)?)\s+"
+people = {}
+def add(name, role):
+    name = re.sub(r"\s+", " ", name).strip(" .;,")
+    if len(name) < 3 or len(name) > 60 or not name[0].isupper():
+        return
+    r = people.setdefault(name, [])
+    if role not in r:
+        r.append(role)
+def staff(txt, role):
+    for part in re.split(r"\s+·\s+ayudante:\s+", txt or ""):
+        part = part.split(" · ")[0].split(";")[0]
+        part = re.sub(TITLES, "", part.strip())
+        for n in re.split(r"\s+[ye]\s+(?:la |el )?", part):
+            n = re.split(r",| es | que | prepara ", n)[0]
+            n = re.sub(TITLES, "", n.strip())
+            add(n, role)
+def student(txt, role):
+    if not txt:
+        return
+    m = re.match(r"([^(]+?)\s*\(([^)]*)\)", txt)
+    extra = ""
+    if m:
+        bits = [b for b in m.group(2).split(" · ") if b not in role]
+        extra = " · " + " · ".join(bits) if bits else ""
+    add(m.group(1) if m else txt, role + extra)
+for k in known:
+    add(k["name"], "NPC conocido · " + k["tag"] if k["tag"] else "NPC conocido")
+for n in PJ:
+    add(n, "Personaje jugador")
+cat = CAMP["catalog"]
+for c in cat["courses"]:
+    parts = re.split(r"\s+·\s+ayudante:\s+", c.get("prof") or "")
+    staff(parts[0], f"Profesorado · {c['code']}")
+    for a in parts[1:]:
+        staff(a, f"Ayudante · {c['code']}")
+for c in cat["clubs"]:
+    student(c.get("president"), f"Presidencia · {c['name']}")
+    student(c.get("vice"), f"Vicepresidencia · {c['name']}")
+    staff(c.get("sponsor"), f"Patrocina · {c['name']}")
+for t in cat["teams"]:
+    student(t.get("captain"), f"Capitanía · {t['name']}")
+    student(t.get("vice"), f"Cocapitanía · {t['name']}")
+    staff(t.get("coach"), f"Entrena · {t['name']}")
+for j in cat["jobs"]:
+    staff(j.get("boss"), f"Jefatura · {j['name']}")
+# une «Shaile» con «Shaile Talonrook»: un nombre de una palabra que empieza un nombre más largo
+for short in [n for n in people if " " not in n]:
+    longs = [n for n in people if n != short and n.startswith(short + " ")]
+    if len(longs) == 1:
+        for r in people.pop(short):
+            if r not in people[longs[0]]:
+                people[longs[0]].append(r)
+suggest = [{"name": n, "tag": " / ".join(r[:2]) + (" …" if len(r) > 2 else "")} for n, r in sorted(people.items(), key=lambda x: x[0].lower())]
+
 tpl = (HERE / "tpl.html").read_text()
 page = (tpl.replace("%%FECHA%%", FECHA)
         .replace("%%NEWS%%", news_html)
@@ -116,7 +174,8 @@ page = (tpl.replace("%%FECHA%%", FECHA)
         .replace("%%EVENTS%%", ev_html)
         .replace("%%TERM%%", e(CAMP["calendar"]["term"]))
         .replace("%%KNOWN%%", json.dumps(known, ensure_ascii=False).replace("<", "\\u003c"))
+        .replace("%%SUGGEST%%", json.dumps(suggest, ensure_ascii=False).replace("<", "\\u003c"))
         .replace("%%MODES%%", json.dumps(modes))
         .replace("%%DOCS%%", json.dumps(docs, ensure_ascii=False).replace("<", "\\u003c")))
 OUT.write_text(page)
-print(OUT, f"{len(page)/1e6:.1f} MB", "conocidos:", [k["name"] for k in known])
+print(OUT, f"{len(page)/1e6:.1f} MB", "conocidos:", [k["name"] for k in known], "sugerencias:", len(suggest))
