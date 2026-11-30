@@ -1,0 +1,606 @@
+<title>Selector de Horario</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Alegreya:ital,wght@0,400;0,600;1,400&family=Alegreya+Sans+SC:wght@500;700&display=swap">
+<style>
+/* Layout: one academic sheet — sticky tally bar, the student's ten-day calendar, then the catalogue to tick from */
+:root {
+  --paper: #f5f6f8; --sheet: #ffffff; --ink: #1c2233; --muted: #5a6275; --rule: #c9cdd8; --rule-soft: #e4e6ec;
+  --gold: #a07a1f; --gold-soft: #f6efdc; --navy: #1f2a4a; --bad: #b4232c; --bad-soft: #fbe9ea; --ok: #3f7a4a;
+  --c: #2a4a8a; --c-soft: #eef2fa; --s: #9a6a1c; --s-soft: #fbf4e6; --l: #3f7a4a; --l-soft: #eef6ef;
+  --gen: #6b5a9a; --lor: #b23a2e; --pri: #2f5fb3; --qua: #2f8a5b; --sil: #4a4a52; --wit: #5f8f3c;
+  --club: #7a4a8a; --team: #9a6a1c; --job: #2f6f73;
+  --display: "Cinzel", "Trajan Pro", Georgia, serif;
+  --body: "Alegreya", Georgia, "Times New Roman", serif;
+  --label: "Alegreya Sans SC", "Gill Sans", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #10131c; --sheet: #171b27; --ink: #e8e9ee; --muted: #a2a8b8; --rule: #3a4157; --rule-soft: #272d3e;
+  --gold: #d8b25a; --gold-soft: #2a2416; --navy: #0b1020; --bad: #f07a80; --bad-soft: #3a1c20; --ok: #8cc79a;
+  --c: #8fb0f0; --c-soft: #1a2236; --s: #e0b46a; --s-soft: #2a2316; --l: #8cc79a; --l-soft: #17271c;
+  --gen: #a593d6; --lor: #e98a7e; --pri: #8fb0f0; --qua: #7fcf9f; --sil: #d9dbe2; --wit: #a8cf80;
+  --club: #c99ad8; --team: #e0b46a; --job: #7fc8cc; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --paper: #10131c; --sheet: #171b27; --ink: #e8e9ee; --muted: #a2a8b8; --rule: #3a4157; --rule-soft: #272d3e;
+  --gold: #d8b25a; --gold-soft: #2a2416; --navy: #0b1020; --bad: #f07a80; --bad-soft: #3a1c20; --ok: #8cc79a;
+  --c: #8fb0f0; --c-soft: #1a2236; --s: #e0b46a; --s-soft: #2a2316; --l: #8cc79a; --l-soft: #17271c;
+  --gen: #a593d6; --lor: #e98a7e; --pri: #8fb0f0; --qua: #7fcf9f; --sil: #d9dbe2; --wit: #a8cf80;
+  --club: #c99ad8; --team: #e0b46a; --job: #7fc8cc; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.45; margin: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 48px }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper) }
+.sheet { max-width: 1180px; margin: 0 auto; background: var(--sheet); border: 1px solid var(--rule); padding: clamp(14px, 3vw, 34px) }
+.crest { display: grid; grid-template-columns: auto 1fr auto; gap: 20px; align-items: center; padding-bottom: 14px; border-bottom: 3px double var(--gold) }
+.crest svg { width: 64px; height: auto }
+.eyebrow { font-family: var(--label); letter-spacing: .14em; font-size: 13px; color: var(--gold); margin: 0 }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4vw, 34px); line-height: 1.1; margin: 2px 0 4px; letter-spacing: .02em; text-wrap: balance }
+.subtitle { margin: 0; color: var(--muted); font-style: italic; font-size: 15px }
+.fields { display: grid; gap: 6px; min-width: 260px }
+.fields label { font-family: var(--label); font-size: 13px; letter-spacing: .1em; color: var(--muted) }
+.fields input { font: inherit; font-size: 18px; color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--ink); padding: 2px 0; width: 100% }
+.fields input:focus { outline: none; border-bottom: 2px solid var(--gold) }
+.intro { margin: 14px 0 0; max-width: 72ch; font-size: 15.5px }
+
+/* tally bar */
+.tally { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--sheet); margin: 16px calc(-1 * clamp(14px, 3vw, 34px)) 0; padding: 10px clamp(14px, 3vw, 34px); border-bottom: 1px solid var(--rule); border-top: 1px solid var(--rule) }
+.counts { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center }
+.count { font-family: var(--label); font-size: 14px; letter-spacing: .06em; display: inline-flex; gap: 6px; align-items: baseline }
+.count b { font-family: var(--display); font-size: 18px; font-variant-numeric: tabular-nums }
+.count.bad b, .count.bad { color: var(--bad) }
+.count.ok b { color: var(--ok) }
+.actions { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px }
+button { font-family: var(--label); font-weight: 700; letter-spacing: .06em; font-size: 14px; color: var(--navy); background: var(--sheet); border: 1px solid var(--rule); padding: 5px 12px; cursor: pointer }
+:root:not([data-theme="light"]) button { color: var(--ink) }
+button:hover { border-color: var(--gold) }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px }
+button.primary { background: var(--gold); border-color: var(--gold); color: var(--sheet) }
+.warns { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 3px; font-size: 14.5px }
+.warns li { padding-left: 22px; position: relative }
+.warns li::before { content: "!"; position: absolute; left: 0; top: 1px; width: 16px; height: 16px; border-radius: 50%; font: 700 11px/16px var(--label); text-align: center; color: var(--sheet); background: var(--bad) }
+.warns li.info::before { content: "i"; background: var(--muted) }
+.warns li.good::before { content: "✓"; background: var(--ok) }
+.toast { font-size: 14px; color: var(--ok); font-family: var(--label); letter-spacing: .05em; min-height: 1em }
+
+h2 { font-family: var(--display); font-size: 20px; letter-spacing: .05em; margin: 26px 0 8px; padding-bottom: 4px; border-bottom: 2px solid var(--gold); text-wrap: balance }
+h3 { font-family: var(--display); font-size: 16px; letter-spacing: .05em; margin: 18px 0 6px }
+
+/* calendar */
+.gridwrap { overflow-x: auto; margin-top: 8px }
+table.plan { width: 100%; min-width: 960px; border-collapse: collapse; table-layout: fixed }
+.plan th, .plan td { border: 1px solid var(--rule) }
+.plan thead th { padding: 6px 4px 5px; text-align: center; vertical-align: bottom; font-weight: 400 }
+.plan thead th.corner { width: 88px; text-align: left; font-family: var(--label); font-size: 12px; letter-spacing: .1em; color: var(--muted) }
+.dn { display: block; font-family: var(--display); font-weight: 700; font-size: 19px; line-height: 1 }
+.dname { display: block; font-family: var(--display); font-size: 13px; letter-spacing: .06em; margin-top: 2px }
+.dt { display: inline-block; margin-top: 4px; padding: 1px 7px 0; font-family: var(--label); font-weight: 700; font-size: 11px; letter-spacing: .1em; color: var(--sheet) }
+th.d-c .dt { background: var(--c) } th.d-s .dt { background: var(--s) } th.d-l .dt { background: var(--l) }
+th.d-c { border-top: 4px solid var(--c) } th.d-s { border-top: 4px solid var(--s) } th.d-l { border-top: 4px solid var(--l) }
+td.d-c { background: var(--c-soft) } td.d-s { background: var(--s-soft) } td.d-l { background: var(--l-soft) }
+.plan tbody th { text-align: left; padding: 4px 6px; vertical-align: top; background: var(--sheet) }
+.rl { display: block; font-family: var(--label); font-weight: 700; font-size: 12px; letter-spacing: .1em; color: var(--gold) }
+.rh { display: block; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums }
+.plan tbody tr { height: 50px }
+.plan tbody tr.r-thin { height: 28px }
+.plan td { vertical-align: top; padding: 3px 4px }
+.ev-row th .rl { color: var(--muted) }
+.chip { display: block; margin: 0 0 3px; padding: 2px 5px 2px 6px; border-left: 3px solid var(--k, var(--gold)); background: var(--sheet); font-size: 12px; line-height: 1.2; overflow-wrap: anywhere }
+.chip b { font-family: var(--label); font-weight: 700; letter-spacing: .03em; color: var(--k, var(--ink)) }
+.chip small { display: block; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums }
+.chip.req { --k: var(--gold) }
+.chip.ev { border-left-style: dashed; background: transparent }
+.chip.clash { outline: 2px solid var(--bad); outline-offset: -1px; background: var(--bad-soft) }
+.k-gen { --k: var(--gen) } .k-lor { --k: var(--lor) } .k-pri { --k: var(--pri) } .k-qua { --k: var(--qua) } .k-sil { --k: var(--sil) } .k-wit { --k: var(--wit) }
+.k-club { --k: var(--club) } .k-team { --k: var(--team) } .k-job { --k: var(--job) }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 8px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--muted) }
+.legend b { color: var(--ink); font-weight: 600 }
+.sw { display: inline-block; width: 12px; height: 12px; vertical-align: -1px; margin-right: 6px; background: var(--k) }
+.sw.dash { background: transparent; border: 2px dashed var(--muted) }
+.sw.x { background: var(--bad-soft); outline: 2px solid var(--bad); outline-offset: -2px }
+
+/* summary */
+.tw { overflow-x: auto }
+table.sum { width: 100%; border-collapse: collapse; font-size: 15px }
+.sum th { font-family: var(--label); font-size: 12px; letter-spacing: .1em; color: var(--muted); text-align: left; font-weight: 700; padding: 0 8px 4px; border-bottom: 1px solid var(--ink) }
+.sum td { border-bottom: 1px solid var(--rule); padding: 6px 8px; vertical-align: top }
+.sum td.k { font-family: var(--label); font-size: 13px; letter-spacing: .06em; color: var(--muted); white-space: nowrap }
+.sum tr.req td:nth-child(2) { color: var(--gold) }
+.sum .empty td { color: var(--muted); font-style: italic }
+
+/* chooser */
+.tabs { display: flex; flex-wrap: wrap; gap: 0; border-bottom: 2px solid var(--gold); margin-top: 26px }
+.tabs button { border: 1px solid var(--rule); border-bottom: 0; margin-right: -1px; font-size: 15px; padding: 8px 16px; background: var(--paper) }
+.tabs button[aria-selected="true"] { background: var(--gold); border-color: var(--gold); color: var(--sheet) }
+.tabs button span { font-variant-numeric: tabular-nums; opacity: .8 }
+.panel { padding-top: 6px }
+.tools { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; margin: 12px 0 4px; font-size: 15px }
+.tools label { display: inline-flex; gap: 8px; align-items: center; cursor: pointer }
+.tools input[type=search] { font: inherit; font-size: 15px; color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); padding: 4px 8px; min-width: 0; width: 240px; max-width: 100% }
+.rule-note { margin: 6px 0 0; color: var(--muted); font-size: 14.5px; max-width: 80ch }
+.group h3 { display: flex; gap: 10px; align-items: baseline; border-bottom: 1px solid var(--rule); padding-bottom: 3px }
+.group h3 .sw { margin: 0 }
+.items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 26px }
+.item { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--rule-soft); cursor: pointer }
+.item input { width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--gold); cursor: pointer }
+.item .top { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline }
+.item .code { font-family: var(--label); font-weight: 700; letter-spacing: .05em; color: var(--k, var(--gold)); font-size: 14px }
+.item .nm { font-weight: 600 }
+.item .lvl { font-family: var(--label); font-size: 11.5px; letter-spacing: .08em; padding: 0 6px; border: 1px solid var(--gold); color: var(--gold) }
+.item .meta { color: var(--muted); font-size: 14px }
+.item .meta, .item .desc, .item .why { display: block }
+.item .desc { font-size: 14.5px; margin: 2px 0 0 }
+.jobwrap { min-width: 0 }
+.jobwrap .turns { padding: 0 0 10px 32px; border-bottom: 1px solid var(--rule-soft); margin: 0 }
+.jobwrap .turns[hidden] { display: none }
+.item .why { font-size: 13.5px; color: var(--bad); font-family: var(--label); letter-spacing: .04em; margin-top: 2px }
+.item.on { background: var(--gold-soft) }
+.item.clashy:not(.on) .nm { color: var(--muted) }
+.item[hidden] { display: none }
+.turns { margin: 8px 0 2px; display: grid; gap: 6px }
+.turn-row { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; font-size: 14px }
+.turn-row .tl { font-family: var(--label); letter-spacing: .05em; min-width: 150px; color: var(--muted) }
+.turn-row label { display: inline-flex; gap: 4px; align-items: center; border: 1px solid var(--rule); padding: 1px 6px; cursor: pointer; font-family: var(--label); font-size: 13px }
+.turn-row label.on { border-color: var(--job); background: var(--sheet); color: var(--job) }
+.turn-row label.x { border-color: var(--bad); color: var(--bad) }
+.turn-row input { margin: 0; accent-color: var(--job) }
+footer { margin-top: 26px; padding-top: 8px; border-top: 3px double var(--gold); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 13.5px }
+.sig { font-family: var(--label); letter-spacing: .1em; color: var(--gold) }
+.print-only { display: none }
+@media (max-width: 760px) {
+  .crest { grid-template-columns: auto 1fr }
+  .fields { grid-column: 1 / -1; min-width: 0 }
+  .items { grid-template-columns: 1fr }
+  .actions { margin-left: 0 }
+  .tally { position: static }
+}
+@media (prefers-reduced-motion: no-preference) { .item { transition: background-color .15s } }
+@page { size: A4 landscape; margin: 8mm }
+@media print {
+  :root { --paper: #fff; --sheet: #fff; --ink: #1c2233; --muted: #5a6275; --rule: #b9bfcc; --rule-soft: #e4e6ec;
+    --gold: #a07a1f; --c: #2a4a8a; --c-soft: #f1f4fb; --s: #9a6a1c; --s-soft: #fcf6ea; --l: #3f7a4a; --l-soft: #f0f7f1;
+    --gen: #6b5a9a; --lor: #b23a2e; --pri: #2f5fb3; --qua: #2f8a5b; --sil: #4a4a52; --wit: #5f8f3c; --club: #7a4a8a; --team: #9a6a1c; --job: #2f6f73;
+    --bad: #b4232c; --bad-soft: #fbe9ea; color-scheme: light }
+  body { background: #fff; padding: 0; font-size: 13px }
+  .sheet { border: 0; padding: 0; max-width: none }
+  .tally .counts, .tally .actions, .toast, .tabs, .panel, .intro, .noprint { display: none !important }
+  .tally { display: none }
+  .crest { padding-bottom: 6px } .crest svg { width: 44px } h1 { font-size: 24px }
+  h2 { margin: 8px 0 4px; font-size: 15px }
+  .chip { font-size: 9.5px; margin-bottom: 2px; padding: 1px 3px 1px 4px } .chip small { font-size: 8.5px }
+  .dn { font-size: 15px } .plan thead th { padding: 3px 2px } .rh { font-size: 10.5px } .rl { font-size: 10.5px }
+  .legend { font-size: 11px; margin-top: 4px }
+  footer { margin-top: 10px }
+  .fields input { border-bottom-color: #1c2233 }
+  .gridwrap { overflow: visible }
+  table.plan { min-width: 0 }
+  .plan tbody tr, .plan tbody tr.r-thin { height: auto }
+  .plan td { padding: 2px 3px }
+  .summary { break-before: page }
+  .print-only { display: block }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact }
+}
+</style>
+
+<main class="sheet">
+  <header class="crest">
+    <svg viewBox="0 0 100 110" role="img" aria-label="Escudo de Strixhaven">
+      <path d="M50 4 L92 18 V54 C92 80 72 98 50 106 C28 98 8 80 8 54 V18 Z" fill="var(--navy)" stroke="var(--gold)" stroke-width="3"/>
+      <path d="M50 22 C38 22 30 32 30 44 C30 58 40 66 50 76 C60 66 70 58 70 44 C70 32 62 22 50 22 Z" fill="none" stroke="var(--gold)" stroke-width="2.5"/>
+      <circle cx="42" cy="44" r="6" fill="var(--gold)"/><circle cx="58" cy="44" r="6" fill="var(--gold)"/>
+      <circle cx="42" cy="44" r="2.4" fill="var(--navy)"/><circle cx="58" cy="44" r="2.4" fill="var(--navy)"/>
+      <path d="M47 52 L50 58 L53 52 Z" fill="var(--gold)"/>
+      <path d="M30 30 L22 18 M70 30 L78 18" stroke="var(--gold)" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M24 86 Q50 74 76 86" fill="none" stroke="var(--gold)" stroke-width="2"/>
+    </svg>
+    <div>
+      <p class="eyebrow">Universidad de Strixhaven · Oficina de Registro Académico</p>
+      <h1>Selector de Horario</h1>
+      <p class="subtitle">Año 0 · Estudios Generales · primer semestre, 4565-4566 AR · calendario decenal</p>
+    </div>
+    <div class="fields">
+      <label for="who">Estudiante</label>
+      <input id="who" type="text" placeholder="Escribe tu nombre" autocomplete="off">
+    </div>
+  </header>
+
+  <p class="intro">Marca abajo tus optativas, clubes y trabajo. Tu decena se dibuja sola en el calendario y la hoja avisa si algo choca o si te pasas de los límites. La selección se guarda en este navegador. Para imprimirla, abre la página completa y usa <b>Imprimir</b> del navegador: sale tu calendario y, en otra hoja, la lista de tu horario.</p>
+
+  <div class="tally" id="tally">
+    <div class="counts">
+      <span class="count" id="n-opt">Optativas <b>0</b>/3</span>
+      <span class="count" id="n-club">Clubes <b>0</b>/3</span>
+      <span class="count" id="n-job">Trabajo <b>0</b>/1</span>
+      <span class="count" id="n-clash">Choques <b>0</b></span>
+      <span class="actions">
+        <button type="button" id="copy">Copiar mi horario</button>
+        <button type="button" id="reset">Empezar de nuevo</button>
+      </span>
+    </div>
+    <ul class="warns" id="warns"></ul>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <h2>Mi decena</h2>
+  <div class="gridwrap"><table class="plan" id="plan"></table></div>
+  <ul class="legend">
+    <li><span class="sw" style="--k: var(--gold)"></span><b>Obligatorias</b> del Año 0</li>
+    <li><span class="sw" style="--k: var(--gen)"></span><b>Optativas</b> (color del colegio)</li>
+    <li><span class="sw" style="--k: var(--club)"></span><b>Clubes</b></li>
+    <li><span class="sw" style="--k: var(--team)"></span><b>Mage Tower</b></li>
+    <li><span class="sw" style="--k: var(--job)"></span><b>Trabajo</b></li>
+    <li><span class="sw dash"></span>Eventos y turnos sin hora fija</li>
+    <li><span class="sw x"></span>Choque de horario</li>
+  </ul>
+
+  <section class="summary">
+    <p class="print-only eyebrow">Selector de Horario · <span id="pwho"></span></p>
+    <h2>Mi horario fijo</h2>
+    <div class="tw"><table class="sum" id="sum"></table></div>
+  </section>
+
+  <div class="tabs" role="tablist" id="tabs">
+    <button type="button" role="tab" aria-selected="true" data-tab="opt" id="tab-opt">Optativas <span id="tc-opt"></span></button>
+    <button type="button" role="tab" aria-selected="false" data-tab="club" id="tab-club">Clubes <span id="tc-club"></span></button>
+    <button type="button" role="tab" aria-selected="false" data-tab="team" id="tab-team">Mage Tower <span id="tc-team"></span></button>
+    <button type="button" role="tab" aria-selected="false" data-tab="job" id="tab-job">Trabajo <span id="tc-job"></span></button>
+  </div>
+  <div class="tools noprint">
+    <input type="search" id="q" placeholder="Buscar por nombre, docente o lugar" aria-label="Buscar">
+    <label><input type="checkbox" id="hide"> Ocultar lo que choca con mi horario</label>
+  </div>
+  <section class="panel" id="p-opt" role="tabpanel">
+    <p class="rule-note">Elige de 1 a 3 optativas de cualquier colegio. Como mucho una puede ser de <b>Nivel 2.º año</b>: se da con los alumnos de 2.º y solo tiene 4 plazas para el Año 0. Las tres obligatorias ya están en tu calendario. Altas y bajas hasta el dracones 8 de octubre.</p>
+    <div id="l-opt"></div>
+  </section>
+  <section class="panel" id="p-club" role="tabpanel" hidden>
+    <p class="rule-note">Puedes estar en hasta 3 clubes por semestre. Si juegas en un equipo de Mage Tower, el equipo cuenta como uno de los tres. Los partidos, funciones y salidas salen en la fila de eventos del calendario.</p>
+    <div id="l-club"></div>
+  </section>
+  <section class="panel" id="p-team" role="tabpanel" hidden>
+    <p class="rule-note">Los alumnos de Año 0 entran como suplentes con <b>media beca</b>. El equipo cuenta como uno de tus 3 clubes y la beca sustituye al trabajo. Solo puedes estar en un equipo.</p>
+    <div id="l-team"></div>
+  </section>
+  <section class="panel" id="p-job" role="tabpanel" hidden>
+    <p class="rule-note">Un trabajo como máximo, pagado a 5 po por decena. Elige el lugar y marca los turnos que acuerdas con quien te contrata. Si tienes beca deportiva, la beca sustituye al trabajo.</p>
+    <div class="tools"><label><input type="checkbox" id="beca"> Tengo media beca por otro deporte (Silkball, deporte de duelo, carreras…)</label></div>
+    <div id="l-job"></div>
+  </section>
+
+  <footer>
+    <span class="sig">Oficina de Registro Académico · Biblioplex, mostrador B4</span>
+    <span>Entrega de optativas: arcanes 13 de septiembre, 16:00</span>
+  </footer>
+</main>
+
+<script id="data" type="application/json">{"courses": [{"id": "GEN101", "code": "GEN 101", "name": "Fisiologías Mágicas", "sec": "req", "col": "", "lvl": false, "desc": "Anatomía de criaturas mágicas: disecciones, incubación de huevos y cómo acercarse a bestias como el hipogrifo sin ofenderlas.", "when": "Lunes y arcanes · 9:00–10:30", "room": "Sala de conferencias B7, Biblioplex", "prof": "Profesora Verelda Lang", "b": [[1, 540, 630], [3, 540, 630]]}, {"id": "GEN102", "code": "GEN 102", "name": "Auras Mágicas Básicas", "sec": "req", "col": "", "lvl": false, "desc": "Reconocer los rastros que deja cada escuela de magia y leer las auras de objetos, personas y lugares.", "when": "Martes y astres · 9:00–10:30", "room": "Aula 3, Biblioplex", "prof": "Profesor Nils · ayudante: Orvlo", "b": [[2, 540, 630], [4, 540, 630]]}, {"id": "GEN103", "code": "GEN 103", "name": "Hablar el Mismo Idioma: Notación Mágica", "sec": "req", "col": "", "lvl": false, "desc": "Los símbolos y notaciones que usan los magos al escribir hechizos, para leer textos de cualquier tradición.", "when": "Martes y miércoles · 11:00–12:30", "room": "Sala de Lectura Oeste, Biblioplex", "prof": "Profesor Brenneth Blackstone · ayudante: Xyla Langnig", "b": [[2, 660, 750], [5, 660, 750]]}, {"id": "GEN110", "code": "GEN 110", "name": "Llama del Conocimiento: Lecciones de los Fundadores", "sec": "gen", "col": "Estudios Generales", "lvl": false, "desc": "La historia de Strixhaven y las lecciones que dejaron los cinco dragones fundadores.", "when": "Lunes · 14:00–15:30", "room": "Salón de los Fundadores, Biblioplex", "prof": "Profesor Hofri Ghostforge · ayudante: Lianna Flametongue", "b": [[1, 840, 930]]}, {"id": "GEN115", "code": "GEN 115", "name": "Libros que Muerden: Ecología de la Biblioplex", "sec": "gen", "col": "Estudios Generales", "lvl": false, "desc": "Qué tomos están vivos, cuáles mienten y cómo salir de la biblioteca sin perder un dedo.", "when": "Arcanes · 11:00–12:30", "room": "Sección Restringida, Biblioplex", "prof": "Profesor Fain · ayudante: Quill-Nine", "b": [[3, 660, 750]]}, {"id": "GEN120", "code": "GEN 120", "name": "Cuidado y Alimentación de Mascotas de Colegio", "sec": "gen", "col": "Estudios Generales", "lvl": false, "desc": "Cada estudiante cuida una mascota menor durante el semestre. Si la descuida, la mascota se escapa.", "when": "Astres · 11:00–12:30", "room": "Establos de mascotas, junto al Estadio", "prof": "Profesora Willowdusk · ayudante: Pip Thornwhistle", "b": [[4, 660, 750]]}, {"id": "GEN125", "code": "GEN 125", "name": "Bajo Llave: Proteger lo que está tras Puertas Cerradas", "sec": "gen", "col": "Estudios Generales", "lvl": false, "desc": "Cómo sellar, esconder y proteger objetos valiosos con magia.", "when": "Miércoles · 14:00–15:30", "room": "Aula del sótano, Biblioplex", "prof": "Profesor Fain", "b": [[5, 840, 930]]}, {"id": "LOR101", "code": "LOR 101", "name": "Introducción a la Arqueomancia", "sec": "lor", "col": "Lorehold", "lvl": false, "desc": "Qué es Lorehold: métodos de registro y tácticas de exploración. Clase magistral para todo el Año 0.", "when": "Lunes · 16:00–17:30", "room": "Auditorio de Lorehold", "prof": "Decanos Augusta Tullus y Plargg", "b": [[1, 960, 1050]]}, {"id": "LOR105", "code": "LOR 105", "name": "Cartografía de lo que Ya No Existe", "sec": "lor", "col": "Lorehold", "lvl": false, "desc": "Dibujar mapas de Arcavios tal como era hace siglos, con ayuda de los espíritus que lo recuerdan.", "when": "Lunes · 11:00–12:30", "room": "Sala de Mapas, campus de Lorehold", "prof": "Profesor Osgir, el Reconstructor · ayudante: Ambrosia Vell", "b": [[1, 660, 750]]}, {"id": "LOR110", "code": "LOR 110", "name": "Retrospectiva: Artefactos Arcanos Históricos", "sec": "lor", "col": "Lorehold", "lvl": false, "desc": "Examinar e identificar artefactos antiguos. La clase se interrumpe cada vez que llega un hallazgo nuevo.", "when": "Arcanes · 11:00–12:30", "room": "Despacho de Osgir, campus de Lorehold", "prof": "Profesor Osgir, el Reconstructor", "b": [[3, 660, 750]]}, {"id": "LOR115", "code": "LOR 115", "name": "Lo Viejo Vuelve a Ser Nuevo: Preservación Arqueológica", "sec": "lor", "col": "Lorehold", "lvl": false, "desc": "Construir y reparar ayudantes mecánicos a partir de piezas antiguas.", "when": "Arcanes · 14:00–15:30", "room": "Sala de Restauración, campus de Lorehold", "prof": "Profesora Losheel", "b": [[3, 840, 930]]}, {"id": "LOR120", "code": "LOR 120", "name": "Caer en la Ruina: Explorar Sitios Históricos", "sec": "lor", "col": "Lorehold", "lvl": true, "desc": "Entrar en ruinas y, sobre todo, saber cuándo salir corriendo.", "when": "Astres · 14:00–15:30", "room": "Ruinas de prácticas, afueras del campus", "prof": "Decano Plargg · ayudante: Marrick Deepfinder", "b": [[4, 840, 930]]}, {"id": "LOR125", "code": "LOR 125", "name": "¡Apúntalo!: Registro Histórico Completo", "sec": "lor", "col": "Lorehold", "lvl": false, "desc": "Llevar un diario detallado cada día. La historia la decide quien la lee.", "when": "Astres · 16:00–17:30", "room": "Archivo de Lorehold", "prof": "Decana Augusta Tullus · ayudante: Riri Brighteye", "b": [[4, 960, 1050]]}, {"id": "PRI101", "code": "PRI 101", "name": "Historia de la Magia y el Arte", "sec": "pri", "col": "Prismari", "lvl": false, "desc": "Qué es Prismari, a través de obras maestras y exposiciones caóticas. Clase magistral para todo el Año 0.", "when": "Martes · 16:00–17:30", "room": "Galería principal de Opus Walk", "prof": "Decanos Uvilda y Nassari", "b": [[2, 960, 1050]]}, {"id": "PRI110", "code": "PRI 110", "name": "Jugar con Fuego: Fuego en Actuaciones Apasionadas", "sec": "pri", "col": "Prismari", "lvl": true, "desc": "Canalizar el fuego en danza y música. Se trabaja en parejas y el examen es una actuación.", "when": "Martes · 14:00–15:30", "room": "Estudio de danza, campus de Prismari", "prof": "Nassari, del decanato de la Expresión · ayudante: Ignaria «Iggy» Kahafi", "b": [[2, 840, 930]]}, {"id": "PRI115", "code": "PRI 115", "name": "Ojo de la Tormenta: Fundamentos del Arte Tempestuoso", "sec": "pri", "col": "Prismari", "lvl": false, "desc": "Convertir movimiento y sonido en ráfagas de viento.", "when": "Miércoles · 14:00–15:30", "room": "Terraza junto a Furygale", "prof": "Profesor Zaffai · ayudante: Rock «Earsplitter»", "b": [[5, 840, 930]]}, {"id": "PRI120", "code": "PRI 120", "name": "Colores al Vuelo: Introducción a la Opusmancia", "sec": "pri", "col": "Prismari", "lvl": false, "desc": "Canalizar emociones en orbes de colores y lanzarlos al cielo nocturno.", "when": "Astres · 20:00–21:30 (nocturna)", "room": "Azotea de Opus Walk", "prof": "Profesora Veyran", "b": [[4, 1200, 1290]]}, {"id": "PRI125", "code": "PRI 125", "name": "El Arte de la Guerra: Combate y Danza", "sec": "pri", "col": "Prismari", "lvl": false, "desc": "Moverse con eficacia y esquivar al rival. Casi todo el trabajo es en grupo.", "when": "Arcanes · 14:00–15:30", "room": "Gimnasio de Prismari", "prof": "Instructor Arkin Minexes", "b": [[3, 840, 930]]}, {"id": "PRI130", "code": "PRI 130", "name": "Escultura Elemental en Vivo", "sec": "pri", "col": "Prismari", "lvl": false, "desc": "Moldear agua, tierra y llama en obras que duran lo que dura la emoción que las creó.", "when": "Miércoles · 16:00–17:30", "room": "Taller abierto de Opus Walk", "prof": "Decana Uvilda Mistcoiler · ayudante: Kael Brasa", "b": [[5, 960, 1050]]}, {"id": "QUA101", "code": "QUA 101", "name": "Magia Computacional Inicial", "sec": "qua", "col": "Quandrix", "lvl": false, "desc": "Qué es Quandrix: teorías imposibles y ecuaciones que mejoran la magia. Clase magistral para todo el Año 0.", "when": "Arcanes · 16:00–17:30", "room": "Gran Sala del Arithmodrome", "prof": "Decanos Kianne e Imbraham", "b": [[3, 960, 1050]]}, {"id": "QUA110", "code": "QUA 110", "name": "Aves de un Mismo Plumaje: Patrones Naturales", "sec": "qua", "col": "Quandrix", "lvl": false, "desc": "Encontrar las matemáticas en la naturaleza, como la proporción áurea.", "when": "Astres · 11:00–12:30", "room": "Jardín del Arithmodrome", "prof": "Profesor Ruxa", "b": [[4, 660, 750]]}, {"id": "QUA115", "code": "QUA 115", "name": "Repetición, Repetición, Repetición: Formas y Fractales", "sec": "qua", "col": "Quandrix", "lvl": false, "desc": "Conjurar teoremas vivientes y usar fractales para mover cosas a través del espacio.", "when": "Lunes · 16:00–17:30", "room": "Torus Hall, aula 2", "prof": "Profesora Deekah", "b": [[1, 960, 1050]]}, {"id": "QUA120", "code": "QUA 120", "name": "Dolores de Crecimiento: Números Grandes, Heridas Grandes", "sec": "qua", "col": "Quandrix", "lvl": true, "desc": "Teoría de la abstracción y la gravedad. Una clase densa y difícil de seguir.", "when": "Martes · 16:00–17:30", "room": "Torus Hall, aula 5", "prof": "Decano Imbraham · ayudante: Renald Rothton", "b": [[2, 960, 1050]]}, {"id": "QUA125", "code": "QUA 125", "name": "No Odies, Cultiva: Aumento para Principiantes", "sec": "qua", "col": "Quandrix", "lvl": false, "desc": "Agrandarse y encogerse a uno mismo y a otros, con ejercicios físicos.", "when": "Miércoles · 9:00–10:30", "room": "Patio de prácticas del Arithmodrome", "prof": "Profesor Ruxa", "b": [[5, 540, 630]]}, {"id": "QUA130", "code": "QUA 130", "name": "Probabilidad Aplicada al Mage Tower", "sec": "qua", "col": "Quandrix", "lvl": false, "desc": "Estadística del deporte del campus: dónde colocarse y cuándo arriesgar.", "when": "Lunes · 20:00–21:30 (nocturna)", "room": "Gradas del Estadio", "prof": "Profesores Adrix y Nev · ayudante: Thessaly Nim", "b": [[1, 1200, 1290]]}, {"id": "SIL101", "code": "SIL 101", "name": "Inkomancia Inicial", "sec": "sil", "col": "Silverquill", "lvl": false, "desc": "Qué es Silverquill: el poder de la palabra escrita y hablada. Clase magistral para todo el Año 0.", "when": "Astres · 16:00–17:30", "room": "Auditorio de Silverquill", "prof": "Decanos Shaile y Embrose", "b": [[4, 960, 1050]]}, {"id": "SIL105", "code": "SIL 105", "name": "Etiqueta del Duelo Mágico", "sec": "sil", "col": "Silverquill", "lvl": false, "desc": "Saludos, reglas de honor y cómo insultar al rival sin que te descalifiquen.", "when": "Miércoles · 9:00–10:30", "room": "Sala de Duelos, campus de Silverquill", "prof": "Profesor Nils · ayudante: Serafine Dusklight", "b": [[5, 540, 630]]}, {"id": "SIL110", "code": "SIL 110", "name": "Poesía Slam: Insultos Mágicos Devastadores", "sec": "sil", "col": "Silverquill", "lvl": false, "desc": "Elegir las palabras más hirientes. El examen es un duelo verbal contra la profesora.", "when": "Lunes · 14:00–15:30", "room": "Sala de Debate, Effigy Row", "prof": "Profesora Breena", "b": [[1, 840, 930]]}, {"id": "SIL115", "code": "SIL 115", "name": "Palabras Cortantes: Convertir Palabras en Armas", "sec": "sil", "col": "Silverquill", "lvl": true, "desc": "Materializar la sombra como arma. Uno de los cursos más exigentes del año.", "when": "Astres · 14:00–15:30", "room": "Sala de Esgrima, campus de Silverquill", "prof": "Decano Embrose", "b": [[4, 840, 930]]}, {"id": "SIL120", "code": "SIL 120", "name": "Una Palabra Amable: La Magia de los Cumplidos", "sec": "sil", "col": "Silverquill", "lvl": false, "desc": "Usar las palabras para curar y animar. Exámenes orales.", "when": "Lunes · 11:00–12:30", "room": "Aula de Retórica, campus de Silverquill", "prof": "Profesora Mavinda Sharpbeak · ayudante: Smart Mouth", "b": [[1, 660, 750]]}, {"id": "SIL125", "code": "SIL 125", "name": "Don de Palabra: Técnicas de Oratoria", "sec": "sil", "col": "Silverquill", "lvl": false, "desc": "Técnicas de discurso. El examen es dar un discurso usando lo aprendido.", "when": "Arcanes · 14:00–15:30", "room": "Anfiteatro de Effigy Row", "prof": "Decana Shaile Talonrook", "b": [[3, 840, 930]]}, {"id": "SIL130", "code": "SIL 130", "name": "Tinta que Recuerda: Caligrafía Secreta", "sec": "sil", "col": "Silverquill", "lvl": false, "desc": "Escribir mensajes que solo lee su destinatario y cartas que se borran solas.", "when": "Martes · 20:00–21:30 (nocturna)", "room": "Scriptorium, campus de Silverquill", "prof": "Profesor Brenneth Blackstone · ayudante: Ilario Venn", "b": [[2, 1200, 1290]]}, {"id": "WIT101", "code": "WIT 101", "name": "Arcano-botánica para Principiantes", "sec": "wit", "col": "Witherbloom", "lvl": false, "desc": "Qué es Witherbloom: respetar la naturaleza y aprovechar su energía vital. Clase magistral para todo el Año 0.", "when": "Miércoles · 16:00–17:30", "room": "Invernadero del Cultivarium", "prof": "Decanos Lisette y Valentin", "b": [[5, 960, 1050]]}, {"id": "WIT110", "code": "WIT 110", "name": "C.U.R.A.: Calmar, Hablar, Evaluar, Sanar", "sec": "wit", "col": "Witherbloom", "lvl": false, "desc": "Curar heridas y ayudar al herido a sobrellevar el susto.", "when": "Arcanes · 16:00–17:30", "room": "Enfermería de Witherbloom", "prof": "Decana Lisette", "b": [[3, 960, 1050]]}, {"id": "WIT115", "code": "WIT 115", "name": "Empantanarse: Principios de Invocación de Espíritus", "sec": "wit", "col": "Witherbloom", "lvl": false, "desc": "Invocar espíritus de criaturas, empezando por ratones y avanzando a bestias mayores.", "when": "Martes · 14:00–15:30", "room": "Orillas de Sedgemoor", "prof": "Profesor Tivash · ayudante: Kojil el Domador", "b": [[2, 840, 930]]}, {"id": "WIT120", "code": "WIT 120", "name": "Una Espina Clavada: Componentes Mal Identificados", "sec": "wit", "col": "Witherbloom", "lvl": false, "desc": "Distinguir ingredientes inofensivos de los peligrosos. El examen es identificar muestras.", "when": "Miércoles · 9:00–10:30", "room": "Patrulla por el bosque con la profesora", "prof": "Profesora Willowdusk", "b": [[5, 540, 630]]}, {"id": "WIT125", "code": "WIT 125", "name": "Arrancar la Mala Hierba: Introducción a la Magia de Plaga", "sec": "wit", "col": "Witherbloom", "lvl": true, "desc": "Drenar vida y marchitar la naturaleza. El decano intenta que abandones la clase.", "when": "Astres · 14:00–15:30", "room": "Laboratorio junto a la Ciénaga del Castigo", "prof": "Decano Valentin · ayudante: Venoc Plaguescale", "b": [[4, 840, 930]]}, {"id": "WIT130", "code": "WIT 130", "name": "Pociones de Medianoche: Brebajes para Época de Exámenes", "sec": "wit", "col": "Witherbloom", "lvl": false, "desc": "Tónicos para no dormir, para recordar y para olvidar, cada uno con su efecto secundario.", "when": "Arcanes · 20:00–21:30 (nocturna)", "room": "Laboratorio de pociones del Cultivarium", "prof": "Decano Valentin · ayudante: Morwen Agrimonia", "b": [[3, 1200, 1290]]}], "clubs": [{"n": "Gremio Dramático de los Comediantes", "cat": "Arte y escena", "cls": "c-pri", "when": "Jueves y viernes · 15:00–18:00 · funciones el domingo", "where": "Rose Stage, campus de Silverquill; si está ocupado, Anfiteatro de la Biblioplex", "spon": "Dramitia, Reina del Escenario · directora de Artes Escénicas", "sk": "Arcanos, Engaño", "desc": "Montan obras con mucha tramoya, versiones nuevas de clásicos y números de magia y música.", "pres": "Thistle Glen Elendra", "vice": "Clover Trébol", "id": "c0", "b": [[6, 900, 1080], [7, 900, 1080]], "ev": [[10, "Funciones"]]}, {"n": "Asociación de la Banda de Espectáculos", "cat": "Arte y escena", "cls": "c-pri", "when": "Viernes · 15:00–18:00 · conciertos los sábados y domingos", "where": "Explanada de Opus Walk, campus de Prismari", "spon": "Zaffai, Director del Trueno · profesor de la Expresión (Prismari)", "sk": "Interpretación, Juego de Manos", "desc": "Zanfonas, gaitas, flautas y tambores. Ensayan entre semana y dan conciertos muy animados.", "pres": "Dagnal Brawnanvil", "vice": "Rakk Ardiente", "id": "c1", "b": [[7, 900, 1080]], "ev": [[9, "Conciertos"], [10, "Conciertos"]]}, {"n": "Distinguida Sociedad de Bellas Artes", "cat": "Arte y escena", "cls": "c-pri", "when": "Jueves · 15:00–18:00", "where": "Galería de Arte de Alumnos, Biblioplex", "spon": "Ignaria «Iggy» Kahafi · profesora de la Expresión (Prismari)", "sk": "Interpretación o Juego de Manos", "desc": "Pintores, escultores, grabadores y mosaiquistas que crean y comentan las últimas técnicas.", "pres": "Marisol Quenby", "vice": "Glimmergel Burbujas", "id": "c2", "b": [[6, 900, 1080]], "ev": []}, {"n": "Club Intramuros de Danza Acuática", "cat": "Arte y escena", "cls": "c-pri", "when": "Viernes · 10:00–12:00 · espectáculos el domingo", "where": "Estanque de los Fractales, campus de Quandrix", "spon": "Adrix y Nev, Gemelos Lanzadores · profesores de Quandrix", "sk": "Atletismo, Interpretación", "desc": "Nadadores que coreografían bailes en el agua con las canciones de moda.", "pres": "Aurora Dawnward", "vice": "Matías Ellery", "id": "c3", "b": [[7, 600, 720]], "ev": [[10, "Espectáculos"]]}, {"n": "Club Intramuros de Silkball", "cat": "Deporte", "cls": "c-lor", "when": "Jueves y dracones · 15:00–17:30 · partidos el sábado por la mañana", "where": "Campos Intramuros", "spon": "Shtomp · gerente del Estadio y de los Campos Intramuros", "sk": "Atletismo, Intimidación", "desc": "Un deporte duro que se juega en campos embarrados con pelotas de seda de araña.", "pres": "Javenesh Stoutclaw", "vice": "Melwythorne", "id": "c4", "b": [[6, 900, 1050], [8, 900, 1050]], "ev": [[9, "Partidos (mañana)"]]}, {"n": "Club Intramuros de Gimnasia", "cat": "Deporte", "cls": "c-lor", "when": "Jueves y viernes · 10:00–12:00 · competiciones el domingo", "where": "Gimnasio de Prismari", "spon": "Zeph · profesor de la Perfección (Prismari)", "sk": "Acrobacias, Interpretación", "desc": "Gimnastas que pulen ejercicios de suelo espectaculares y compiten entre sí.", "pres": "Bianca Ibarra", "vice": "Maia Ibarra", "id": "c5", "b": [[6, 600, 720], [7, 600, 720]], "ev": [[10, "Competiciones"]]}, {"n": "Sociedad de Levantadores de Hierro", "cat": "Deporte", "cls": "c-lor", "when": "Jueves, viernes y dracones · 9:00–10:30", "where": "Sala de pesas bajo las gradas del Estadio", "spon": "Rock «Earsplitter» · profesor de la Expresión (Prismari)", "sk": "Atletismo, Medicina", "desc": "Culturistas que se ayudan a ganar músculo y amistades aún más fuertes.", "pres": "Vaeril Galanodel", "vice": "Eldeth Brawnanvil", "id": "c6", "b": [[6, 540, 630], [7, 540, 630], [8, 540, 630]], "ev": []}, {"n": "Animadores de la Torre de Magos", "cat": "Deporte", "cls": "c-lor", "when": "Viernes · 15:00–17:00 · todos los partidos de Mage Tower (sábado y domingo)", "where": "Estadio de Strixhaven", "spon": "Arkin Minexes · instructor de la Expresión (Prismari)", "sk": "Percepción, Persuasión", "desc": "Gritos coordinados, uniformes y espíritu de escuela para animar a los equipos oficiales de Mage Tower.", "pres": "Pieza de Mournland", "vice": "Estía Solsticio", "id": "c7", "b": [[7, 900, 1020]], "ev": [[9, "Partidos de Mage Tower"], [10, "Partidos de Mage Tower"]]}, {"n": "Sociedad de Lenguas Muertas", "cat": "Saber y juegos", "cls": "c-qua", "when": "Martes · 18:00–19:30", "where": "Sala de Lectura Oeste, Biblioplex", "spon": "Xyla Langnig · profesora del Orden (Lorehold)", "sk": "Atletismo, Historia", "desc": "Aprenden solos lenguas antiguas y casi extintas con los tomos de la Biblioplex y traducen sus obras favoritas.", "pres": "Dak Shra'kt", "vice": "Driope Pezuñaligera", "id": "c8", "b": [[2, 1080, 1170]], "ev": []}, {"n": "Sociedad Histórica de la Guardia Dragón", "cat": "Saber y juegos", "cls": "c-qua", "when": "Lunes · 18:00–19:30, con té y pastas", "where": "Archivo de Lorehold", "spon": "Riri Brighteye · profesora del Orden (Lorehold)", "sk": "Arcanos, Historia", "desc": "Historiadores de todas las épocas que se reúnen a debatir e investigar sus temas favoritos.", "pres": "Amara Duskhollow", "vice": "Bhedum «Rampart» Sooviij", "id": "c9", "b": [[1, 1080, 1170]], "ev": []}, {"n": "Club de Ajedrez Dragón", "cat": "Saber y juegos", "cls": "c-qua", "when": "Astres 18:00–19:30 · noche del dracones desde las 21:00 hasta la madrugada", "where": "Centro de Actividades de Alumnos, Biblioplex; la noche del dracones, en la Taberna Bow's End", "spon": "Renald Rothton · profesor de Quandrix", "sk": "Engaño, Investigación", "desc": "Expertos en ajedrez dragón que analizan estrategias, compiten y prueban variantes caseras de las reglas. Renald no ha perdido nunca.", "pres": "Víctor Oakes", "vice": "Dalia Jessup", "id": "c10", "b": [[4, 1080, 1170], [8, 1260, 1560]], "ev": []}, {"n": "Gremio de Rol en Vivo", "cat": "Saber y juegos", "cls": "c-qua", "when": "Miércoles 18:00–19:30 · partidas en el Commons el domingo", "where": "Archway Commons y la zona de estudio oeste de la Biblioplex", "spon": "Rixy · profesora de la Teoría (Quandrix); se disfraza en cada partida", "sk": "Trato con Animales, Interpretación", "desc": "Mezclan estrategia y teatro, a menudo con mascotas, para representar historias fantásticas con reglas propias.", "pres": "Skamos Penumbra", "vice": "Bryseis Canción", "id": "c11", "b": [[5, 1080, 1170]], "ev": [[10, "Partidas en el Commons"]]}, {"n": "Strixhaven Star", "cat": "Fe, prensa y negocio", "cls": "c-sil", "when": "Astres 18:00–19:30 · cierre de edición el último dracones del mes", "where": "Redacción en Effigy Row, campus de Silverquill", "spon": "Breena, la Demagoga · profesora de la Sombra (Silverquill), editora", "sk": "Investigación, Perspicacia", "desc": "Buscadores de la verdad y escritores que cuentan las noticias del campus, entrevistan a gente importante y sacan el periódico mensual.", "pres": "Lucan Lightbringer", "vice": "Baggi Grojsh", "id": "c12", "b": [[4, 1080, 1170]], "ev": [[8, "Cierre de edición (último del mes)"]]}, {"n": "Futuros Emprendedores de Strixhaven", "cat": "Fe, prensa y negocio", "cls": "c-sil", "when": "Lunes · 18:00–19:30", "where": "Trastienda del Café Firejolt", "spon": "Marrick Deepfinder · profesor del Caos (Lorehold)", "sk": "Perspicacia, Persuasión", "desc": "Discuten teorías de negocio y montan pequeñas empresas que venden a otros alumnos. Lo que ganan paga las actividades del club.", "pres": "Kelvex Qelvar", "vice": "Livia Ellery", "id": "c13", "b": [[1, 1080, 1170]], "ev": []}, {"n": "Club de Horticultura Fantástica", "cat": "Fe, prensa y negocio", "cls": "c-sil", "when": "Viernes · 9:00–12:00 · excursiones por portal el sábado", "where": "Jardín de Libros, Biblioplex, y una parcela en Sedgemoor", "spon": "Verooja · profesor del Crecimiento (Witherbloom)", "sk": "Naturaleza, Supervivencia", "desc": "Mezclan magia y jardinería para crear variedades nuevas de plantas, muchas cultivadas en el campus.", "pres": "Urzmaktok Grojsh", "vice": "Dina", "id": "c14", "b": [[7, 540, 720]], "ev": [[9, "Excursiones por portal"]]}, {"n": "Magos Estudiantes de la Fe", "cat": "Fe, prensa y negocio", "cls": "c-sil", "when": "Miércoles · 18:00–19:30", "where": "Sala de Meditación, Biblioplex", "spon": "Helioz Sunmane · profesor de la Radiancia (Silverquill)", "sk": "Perspicacia, Religión", "desc": "Alumnos de muchas fes que comparten oraciones y debates de teología y celebran las fiestas sagradas de los demás.", "pres": "Ivesse Ixar", "vice": "Rafael Montero", "id": "c15", "b": [[5, 1080, 1170]], "ev": []}, {"n": "Comité de Organización de Eventos", "cat": "Otros clubes", "cls": "c-gen", "when": "Lunes · 18:00, despacho de Vida Estudiantil", "where": "", "spon": "Zoei · administradora de Vida Estudiantil", "sk": "Intimidación, Interpretación, Persuasión", "desc": "Organizan bailes, fiestas y concursos de talentos, y convencen a otros clubes de que colaboren. Son quienes montan la Semana de Bienvenida.", "pres": "Celestine Duskhollow", "vice": "Brindle Bramblecoat", "id": "c16", "b": [[1, 1080, 1170]], "ev": []}, {"n": "Entusiastas de Artefactos Antiguos", "cat": "Otros clubes", "cls": "c-gen", "when": "Jueves · 15:00, taller de Osgir", "where": "", "spon": "Osgir, el Reconstructor · profesor del Orden (Lorehold)", "sk": "Arcanos, Historia, Perspicacia", "desc": "Estudian piezas de la colección de Osgir. Él guarda sus réplicas de hallazgos nuevos para enseñarlas en el club.", "pres": "Boddynock Murnig", "vice": "Brask Cinderfall", "id": "c17", "b": [[6, 900, 1020]], "ev": []}, {"n": "Liga de Aventureros", "cat": "Otros clubes", "cls": "c-gen", "when": "Arcanes 18:00, Aula 3 de la Biblioplex · salidas de los grupos los sábados y domingos", "where": "", "spon": "Verelda Lang · profesora del Crecimiento (Witherbloom)", "sk": "Naturaleza, Percepción, Supervivencia", "desc": "Aventureros novatos que estudian monstruos clásicos y trampas. Una vez al año, Verelda los lleva a una mazmorra de verdad.", "pres": "Noctua Sharpwing", "vice": "Gorra Polvorrojo", "id": "c18", "b": [[3, 1080, 1170]], "ev": [[9, "Salidas de los grupos"], [10, "Salidas de los grupos"]]}, {"n": "Club de Zoología de Arcavios", "cat": "Otros clubes", "cls": "c-gen", "when": "Viernes · 9:00, orillas de Sedgemoor", "where": "", "spon": "Kojil el Domador · profesor del Crecimiento (Witherbloom)", "sk": "Trato con Animales, Naturaleza, Supervivencia", "desc": "Aprenden a cuidar animales de Arcavios. Con Kojil delante, hasta los depredadores se calman.", "pres": "Caleb Wren", "vice": "Nerian Brightwood", "id": "c19", "b": [[7, 540, 660]], "ev": []}, {"n": "Patrulla del Pantano", "cat": "Otros clubes", "cls": "c-gen", "when": "Sábado al amanecer, Sedgemoor y la Ciénaga del Castigo", "where": "", "spon": "Willowdusk, Vidente de Esencias · profesora de Witherbloom", "sk": "Naturaleza, Percepción, Supervivencia", "desc": "Acompañan a Willowdusk en sus rondas y aprenden a identificar plantas y huellas.", "pres": "Nube Viajera del Clan Sol", "vice": "Abril Castell", "id": "c20", "b": [[9, 360, 510]], "ev": []}, {"n": "Club de Ingeniería Mecánica", "cat": "Otros clubes", "cls": "c-gen", "when": "Viernes · 15:00, Sala de Restauración de Lorehold", "where": "", "spon": "Losheel, Erudita Mecánica · profesora del Caos (Lorehold)", "sk": "Historia, Perspicacia, Investigación", "desc": "Estudian autómatas, casi siempre con uno de los de Losheel. A final de curso presentan uno propio.", "pres": "Campana Plumanegra", "vice": "Aethrin Tessane", "id": "c21", "b": [[7, 900, 1020]], "ev": []}, {"n": "Asociación de Lanzadores Competitivos", "cat": "Otros clubes", "cls": "c-gen", "when": "Jueves · 15:00, campo de tiro tras el Estadio · competiciones el domingo", "where": "", "spon": "Liv Brandford · profesora de la Sombra (Silverquill)", "sk": "Arcanos, ataque de conjuro, modificador de conjuro", "desc": "Entrenan puntería mágica contra blancos lejanos y a cubierto. Competición cada estación, con premio en oro o una varita del mago de guerra.", "pres": "Thak Tylk", "vice": "Kael Sunderwyn", "id": "c22", "b": [[6, 900, 1020]], "ev": [[10, "Competiciones"]]}, {"n": "Culinarios Unidos", "cat": "Otros clubes", "cls": "c-gen", "when": "Dracones · 16:00, cocinas del comedor · cena benéfica un domingo", "where": "", "spon": "Gyome, Chef Maestro · chef de Witherbloom", "sk": "Salvación de Constitución, Percepción, Supervivencia", "desc": "Recetas nuevas e ingredientes raros. Una vez al año, cena benéfica: el equipo perdedor friega.", "pres": "Muddle Mudbutton", "vice": "Florian Brotealba", "id": "c23", "b": [[8, 960, 1080]], "ev": [[10, "Cena benéfica (un domingo)"]]}, {"n": "Grupo de Conjuraciones Monas", "cat": "Otros clubes", "cls": "c-gen", "when": "Cuando se quiera, azotea de Opus Walk", "where": "", "spon": "Veyran, Voz de la Dualidad · profesora de la Perfección (Prismari)", "sk": "Trato con Animales, Arcanos, salvación de Constitución", "desc": "Veyran invoca elementales pequeños y adorables y los alumnos juegan con ellos. Sin compromiso.", "pres": "Khetu Alacielo", "vice": "Marta Lockhart", "id": "c24", "b": [], "ev": []}, {"n": "Cuerpo de Formación de la Guardia Dragón", "cat": "Otros clubes", "cls": "c-gen", "when": "Jueves y dracones · 7:00–9:00, explanada de los Fundadores", "where": "", "spon": "Lianna Flametongue · instructora de la Guardia Dragón (Lorehold)", "sk": "Atletismo, ataques cuerpo a cuerpo y de conjuro", "desc": "Entrenamiento para futuros reclutas de la Guardia Dragón. Algún fin de semana visitan a un dragón fundador.", "pres": "Huron Mazewalker", "vice": "Juniper Orejalarga", "id": "c25", "b": [[6, 420, 540], [8, 420, 540]], "ev": []}, {"n": "Sociedad de Poetas Encantadores", "cat": "Otros clubes", "cls": "c-gen", "when": "Arcanes · 18:00, Scriptorium de Silverquill", "where": "", "spon": "Sace Solindiel · profesora de la Radiancia (Silverquill)", "sk": "Interpretación, Persuasión, salvación de Sabiduría", "desc": "Estudian y recitan poesía que hechiza al público. Recitales cada estación, muy concurridos por Silverquill.", "pres": "Orrin Ghirapur", "vice": "Nemeia Brasa", "id": "c26", "b": [[3, 1080, 1170]], "ev": []}, {"n": "Entusiastas de la Entomología", "cat": "Otros clubes", "cls": "c-gen", "when": "Miércoles · 18:00, invernadero del Cultivarium", "where": "", "spon": "Clem Greenthumb · profesora de Quandrix", "sk": "Trato con Animales, Perspicacia, Naturaleza", "desc": "Observan insectos que Clem agranda para estudiarlos de cerca.", "pres": "Fennel Brightwing", "vice": "Nivar Gélida", "id": "c27", "b": [[5, 1080, 1170]], "ev": []}, {"n": "Futuros Arquitectos de Arcavios", "cat": "Otros clubes", "cls": "c-gen", "when": "Martes · 18:00, Torus Hall", "where": "", "spon": "Bildra Forheim · profesora de Quandrix", "sk": "Arcanos, Perspicacia, Percepción", "desc": "Debaten estilos de construcción y viajan algún fin de semana a ver edificios de Arcavios.", "pres": "Bryseis Vela", "vice": "Evren Silverleaf", "id": "c28", "b": [[2, 1080, 1170]], "ev": []}, {"n": "Consorcio de Investigación Independiente", "cat": "Otros clubes", "cls": "c-gen", "when": "Sin reuniones fijas", "where": "", "spon": "Venoc Plaguescale · profesor de la Decadencia (Witherbloom)", "sk": "Arcanos, Engaño, modificador de conjuro", "desc": "Cada miembro investiga por su cuenta, con el profesor Venoc como patrocinador. No hay reuniones fijas.", "pres": "Leth Varo", "vice": "Amber Ungart", "id": "c29", "b": [], "ev": []}, {"n": "Club Intramuros de Moldeado de Agua", "cat": "Otros clubes", "cls": "c-gen", "when": "Viernes · 15:00, fuentes de Quandrix", "where": "", "spon": "Ahkwa · profesora de la Perfección (Prismari)", "sk": "Arcanos, Interpretación, modificador de conjuro", "desc": "Aquí no baila el alumno sino el agua. Actuación informal una vez al año.", "pres": "Rieta Brasa", "vice": "Bardin Loderr", "id": "c30", "b": [[7, 900, 1020]], "ev": []}, {"n": "Club de Culturismo", "cat": "Otros clubes", "cls": "c-gen", "when": "Jueves y dracones · 10:30–12:30, sala de pesas bajo las gradas del Estadio", "where": "", "spon": "Nils, Guardián de la Disciplina · profesor de la Radiancia (Silverquill)", "sk": "Atletismo, Medicina, salvación de Constitución", "desc": "Culturismo de exhibición: rutinas, dieta y posado. Comparten sala con los Levantadores de Hierro, que van a por la marca; aquí van a por la forma. El profesor Nils exige disciplina de cuartel.", "pres": "Kavrun Tuskwise", "vice": "Beatriz Kestrel", "id": "c31", "b": [[6, 630, 750], [8, 630, 750]], "ev": []}, {"n": "Liga de Corredores Extraordinarios", "cat": "Otros clubes", "cls": "c-gen", "when": "Jueves y viernes 8:00 en la pista del Estadio · carreras el sábado, salida en Archway Commons", "where": "", "spon": "Jazack Quickfoot · profesor de Quandrix", "sk": "Atletismo, salvación de Constitución, Medicina", "desc": "El club de atletismo del campus: velocidad, fondo y saltos en la pista del Estadio, y rutas por el campus el sábado. Carrera anual por categorías.", "pres": "Julián Everly", "vice": "Navril Ixar", "id": "c32", "b": [[6, 480, 540], [7, 480, 540]], "ev": [[9, "Carreras"]]}, {"n": "Orden de la Espada", "cat": "Otros clubes", "cls": "c-gen", "when": "Viernes y dracones · 10:00–12:00, Sala de Esgrima de Silverquill · torneo un domingo", "where": "", "spon": "Tervis Sharpwing · profesor de combate (Lorehold)", "sk": "Atletismo, salvación de Destreza, ataques cuerpo a cuerpo", "desc": "Combate con armas marciales: formas y combates de práctica. Torneo anual.", "pres": "Ignan Skyward", "vice": "Ankara Naktamun", "id": "c33", "b": [[7, 600, 720], [8, 600, 720]], "ev": [[10, "Torneo (un domingo)"]]}, {"n": "Asamblea de Canteros", "cat": "Otros clubes", "cls": "c-gen", "when": "Jueves · 9:00, patio de estatuas de Lorehold", "where": "", "spon": "Hofri Ghostforge · profesor del Orden (Lorehold)", "sk": "Historia, herramientas de albañil, Interpretación", "desc": "Esculpen piedra, casi todos de Lorehold y Prismari. Exposición anual.", "pres": "Gorra Polvorrojo", "vice": "Bastian Marlowe", "id": "c34", "b": [[6, 540, 660]], "ev": []}, {"n": "Asociación de Alquimistas", "cat": "Otros clubes", "cls": "c-gen", "when": "Viernes · 15:00, laboratorio de Asana", "where": "", "spon": "Asana Vargundil · profesora del Crecimiento (Witherbloom)", "sk": "Arcanos, Medicina, Naturaleza", "desc": "Mezclan ingredientes y apuntan reacciones. A los mejores Asana les ofrece trabajo en su clínica.", "pres": "Bryony Wexley", "vice": "Gideon Northcott", "id": "c35", "b": [[7, 900, 1020]], "ev": []}, {"n": "Club de Debate", "cat": "Otros clubes", "cls": "c-gen", "when": "Arcanes · 18:00, Sala de Debate de Effigy Row", "where": "", "spon": "Luc Brandford · profesor de la Sombra (Silverquill)", "sk": "Intimidación, Interpretación, Persuasión", "desc": "Investigan temas asignados y, al final de cada estación, debaten en público.", "pres": "Selena Selesnya", "vice": "Tobías Penrose", "id": "c36", "b": [[3, 1080, 1170]], "ev": []}, {"n": "Alianza Matemática", "cat": "Otros clubes", "cls": "c-gen", "when": "Martes · 18:00, Torus Hall", "where": "", "spon": "Deekah, Teórica Fractal · profesora de Quandrix", "sk": "Arcanos, Perspicacia, Inteligencia", "desc": "Ecuaciones que tardan semanas en resolverse. Concurso anual de velocidad.", "pres": "Ysolde Brightwater", "vice": "Wendel Kinscaer", "id": "c37", "b": [[2, 1080, 1170]], "ev": []}, {"n": "Club de Preguntas", "cat": "Otros clubes", "cls": "c-gen", "when": "Astres · 18:00, Aula 3 de la Biblioplex", "where": "", "spon": "Orvlo · profesor de Estudios Generales", "sk": "Arcanos, Historia, Perspicacia", "desc": "Curiosidades sobre Strixhaven y las escuelas de magia. Concurso por equipos una vez al año.", "pres": "Sekhet Oreskos", "vice": "Vohrin Stonemind", "id": "c38", "b": [[4, 1080, 1170]], "ev": []}, {"n": "Club de Oratoria", "cat": "Otros clubes", "cls": "c-gen", "when": "Lunes · 18:00, Aula de Retórica de Silverquill", "where": "", "spon": "Smart Mouth · profesor de la Radiancia (Silverquill)", "sk": "Interpretación, Persuasión, Carisma", "desc": "Técnicas de discurso con el profesor kenku, que siempre tiene la palabra justa. Concurso anual.", "pres": "Imelda Ravensworth", "vice": "Luna Everhart", "id": "c39", "b": [[1, 1080, 1170]], "ev": []}, {"n": "Club de Lucha", "cat": "Otros clubes", "cls": "c-gen", "when": "Dracones · 15:00, patio de prácticas del Arithmodrome · competición un domingo", "where": "", "spon": "Ruxa, Profesor Paciente · profesor de Quandrix", "sk": "Acrobacias, Atletismo, Perspicacia", "desc": "Llaves y escapes sin magia. Competición anual de luchador y de escapista.", "pres": "Ithra Luzastral", "vice": "Naivara Ilphelkiir", "id": "c40", "b": [[8, 900, 1020]], "ev": [[10, "Competición (un domingo)"]]}], "teams": [{"id": "t0", "n": "Mage Tower · Lorehold", "col": "Lorehold", "cls": "c-lor", "when": "Jueves y dracones · 9:00–12:00, Estadio", "coach": "Tervis Sharpwing · profesor de combate (Lorehold)", "masc": "un espíritu de guerrero atado a un yelmo", "cap": "Vramma Ivoryn", "sub": "Verdeia Brotealba", "desc": "Juegan lento y con muro. Vramma lleva tres años sin perder un artefacto en su mitad del campo.", "b": [[6, 540, 720], [8, 540, 720]], "ev": [[9, "Jornada de liga (algunos sábados)"]]}, {"id": "t1", "n": "Mage Tower · Prismari", "col": "Prismari", "cls": "c-pri", "when": "Jueves y dracones · 15:00–18:00, Estadio", "coach": "Kael Brasa · profesor de Prismari", "masc": "un elemental de fuego del tamaño de un gato", "cap": "Brakk Hornbreaker", "sub": "Silvane Ombrin", "desc": "El equipo más espectacular y el que más faltas comete. Brakk embiste primero y pregunta después.", "b": [[6, 900, 1080], [8, 900, 1080]], "ev": [[9, "Jornada de liga (algunos sábados)"]]}, {"id": "t2", "n": "Mage Tower · Quandrix", "col": "Quandrix", "cls": "c-qua", "when": "Viernes 9:00–12:00 y jueves 18:00–20:30, Estadio", "coach": "Thessaly Nim · profesora de Quandrix (ayudante en Probabilidad Aplicada al Mage Tower)", "masc": "un fractal vivo que se divide cuando lo atrapan", "cap": "Lucan Dawnward", "sub": "Hootan Duskwing", "desc": "Juegan con jugadas ensayadas y estadísticas. Si el partido se sale del guion, se bloquean.", "b": [[7, 540, 720], [6, 1080, 1230]], "ev": [[9, "Jornada de liga (algunos sábados)"]]}, {"id": "t3", "n": "Mage Tower · Silverquill", "col": "Silverquill", "cls": "c-sil", "when": "Viernes 15:00–18:00 y dracones 18:00–20:30, Estadio", "coach": "Serafine Dusklight · profesora de Silverquill (ayudante en Etiqueta del Duelo Mágico)", "masc": "un cuervo de tinta", "cap": "Torvald Mazewalker", "sub": "Thurk Reedtooth", "desc": "Ganan tanto con insultos mágicos como con jugadas. Torvald es el capitán más limpio de la liga; Thurk, el más sucio.", "b": [[7, 900, 1080], [8, 1080, 1230]], "ev": [[9, "Jornada de liga (algunos sábados)"]]}, {"id": "t4", "n": "Mage Tower · Witherbloom", "col": "Witherbloom", "cls": "c-wit", "when": "Viernes 18:00–20:30 y dracones al amanecer, entre la niebla, Estadio", "coach": "Kojil el Domador · profesor del Crecimiento (Witherbloom)", "masc": "un sapo del pantano que escupe ácido", "cap": "Elowen Xiloscient", "sub": "Pim Alasdeseda", "desc": "Desgastan al rival: drenan vida, embarran el campo y aguantan hasta el final. Elowen no soporta perder.", "b": [[7, 1080, 1230], [8, 360, 510]], "ev": [[9, "Jornada de liga (algunos sábados)"]]}], "jobs": [{"id": "j0", "n": "Biblioplex", "desc": "La gran biblioteca. Trabajo tranquilo entre libros que a veces muerden.", "puestos": ["Dependiente de libros", "Reponedor", "Camarero del café", "Limpieza", "Jardinero", "Dependiente de la tienda"], "jefe": "Isabough, bibliotecaria jefa", "when": "Tardes de 18:00 a 19:30 en días de clase, jueves a dracones de 15:00 a 19:00, o sábado por la mañana", "opts": [{"id": "j0_0_1", "lab": "Tarde", "d": 1, "s": 1080, "e": 1170}, {"id": "j0_0_2", "lab": "Tarde", "d": 2, "s": 1080, "e": 1170}, {"id": "j0_0_3", "lab": "Tarde", "d": 3, "s": 1080, "e": 1170}, {"id": "j0_0_4", "lab": "Tarde", "d": 4, "s": 1080, "e": 1170}, {"id": "j0_0_5", "lab": "Tarde", "d": 5, "s": 1080, "e": 1170}, {"id": "j0_1_6", "lab": "Tarde larga", "d": 6, "s": 900, "e": 1140}, {"id": "j0_1_7", "lab": "Tarde larga", "d": 7, "s": 900, "e": 1140}, {"id": "j0_1_8", "lab": "Tarde larga", "d": 8, "s": 900, "e": 1140}, {"id": "j0_2_9", "lab": "Mañana", "d": 9, "s": 540, "e": 750}]}, {"id": "j1", "n": "Taberna Bow's End", "desc": "Música en directo, comida grasienta y duelos en el solar de atrás. Es el bar de los alumnos mayores.", "puestos": ["Subgerente", "Limpieza", "Cocinero", "Recepción", "Camarero"], "jefe": "Tulk «the Bulk» Tusktooth, orco amable pero estricto", "when": "Noches de 19:00 a 23:00 de jueves a domingo (nunca la noche de un día de clase)", "opts": [{"id": "j1_0_6", "lab": "Noche", "d": 6, "s": 1140, "e": 1380}, {"id": "j1_0_7", "lab": "Noche", "d": 7, "s": 1140, "e": 1380}, {"id": "j1_0_8", "lab": "Noche", "d": 8, "s": 1140, "e": 1380}, {"id": "j1_0_9", "lab": "Noche", "d": 9, "s": 1140, "e": 1380}, {"id": "j1_0_10", "lab": "Noche", "d": 10, "s": 1140, "e": 1380}]}, {"id": "j2", "n": "Terrenos del campus", "desc": "Mantener el campus limpio, algo difícil con cinco colegios lanzando hechizos.", "puestos": ["Borrador de grafitis", "Cortacésped", "Recogedor de basura", "Barrendero", "Reparador de estatuas", "Basurero"], "jefe": "Cleaner, el autómata de mantenimiento, y la treant Yedora", "when": "Mañanas de 6:00 a 8:00, antes de clase", "opts": [{"id": "j2_0_1", "lab": "Mañana temprano", "d": 1, "s": 360, "e": 480}, {"id": "j2_0_2", "lab": "Mañana temprano", "d": 2, "s": 360, "e": 480}, {"id": "j2_0_3", "lab": "Mañana temprano", "d": 3, "s": 360, "e": 480}, {"id": "j2_0_4", "lab": "Mañana temprano", "d": 4, "s": 360, "e": 480}, {"id": "j2_0_5", "lab": "Mañana temprano", "d": 5, "s": 360, "e": 480}]}, {"id": "j3", "n": "Laboratorios mágicos", "desc": "Ayudar en los laboratorios donde los investigadores hacen sus experimentos.", "puestos": ["Limpieza", "Preparador de especímenes", "Compañero de laboratorio voluntario"], "jefe": "Melvi Le Donto, administradora de Laboratorios", "when": "Tardes de 18:00 a 19:30 en días de clase; jueves a dracones, de 14:00 a 18:00", "opts": [{"id": "j3_0_1", "lab": "Tarde", "d": 1, "s": 1080, "e": 1170}, {"id": "j3_0_2", "lab": "Tarde", "d": 2, "s": 1080, "e": 1170}, {"id": "j3_0_3", "lab": "Tarde", "d": 3, "s": 1080, "e": 1170}, {"id": "j3_0_4", "lab": "Tarde", "d": 4, "s": 1080, "e": 1170}, {"id": "j3_0_5", "lab": "Tarde", "d": 5, "s": 1080, "e": 1170}, {"id": "j3_1_6", "lab": "Tarde larga", "d": 6, "s": 840, "e": 1080}, {"id": "j3_1_7", "lab": "Tarde larga", "d": 7, "s": 840, "e": 1080}, {"id": "j3_1_8", "lab": "Tarde larga", "d": 8, "s": 840, "e": 1080}]}, {"id": "j4", "n": "Residencias", "desc": "Las cinco residencias de los colegios. Se trata con todo el mundo y uno se entera de todo.", "puestos": ["Limpieza", "Ayudante de eventos", "Recepción", "Monitor de residencia"], "jefe": "Zoei, administradora de Vida Estudiantil", "when": "Noches y guardias de sábado y domingo", "opts": [{"id": "j4_0_1", "lab": "Noche", "d": 1, "s": 1290, "e": 1440}, {"id": "j4_0_2", "lab": "Noche", "d": 2, "s": 1290, "e": 1440}, {"id": "j4_0_3", "lab": "Noche", "d": 3, "s": 1290, "e": 1440}, {"id": "j4_0_4", "lab": "Noche", "d": 4, "s": 1290, "e": 1440}, {"id": "j4_0_5", "lab": "Noche", "d": 5, "s": 1290, "e": 1440}, {"id": "j4_0_6", "lab": "Noche", "d": 6, "s": 1290, "e": 1440}, {"id": "j4_0_7", "lab": "Noche", "d": 7, "s": 1290, "e": 1440}, {"id": "j4_0_8", "lab": "Noche", "d": 8, "s": 1290, "e": 1440}, {"id": "j4_0_9", "lab": "Noche", "d": 9, "s": 1290, "e": 1440}, {"id": "j4_0_10", "lab": "Noche", "d": 10, "s": 1290, "e": 1440}, {"id": "j4_1_9", "lab": "Guardia", "d": 9, "s": null, "e": null}, {"id": "j4_1_10", "lab": "Guardia", "d": 10, "s": null, "e": null}]}, {"id": "j5", "n": "Café Firejolt", "desc": "Junto a Archway Commons. El sitio de los del año 0, donde se estudia a base de cafeína.", "puestos": ["Barista", "Cajero", "Limpieza", "Camarero"], "jefe": "Ellina, elfa maga, prepara el Firejolt con su magia de fuego", "when": "Mañanas de 7:00 a 8:30 o tardes de 18:00 a 19:30; jueves a dracones, también por la noche", "opts": [{"id": "j5_0_1", "lab": "Mañana", "d": 1, "s": 420, "e": 510}, {"id": "j5_0_2", "lab": "Mañana", "d": 2, "s": 420, "e": 510}, {"id": "j5_0_3", "lab": "Mañana", "d": 3, "s": 420, "e": 510}, {"id": "j5_0_4", "lab": "Mañana", "d": 4, "s": 420, "e": 510}, {"id": "j5_0_5", "lab": "Mañana", "d": 5, "s": 420, "e": 510}, {"id": "j5_0_6", "lab": "Mañana", "d": 6, "s": 420, "e": 510}, {"id": "j5_0_7", "lab": "Mañana", "d": 7, "s": 420, "e": 510}, {"id": "j5_0_8", "lab": "Mañana", "d": 8, "s": 420, "e": 510}, {"id": "j5_0_9", "lab": "Mañana", "d": 9, "s": 420, "e": 510}, {"id": "j5_0_10", "lab": "Mañana", "d": 10, "s": 420, "e": 510}, {"id": "j5_1_1", "lab": "Tarde", "d": 1, "s": 1080, "e": 1170}, {"id": "j5_1_2", "lab": "Tarde", "d": 2, "s": 1080, "e": 1170}, {"id": "j5_1_3", "lab": "Tarde", "d": 3, "s": 1080, "e": 1170}, {"id": "j5_1_4", "lab": "Tarde", "d": 4, "s": 1080, "e": 1170}, {"id": "j5_1_5", "lab": "Tarde", "d": 5, "s": 1080, "e": 1170}, {"id": "j5_1_6", "lab": "Tarde", "d": 6, "s": 1080, "e": 1170}, {"id": "j5_1_7", "lab": "Tarde", "d": 7, "s": 1080, "e": 1170}, {"id": "j5_1_8", "lab": "Tarde", "d": 8, "s": 1080, "e": 1170}, {"id": "j5_1_9", "lab": "Tarde", "d": 9, "s": 1080, "e": 1170}, {"id": "j5_1_10", "lab": "Tarde", "d": 10, "s": 1080, "e": 1170}, {"id": "j5_2_6", "lab": "Noche", "d": 6, "s": 1200, "e": 1380}, {"id": "j5_2_7", "lab": "Noche", "d": 7, "s": 1200, "e": 1380}, {"id": "j5_2_8", "lab": "Noche", "d": 8, "s": 1200, "e": 1380}]}, {"id": "j6", "n": "Campos Intramuros", "desc": "Donde se juega el silkball y otros deportes menores.", "puestos": ["Limpieza", "Control de público", "Ayudante de material", "Jardinero", "Árbitro"], "jefe": "Shtomp, que exige que le llamen «entrenador»", "when": "Tardes de entrenamiento y partidos del sábado", "opts": [{"id": "j6_0_6", "lab": "Entrenamiento", "d": 6, "s": 900, "e": 1050}, {"id": "j6_0_8", "lab": "Entrenamiento", "d": 8, "s": 900, "e": 1050}, {"id": "j6_1_9", "lab": "Partidos", "d": 9, "s": 540, "e": 750}]}, {"id": "j7", "n": "Sociedad de Artes Escénicas", "desc": "Teatro, conciertos y espectáculos, sobre todo en el Rose Stage.", "puestos": ["Limpieza", "Ayudante general", "Encargado de refrescos", "Tramoyista", "Taquillero", "Acomodador"], "jefe": "Dramitia, directora de Artes Escénicas", "when": "Noches de función y ensayos generales", "opts": [{"id": "j7_0_6", "lab": "Ensayo general", "d": 6, "s": null, "e": null}, {"id": "j7_0_7", "lab": "Ensayo general", "d": 7, "s": null, "e": null}, {"id": "j7_1_10", "lab": "Noche de función", "d": 10, "s": null, "e": null}]}, {"id": "j8", "n": "Estadio de Strixhaven", "desc": "Miles de personas ven aquí los partidos de Mage Tower.", "puestos": ["Limpieza", "Ayudante de animación", "Ayudante de material", "Jardinero", "Encargado de refrescos", "Taquillero", "Acomodador"], "jefe": "Shtomp, gerente del Estadio", "when": "Días de partido (sábado y domingo) y montajes del jueves al dracones", "opts": [{"id": "j8_0_6", "lab": "Montaje", "d": 6, "s": null, "e": null}, {"id": "j8_0_7", "lab": "Montaje", "d": 7, "s": null, "e": null}, {"id": "j8_0_8", "lab": "Montaje", "d": 8, "s": null, "e": null}, {"id": "j8_1_9", "lab": "Día de partido", "d": 9, "s": null, "e": null}, {"id": "j8_1_10", "lab": "Día de partido", "d": 10, "s": null, "e": null}]}, {"id": "j9", "n": "Sedgemoor y el bayou", "desc": "Cuidar el pantano de Witherbloom: limpiar los caminos de tablones, vigilar las plantas peligrosas y recoger componentes para los laboratorios. Se trabaja en cuadrilla, nunca a solas.", "puestos": ["Cuidador del bayou", "Recolector de componentes", "Guía de los caminos de tablones"], "jefe": "Profesora Willowdusk; Morrow Pike es el jefe de cuadrilla", "when": "Al amanecer (antes de las 8:30) o al atardecer (18:00–19:30), y los sábados por la mañana", "opts": [{"id": "j9_0_1", "lab": "Amanecer", "d": 1, "s": 360, "e": 510}, {"id": "j9_0_2", "lab": "Amanecer", "d": 2, "s": 360, "e": 510}, {"id": "j9_0_3", "lab": "Amanecer", "d": 3, "s": 360, "e": 510}, {"id": "j9_0_4", "lab": "Amanecer", "d": 4, "s": 360, "e": 510}, {"id": "j9_0_5", "lab": "Amanecer", "d": 5, "s": 360, "e": 510}, {"id": "j9_0_6", "lab": "Amanecer", "d": 6, "s": 360, "e": 510}, {"id": "j9_0_7", "lab": "Amanecer", "d": 7, "s": 360, "e": 510}, {"id": "j9_0_8", "lab": "Amanecer", "d": 8, "s": 360, "e": 510}, {"id": "j9_0_9", "lab": "Amanecer", "d": 9, "s": 360, "e": 510}, {"id": "j9_0_10", "lab": "Amanecer", "d": 10, "s": 360, "e": 510}, {"id": "j9_1_1", "lab": "Atardecer", "d": 1, "s": 1080, "e": 1170}, {"id": "j9_1_2", "lab": "Atardecer", "d": 2, "s": 1080, "e": 1170}, {"id": "j9_1_3", "lab": "Atardecer", "d": 3, "s": 1080, "e": 1170}, {"id": "j9_1_4", "lab": "Atardecer", "d": 4, "s": 1080, "e": 1170}, {"id": "j9_1_5", "lab": "Atardecer", "d": 5, "s": 1080, "e": 1170}, {"id": "j9_1_6", "lab": "Atardecer", "d": 6, "s": 1080, "e": 1170}, {"id": "j9_1_7", "lab": "Atardecer", "d": 7, "s": 1080, "e": 1170}, {"id": "j9_1_8", "lab": "Atardecer", "d": 8, "s": 1080, "e": 1170}, {"id": "j9_1_9", "lab": "Atardecer", "d": 9, "s": 1080, "e": 1170}, {"id": "j9_1_10", "lab": "Atardecer", "d": 10, "s": 1080, "e": 1170}, {"id": "j9_2_9", "lab": "Mañana", "d": 9, "s": 540, "e": 750}]}]}</script>
+<script>
+(function () {
+  "use strict";
+  var DATA = JSON.parse(document.getElementById("data").textContent);
+  var DAYS = [[1,"Lunes","c"],[2,"Martes","c"],[3,"Arcanes","c"],[4,"Astres","c"],[5,"Miércoles","c"],
+              [6,"Jueves","s"],[7,"Viernes","s"],[8,"Dracones","s"],[9,"Sábado","l"],[10,"Domingo","l"]];
+  var TYPE = {c:"Clases", s:"Sin clase", l:"Libre"};
+  var DNAME = {}; DAYS.forEach(function (d) { DNAME[d[0]] = d[1]; });
+  var BANDS = [["Temprano","6:00–8:30",360,525,""],["Mañana","9:00–10:30",525,645,""],["Mañana","11:00–12:30",645,750,""],
+    ["Comida","12:30–14:00",750,840,"r-thin"],["Tarde","14:00–15:30",840,945,""],["Tarde","16:00–17:30",945,1065,""],
+    ["Clubes","18:00–19:30",1065,1185,""],["Nocturna","20:00–21:30",1185,1290,""],["Noche","21:30 en adelante",1290,2000,""]];
+  var KEY = "strixhaven-selector-v1";
+  var COLNAME = {gen:"Estudios Generales", lor:"Lorehold", pri:"Prismari", qua:"Quandrix", sil:"Silverquill", wit:"Witherbloom"};
+  var CLSK = {"c-gen":"gen","c-lor":"lor","c-pri":"pri","c-qua":"qua","c-sil":"sil","c-wit":"wit"};
+
+  var byId = {};
+  DATA.courses.forEach(function (c) { c.kind = c.sec === "req" ? "req" : "opt"; byId[c.id] = c; });
+  DATA.clubs.forEach(function (c) { c.kind = "club"; byId[c.id] = c; });
+  DATA.teams.forEach(function (c) { c.kind = "team"; byId[c.id] = c; });
+  DATA.jobs.forEach(function (c) { c.kind = "job"; byId[c.id] = c; c.opts.forEach(function (o) { o.job = c; byId[o.id] = o; }); });
+  var REQ = DATA.courses.filter(function (c) { return c.kind === "req"; });
+
+  var st = { who: "", opt: [], club: [], team: "", job: "", turns: [], beca: false, tab: "opt" };
+  try { var saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (saved) for (var k in st) if (k in saved) st[k] = saved[k]; } catch (e) {}
+  // drop anything that no longer exists
+  st.opt = st.opt.filter(function (i) { return byId[i]; }); st.club = st.club.filter(function (i) { return byId[i]; });
+  if (!byId[st.team]) st.team = ""; if (!byId[st.job]) st.job = "";
+  st.turns = st.turns.filter(function (i) { return byId[i] && byId[i].job && byId[i].job.id === st.job; });
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function t(m) { m = m % 1440; return Math.floor(m / 60) + ":" + ("0" + m % 60).slice(-2); }
+  function span(s, e) { return t(s) + "–" + (e >= 1440 ? (e === 1440 ? "0:00" : t(e) + " (madrugada)") : t(e)); }
+  function kcls(it) {
+    if (it.kind === "req") return "req";
+    if (it.kind === "opt") return "k-" + it.sec;
+    return "k-" + it.kind;
+  }
+  function label(it) { return it.code || it.n; }
+
+  // blocks of an item: [{d,s,e,it,lab}]
+  function blocksOf(it) {
+    if (it.kind === "job") return [];
+    return it.b.map(function (b) { return { d: b[0], s: b[1], e: b[2], it: it }; });
+  }
+  function chosen() {
+    var list = REQ.slice();
+    st.opt.forEach(function (i) { list.push(byId[i]); });
+    st.club.forEach(function (i) { list.push(byId[i]); });
+    if (st.team) list.push(byId[st.team]);
+    return list;
+  }
+  function allBlocks() {
+    var out = [];
+    chosen().forEach(function (it) { out = out.concat(blocksOf(it)); });
+    st.turns.forEach(function (id) { var o = byId[id]; if (o.s != null) out.push({ d: o.d, s: o.s, e: o.e, it: o.job, turn: o }); });
+    return out;
+  }
+  function overlap(a, b) { return a.d === b.d && a.s < b.e && b.s < a.e; }
+  function clashes(blocks) {
+    var res = [];
+    for (var i = 0; i < blocks.length; i++) for (var j = i + 1; j < blocks.length; j++) {
+      var a = blocks[i], b = blocks[j];
+      if (a.it === b.it) continue;
+      if (overlap(a, b)) res.push([a, b]);
+    }
+    return res;
+  }
+  // what an unselected item would clash with
+  function wouldClash(it, base) {
+    var names = [];
+    blocksOf(it).forEach(function (b) {
+      base.forEach(function (x) { if (x.it !== it && overlap(b, x)) { var n = label(x.it); if (names.indexOf(n) < 0) names.push(n); } });
+    });
+    return names;
+  }
+
+  // ---------- calendar ----------
+  function renderPlan(blocks, clashSet) {
+    var head = '<thead><tr><th class="corner">Hora</th>' + DAYS.map(function (d) {
+      return '<th class="d-' + d[2] + '"><span class="dn">' + d[0] + '</span><span class="dname">' + d[1] + '</span><span class="dt">' + TYPE[d[2]] + '</span></th>';
+    }).join("") + "</tr></thead>";
+    var body = "";
+    BANDS.forEach(function (bd) {
+      body += '<tr class="' + bd[4] + '"><th scope="row"><span class="rl">' + bd[0] + '</span><span class="rh">' + bd[1] + "</span></th>";
+      DAYS.forEach(function (d) {
+        var inner = "";
+        blocks.filter(function (b) { return b.d === d[0] && b.s < bd[3] && b.e > bd[2]; })
+          .sort(function (a, b) { return a.s - b.s; })
+          .forEach(function (b) {
+            var nm = b.turn ? b.it.n + " · " + b.turn.lab.toLowerCase() : label(b.it);
+            inner += '<span class="chip ' + kcls(b.it) + (clashSet.indexOf(b) >= 0 ? " clash" : "") + '"><b>' + esc(nm) + "</b><small>" + span(b.s, b.e) + "</small></span>";
+          });
+        body += '<td class="d-' + d[2] + '">' + inner + "</td>";
+      });
+      body += "</tr>";
+    });
+    // events / no fixed time
+    body += '<tr class="ev-row"><th scope="row"><span class="rl">Eventos</span><span class="rh">y sin hora fija</span></th>';
+    var evs = [];
+    chosen().forEach(function (it) { (it.ev || []).forEach(function (e) { evs.push({ d: e[0], txt: e[1], it: it }); }); });
+    st.turns.forEach(function (id) { var o = byId[id]; if (o.s == null) evs.push({ d: o.d, txt: o.lab + " (hora a convenir)", it: o.job }); });
+    DAYS.forEach(function (d) {
+      var inner = evs.filter(function (e) { return e.d === d[0]; }).map(function (e) {
+        return '<span class="chip ev ' + kcls(e.it) + '"><b>' + esc(label(e.it)) + "</b><small>" + esc(e.txt) + "</small></span>";
+      }).join("");
+      body += '<td class="d-' + d[2] + '">' + inner + "</td>";
+    });
+    body += "</tr>";
+    document.getElementById("plan").innerHTML = head + "<tbody>" + body + "</tbody>";
+  }
+
+  // ---------- summary ----------
+  function daysText(it) {
+    var g = {};
+    it.b.forEach(function (b) { var k = span(b[1], b[2]); (g[k] = g[k] || []).push(DNAME[b[0]].toLowerCase()); });
+    var parts = Object.keys(g).map(function (k) { var ds = g[k]; return (ds.length > 1 ? ds.slice(0, -1).join(", ") + " y " + ds[ds.length - 1] : ds[0]) + " · " + k; });
+    var s = parts.join("; ");
+    return s ? s.charAt(0).toUpperCase() + s.slice(1) : "Sin reuniones fijas";
+  }
+  function turnsText() {
+    var g = {};
+    st.turns.forEach(function (id) { var o = byId[id]; var k = o.lab + (o.s != null ? " " + span(o.s, o.e) : " (hora a convenir)"); (g[k] = g[k] || []).push(DNAME[o.d].toLowerCase()); });
+    return Object.keys(g).map(function (k) { return k + ": " + g[k].join(", "); }).join("; ");
+  }
+  function sumRows() {
+    var rows = [];
+    REQ.forEach(function (c) { rows.push(["Obligatoria", c.code + " · " + c.name, daysText(c), c.room, c.prof, "req"]); });
+    st.opt.forEach(function (i) { var c = byId[i]; rows.push(["Optativa", c.code + " · " + c.name + (c.lvl ? " (Nivel 2.º año)" : ""), daysText(c), c.room, c.prof, ""]); });
+    st.club.forEach(function (i) { var c = byId[i]; rows.push(["Club", c.n, c.when, c.where, c.spon, ""]); });
+    if (st.team) { var tm = byId[st.team]; rows.push(["Mage Tower", tm.n + " (media beca)", tm.when, "Estadio de Strixhaven", tm.coach, ""]); }
+    if (st.job) { var j = byId[st.job]; rows.push(["Trabajo", j.n, turnsText() || "Turnos sin marcar", j.n, j.jefe, ""]); }
+    return rows;
+  }
+  function renderSum() {
+    var rows = sumRows();
+    var h = "<thead><tr><th>Tipo</th><th>Actividad</th><th>Cuándo</th><th>Dónde</th><th>Docente o responsable</th></tr></thead><tbody>";
+    rows.forEach(function (r) { h += '<tr class="' + r[5] + '"><td class="k">' + r[0] + "</td><td>" + esc(r[1]) + "</td><td>" + esc(r[2]) + "</td><td>" + esc(r[3]) + "</td><td>" + esc(r[4]) + "</td></tr>"; });
+    if (rows.length === REQ.length) h += '<tr class="empty"><td></td><td colspan="4">Todavía no has elegido optativas, clubes ni trabajo.</td></tr>';
+    document.getElementById("sum").innerHTML = h + "</tbody>";
+  }
+
+  // ---------- lists ----------
+  function itemHTML(it, type, extra) {
+    var id = "i-" + it.id;
+    var top, meta, desc;
+    if (it.kind === "opt") {
+      top = '<span class="code">' + esc(it.code) + '</span><span class="nm">' + esc(it.name) + "</span>" + (it.lvl ? '<span class="lvl">Nivel 2.º año</span>' : "");
+      meta = esc(it.when) + " · " + esc(it.room) + " · " + esc(it.prof);
+      desc = it.desc;
+    } else if (it.kind === "club") {
+      top = '<span class="nm">' + esc(it.n) + "</span>";
+      meta = esc(it.when) + (it.where ? " · " + esc(it.where) : "") + "<br>" + esc(it.spon) + (it.pres ? " · Presidencia: " + esc(it.pres) : "") + (it.vice ? " · Vicepresidencia: " + esc(it.vice) : "");
+      desc = it.desc;
+    } else if (it.kind === "team") {
+      top = '<span class="nm">Equipo de ' + esc(it.col) + "</span>";
+      meta = esc(it.when) + "<br>Entrenador: " + esc(it.coach) + " · Capitán: " + esc(it.cap) + " · Mascota: " + esc(it.masc);
+      desc = it.desc;
+    } else {
+      top = '<span class="nm">' + esc(it.n) + "</span>";
+      meta = "Turnos: " + esc(it.when) + "<br>Responde ante: " + esc(it.jefe) + " · Puestos: " + esc(it.puestos.join(", ").toLowerCase());
+      desc = it.desc;
+    }
+    var search = (top + " " + meta + " " + desc).replace(/<[^>]+>/g, " ").toLowerCase();
+    return '<label class="item" for="' + id + '" data-id="' + it.id + '" data-s="' + esc(search) + '" style="--k: var(--' + (it.sec || CLSK[it.cls] || "gold") + ')">' +
+      '<input type="' + type + '" id="' + id + '" name="' + (type === "radio" ? "r-" + it.kind : id) + '" value="' + it.id + '">' +
+      '<span><span class="top">' + top + '</span><span class="meta">' + meta + '</span><span class="desc">' + esc(desc) + '</span><span class="why"></span></span></label>' + (extra || "");
+  }
+  function noneHTML(kind, txt) {
+    return '<label class="item" for="none-' + kind + '" data-id="" data-s=""><input type="radio" id="none-' + kind + '" name="r-' + kind + '" value=""><span><span class="nm">' + txt + "</span></span></label>";
+  }
+  function buildLists() {
+    // optativas by college
+    var secs = [];
+    DATA.courses.forEach(function (c) { if (c.kind === "opt" && secs.indexOf(c.sec) < 0) secs.push(c.sec); });
+    document.getElementById("l-opt").innerHTML = secs.map(function (s) {
+      var cs = DATA.courses.filter(function (c) { return c.sec === s && c.kind === "opt"; });
+      return '<div class="group"><h3><span class="sw" style="--k: var(--' + s + ')"></span>' + esc(COLNAME[s] || cs[0].col) + '</h3><div class="items">' + cs.map(function (c) { return itemHTML(c, "checkbox"); }).join("") + "</div></div>";
+    }).join("");
+    var cats = [];
+    DATA.clubs.forEach(function (c) { if (cats.indexOf(c.cat) < 0) cats.push(c.cat); });
+    document.getElementById("l-club").innerHTML = cats.map(function (k) {
+      var cs = DATA.clubs.filter(function (c) { return c.cat === k; });
+      return '<div class="group"><h3>' + esc(k) + '</h3><div class="items">' + cs.map(function (c) { return itemHTML(c, "checkbox"); }).join("") + "</div></div>";
+    }).join("");
+    document.getElementById("l-team").innerHTML = '<div class="items">' + noneHTML("team", "Sin equipo") + DATA.teams.map(function (c) { return itemHTML(c, "radio"); }).join("") + "</div>";
+    document.getElementById("l-job").innerHTML = '<div class="items">' + noneHTML("job", "Sin trabajo") + DATA.jobs.map(function (j) {
+      var groups = [];
+      j.opts.forEach(function (o) { var g = groups.filter(function (x) { return x.lab === o.lab && x.s === o.s; })[0]; if (!g) { g = { lab: o.lab, s: o.s, e: o.e, os: [] }; groups.push(g); } g.os.push(o); });
+      var turns = '<div class="turns" data-turns="' + j.id + '" hidden>' + groups.map(function (g) {
+        return '<span class="turn-row"><span class="tl">' + esc(g.lab) + " · " + (g.s != null ? span(g.s, g.e) : "hora a convenir") + "</span>" + g.os.map(function (o) {
+          return '<label for="' + o.id + '" data-tid="' + o.id + '"><input type="checkbox" id="' + o.id + '" value="' + o.id + '">' + DNAME[o.d].slice(0, 3) + "</label>";
+        }).join("") + "</span>";
+      }).join("") + "</div>";
+      return '<div class="jobwrap">' + itemHTML(j, "radio", turns) + "</div>";
+    }).join("") + "</div>";
+  }
+
+  // ---------- state sync ----------
+  function sync() {
+    var base = allBlocks();
+    var cl = clashes(base);
+    var clashSet = []; cl.forEach(function (p) { clashSet.push(p[0], p[1]); });
+    renderPlan(base, clashSet);
+    renderSum();
+    document.getElementById("pwho").textContent = st.who || "";
+
+    // inputs
+    document.querySelectorAll(".item").forEach(function (el) {
+      var id = el.dataset.id, inp = el.querySelector("input"), it = byId[id];
+      var on;
+      if (!id) on = inp.name === "r-team" ? !st.team : !st.job;
+      else if (it.kind === "opt") on = st.opt.indexOf(id) >= 0;
+      else if (it.kind === "club") on = st.club.indexOf(id) >= 0;
+      else if (it.kind === "team") on = st.team === id;
+      else on = st.job === id;
+      inp.checked = on; el.classList.toggle("on", on);
+      var why = el.querySelector(".why");
+      var names = it && !on && it.kind !== "job" ? wouldClash(it, base) : [];
+      el.classList.toggle("clashy", names.length > 0);
+      if (why) why.textContent = names.length ? "Choca con " + names.join(", ") : "";
+    });
+    document.querySelectorAll("[data-turns]").forEach(function (el) { el.hidden = el.dataset.turns !== st.job; });
+    document.querySelectorAll("[data-tid]").forEach(function (lab) {
+      var o = byId[lab.dataset.tid], on = st.turns.indexOf(o.id) >= 0;
+      lab.querySelector("input").checked = on; lab.classList.toggle("on", on);
+      var x = !on && o.s != null && base.some(function (b) { return b.it !== o.job && overlap({ d: o.d, s: o.s, e: o.e }, b); });
+      lab.classList.toggle("x", x); lab.title = x ? "Choca con tu horario" : "";
+    });
+    document.getElementById("beca").checked = st.beca;
+    document.getElementById("who").value = st.who;
+    filter();
+
+    // tallies and warnings
+    var nOpt = st.opt.length, nLvl = st.opt.filter(function (i) { return byId[i].lvl; }).length;
+    var nClub = st.club.length + (st.team ? 1 : 0), nJob = st.job ? 1 : 0, hasBeca = st.beca || !!st.team;
+    setCount("n-opt", nOpt, 3, nOpt > 3 || nLvl > 1, nOpt >= 1);
+    setCount("n-club", nClub, 3, nClub > 3, false);
+    setCount("n-job", nJob, 1, nJob && hasBeca, false);
+    var nc = document.getElementById("n-clash"); nc.querySelector("b").textContent = cl.length; nc.className = "count " + (cl.length ? "bad" : "ok");
+    document.getElementById("tc-opt").textContent = nOpt ? "(" + nOpt + ")" : "";
+    document.getElementById("tc-club").textContent = st.club.length ? "(" + st.club.length + ")" : "";
+    document.getElementById("tc-team").textContent = st.team ? "(1)" : "";
+    document.getElementById("tc-job").textContent = st.job ? "(1)" : "";
+
+    var w = [];
+    var seen = {};
+    cl.forEach(function (p) {
+      var a = p[0], b = p[1];
+      var an = a.turn ? a.it.n + " (" + a.turn.lab.toLowerCase() + ")" : label(a.it), bn = b.turn ? b.it.n + " (" + b.turn.lab.toLowerCase() + ")" : label(b.it);
+      var k = a.d + an + bn; if (seen[k]) return; seen[k] = 1;
+      w.push(["", "Choque el " + DNAME[a.d].toLowerCase() + ": " + an + " (" + span(a.s, a.e) + ") y " + bn + " (" + span(b.s, b.e) + ")."]);
+    });
+    if (nOpt > 3) w.push(["", "Tienes " + nOpt + " optativas. El máximo es 3 por semestre."]);
+    if (nLvl > 1) w.push(["", "Solo puedes cursar una optativa de Nivel 2.º año por semestre (llevas " + nLvl + ")."]);
+    if (nClub > 3) w.push(["", "Estás en " + nClub + " clubes" + (st.team ? " contando el equipo de Mage Tower" : "") + ". El máximo es 3."]);
+    if (nJob && hasBeca) w.push(["", "Con beca deportiva no tienes trabajo: la beca lo sustituye. Quita el trabajo o la beca."]);
+    if (st.job && !st.turns.length) w.push(["info", "Marca los turnos que harás en " + byId[st.job].n + "."]);
+    if (!nOpt) w.push(["info", "Elige al menos 1 optativa."]);
+    if (!w.length) w.push(["good", "Todo cuadra: sin choques y dentro de los límites."]);
+    document.getElementById("warns").innerHTML = w.map(function (x) { return '<li class="' + x[0] + '">' + esc(x[1]) + "</li>"; }).join("");
+    save();
+  }
+  function setCount(id, n, max, bad, good) {
+    var el = document.getElementById(id); el.querySelector("b").textContent = n;
+    el.className = "count" + (bad ? " bad" : good ? " ok" : "");
+  }
+  function filter() {
+    var q = document.getElementById("q").value.trim().toLowerCase();
+    var hide = document.getElementById("hide").checked;
+    document.querySelectorAll(".item").forEach(function (el) {
+      if (!el.dataset.id) { el.hidden = false; return; }
+      var vis = (!q || el.dataset.s.indexOf(q) >= 0) && !(hide && el.classList.contains("clashy") && !el.classList.contains("on"));
+      el.hidden = !vis;
+    });
+    document.querySelectorAll(".group").forEach(function (g) { g.hidden = !g.querySelector(".item:not([hidden])"); });
+  }
+  function setTab(tab) {
+    st.tab = tab;
+    document.querySelectorAll("#tabs button").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.tab === tab ? "true" : "false"); });
+    ["opt", "club", "team", "job"].forEach(function (k) { document.getElementById("p-" + k).hidden = k !== tab; });
+    save();
+  }
+
+  // ---------- events ----------
+  buildLists();
+  document.addEventListener("change", function (ev) {
+    var inp = ev.target;
+    if (inp.id === "beca") { st.beca = inp.checked; return sync(); }
+    if (inp.id === "hide") return filter();
+    if (!inp.closest) return;
+    var tl = inp.closest("[data-tid]");
+    if (tl) { var tid = tl.dataset.tid; if (inp.checked) { if (st.turns.indexOf(tid) < 0) st.turns.push(tid); } else st.turns = st.turns.filter(function (x) { return x !== tid; }); return sync(); }
+    var el = inp.closest(".item"); if (!el) return;
+    var id = el.dataset.id, it = byId[id];
+    if (!id) { if (inp.name === "r-team") st.team = ""; else { st.job = ""; st.turns = []; } return sync(); }
+    if (it.kind === "opt" || it.kind === "club") {
+      var arr = st[it.kind];
+      if (inp.checked) { if (arr.indexOf(id) < 0) arr.push(id); } else st[it.kind] = arr.filter(function (x) { return x !== id; });
+    } else if (it.kind === "team") st.team = id;
+    else if (it.kind === "job") { if (st.job !== id) st.turns = []; st.job = id; }
+    sync();
+  });
+  document.getElementById("who").addEventListener("input", function (ev) { st.who = ev.target.value; document.getElementById("pwho").textContent = st.who; save(); });
+  document.getElementById("q").addEventListener("input", filter);
+  document.getElementById("tabs").addEventListener("click", function (ev) { var b = ev.target.closest("button"); if (b) setTab(b.dataset.tab); });
+  var armed = false, toastT;
+  function toast(msg) { var t = document.getElementById("toast"); t.textContent = msg; clearTimeout(toastT); toastT = setTimeout(function () { t.textContent = ""; }, 4000); }
+  document.getElementById("reset").addEventListener("click", function (ev) {
+    if (!armed) { armed = true; ev.target.textContent = "Pulsa otra vez para borrar"; setTimeout(function () { armed = false; ev.target.textContent = "Empezar de nuevo"; }, 3500); return; }
+    armed = false; ev.target.textContent = "Empezar de nuevo";
+    st.opt = []; st.club = []; st.team = ""; st.job = ""; st.turns = []; st.beca = false; sync(); toast("Selección borrada.");
+  });
+  document.getElementById("copy").addEventListener("click", function () {
+    var lines = ["Horario de " + (st.who || "(sin nombre)") + " · Año 0 · primer semestre 4565-4566 AR"];
+    sumRows().forEach(function (r) { lines.push("- " + r[0] + ": " + r[1] + " · " + r[2]); });
+    var txt = lines.join("\n");
+    var done = function () { toast("Horario copiado. Pégalo donde quieras enviarlo."); };
+    var fallback = function () {
+      var ta = document.createElement("textarea"); ta.value = txt; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      toast(ok ? "Horario copiado. Pégalo donde quieras enviarlo." : "No se pudo copiar. Selecciona la tabla «Mi horario fijo» y cópiala a mano.");
+    };
+    try { navigator.clipboard.writeText(txt).then(done, fallback); } catch (e) { fallback(); }
+  });
+  setTab(st.tab || "opt");
+  sync();
+})();
+</script>

@@ -1,0 +1,188 @@
+<title>Planificador Decenal</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Alegreya:ital,wght@0,400;0,600;1,400&family=Alegreya+Sans+SC:wght@500;700&display=swap">
+<style>
+/* Layout: two landscape sheets — the ten-day grid, then a page for fixed commitments and notes */
+:root {
+  --paper: #f5f6f8; --sheet: #ffffff; --ink: #1c2233; --muted: #5a6275; --rule: #c9cdd8; --rule-soft: #e4e6ec;
+  --gold: #a07a1f; --gold-soft: #f6efdc; --navy: #1f2a4a;
+  --c: #2a4a8a; --c-soft: #eef2fa; --s: #9a6a1c; --s-soft: #fbf4e6; --l: #3f7a4a; --l-soft: #eef6ef;
+  --display: "Cinzel", "Trajan Pro", Georgia, serif;
+  --body: "Alegreya", Georgia, "Times New Roman", serif;
+  --label: "Alegreya Sans SC", "Gill Sans", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #10131c; --sheet: #171b27; --ink: #e8e9ee; --muted: #a2a8b8; --rule: #3a4157; --rule-soft: #272d3e;
+  --gold: #d8b25a; --gold-soft: #2a2416; --navy: #0b1020;
+  --c: #8fb0f0; --c-soft: #1a2236; --s: #e0b46a; --s-soft: #2a2316; --l: #8cc79a; --l-soft: #17271c; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --paper: #10131c; --sheet: #171b27; --ink: #e8e9ee; --muted: #a2a8b8; --rule: #3a4157; --rule-soft: #272d3e;
+  --gold: #d8b25a; --gold-soft: #2a2416; --navy: #0b1020;
+  --c: #8fb0f0; --c-soft: #1a2236; --s: #e0b46a; --s-soft: #2a2316; --l: #8cc79a; --l-soft: #17271c; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.45; margin: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 48px }
+.sheet { max-width: 1180px; margin: 0 auto 28px; background: var(--sheet); border: 1px solid var(--rule); padding: clamp(16px, 3vw, 34px) }
+.crest { display: grid; grid-template-columns: auto 1fr auto; gap: 20px; align-items: center; padding-bottom: 14px; border-bottom: 3px double var(--gold) }
+.crest svg { width: 64px; height: auto }
+.eyebrow { font-family: var(--label); letter-spacing: .14em; font-size: 13px; color: var(--gold); margin: 0 }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4vw, 34px); line-height: 1.1; margin: 2px 0 4px; letter-spacing: .02em }
+.subtitle { margin: 0; color: var(--muted); font-style: italic; font-size: 15px }
+.fields { display: grid; gap: 10px; min-width: 300px }
+.f { display: flex; align-items: flex-end; gap: 8px }
+.f label { font-family: var(--label); font-size: 13px; letter-spacing: .1em; color: var(--muted); white-space: nowrap }
+.line { flex: 1; border-bottom: 1px solid var(--ink); height: 20px; min-width: 40px }
+.line.short { flex: 0 0 52px }
+.gridwrap { overflow-x: auto; margin-top: 14px }
+table.plan { width: 100%; min-width: 900px; border-collapse: collapse; table-layout: fixed }
+.plan th, .plan td { border: 1px solid var(--rule) }
+.plan thead th { padding: 6px 4px 5px; text-align: center; vertical-align: bottom; font-weight: 400 }
+.plan thead th.corner { width: 92px; text-align: left; font-family: var(--label); font-size: 12px; letter-spacing: .1em; color: var(--muted) }
+.dn { display: block; font-family: var(--display); font-weight: 700; font-size: 20px; line-height: 1 }
+.dname { display: block; font-family: var(--display); font-size: 13px; letter-spacing: .06em; margin-top: 2px }
+.dt { display: inline-block; margin-top: 4px; padding: 1px 7px 0; font-family: var(--label); font-weight: 700; font-size: 11px; letter-spacing: .1em; color: var(--sheet) }
+th.d-c .dt { background: var(--c) } th.d-s .dt { background: var(--s) } th.d-l .dt { background: var(--l) }
+th.d-c { border-top: 4px solid var(--c) } th.d-s { border-top: 4px solid var(--s) } th.d-l { border-top: 4px solid var(--l) }
+td.d-c { background: var(--c-soft) } td.d-s { background: var(--s-soft) } td.d-l { background: var(--l-soft) }
+.plan tbody th { text-align: left; padding: 4px 6px; vertical-align: top; background: var(--sheet) }
+.rl { display: block; font-family: var(--label); font-weight: 700; font-size: 12px; letter-spacing: .1em; color: var(--gold) }
+.rh { display: block; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums }
+.plan tbody tr { height: 58px }
+.plan tbody tr.r-early { height: 46px }
+.plan tbody tr.r-thin { height: 30px }
+.plan td { vertical-align: top; padding: 3px 5px }
+.pre { font-family: var(--label); font-weight: 700; font-size: 12px; letter-spacing: .06em; color: var(--gold); border-left: 3px solid var(--gold); padding-left: 5px; display: inline-block }
+.hint { font-size: 11px; color: var(--muted); font-style: italic }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 10px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--muted) }
+.legend b { color: var(--ink); font-weight: 600 }
+.sw { display: inline-block; width: 12px; height: 12px; vertical-align: -1px; margin-right: 6px }
+.sw.c { background: var(--c) } .sw.s { background: var(--s) } .sw.l { background: var(--l) } .sw.g { background: var(--gold) }
+h2 { font-family: var(--display); font-size: 19px; letter-spacing: .05em; margin: 0 0 8px; padding-bottom: 4px; border-bottom: 2px solid var(--gold) }
+.two { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 26px; margin-top: 16px }
+table.fix { width: 100%; border-collapse: collapse; table-layout: fixed }
+.fix th { font-family: var(--label); font-size: 12px; letter-spacing: .1em; color: var(--muted); text-align: left; font-weight: 700; padding: 0 6px 4px; border-bottom: 1px solid var(--ink) }
+.fix td { border-bottom: 1px solid var(--rule); height: 29px; padding: 3px 6px; font-size: 14px; vertical-align: bottom }
+.fix td.k { font-family: var(--label); font-size: 12px; letter-spacing: .08em; color: var(--muted); width: 92px }
+.fix tr.req td { color: var(--gold) }
+.fix col.c2 { width: 35% } .fix col.c3 { width: 24% }
+.box { border: 1px solid var(--rule); padding: 12px 14px; margin-top: 14px }
+.box:first-child { margin-top: 0 }
+.box h3 { font-family: var(--display); font-size: 15px; letter-spacing: .06em; margin: 0 0 6px }
+.rules { margin: 0; padding-left: 18px; font-size: 14px }
+.rules li + li { margin-top: 3px }
+.wl { display: block; border-bottom: 1px solid var(--rule); height: 27px }
+footer { margin-top: 14px; padding-top: 8px; border-top: 3px double var(--gold); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 13px }
+.sig { font-family: var(--label); letter-spacing: .1em; color: var(--gold) }
+@media (max-width: 760px) {
+  .crest { grid-template-columns: auto 1fr }
+  .fields { grid-column: 1 / -1; min-width: 0 }
+  .two { grid-template-columns: 1fr }
+}
+@page { size: A4 landscape; margin: 7mm }
+@media print {
+  :root { --paper: #fff; --sheet: #fff; --ink: #1c2233; --muted: #5a6275; --rule: #b9bfcc; --rule-soft: #e4e6ec;
+    --gold: #a07a1f; --c: #2a4a8a; --c-soft: #f1f4fb; --s: #9a6a1c; --s-soft: #fcf6ea; --l: #3f7a4a; --l-soft: #f0f7f1; color-scheme: light }
+  body { padding-left: 0; padding-right: 0; padding-block: 0; background: #fff; font-size: 14px }
+  .sheet { max-width: none; border: 0; padding: 0; margin: 0; break-after: page; height: 195mm; display: flex; flex-direction: column }
+  .sheet:last-child { break-after: auto }
+  .gridwrap { overflow: visible; flex: 1; display: flex }
+  table.plan { min-width: 0; height: 100% }
+  .plan tbody tr { height: auto }
+  .two { flex: 1 }
+  footer { margin-top: auto }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact }
+}
+</style>
+<main>
+<section class="sheet">
+  <header class="crest">
+    <svg viewBox="0 0 100 110" role="img" aria-label="Escudo de Strixhaven">
+      <path d="M50 4 L92 18 V54 C92 80 72 98 50 106 C28 98 8 80 8 54 V18 Z" fill="var(--navy)" stroke="var(--gold)" stroke-width="3"/>
+      <path d="M50 22 C38 22 30 32 30 44 C30 58 40 66 50 76 C60 66 70 58 70 44 C70 32 62 22 50 22 Z" fill="none" stroke="var(--gold)" stroke-width="2.5"/>
+      <circle cx="42" cy="44" r="6" fill="var(--gold)"/><circle cx="58" cy="44" r="6" fill="var(--gold)"/>
+      <circle cx="42" cy="44" r="2.4" fill="var(--navy)"/><circle cx="58" cy="44" r="2.4" fill="var(--navy)"/>
+      <path d="M47 52 L50 58 L53 52 Z" fill="var(--gold)"/>
+      <path d="M30 30 L22 18 M70 30 L78 18" stroke="var(--gold)" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M24 86 Q50 74 76 86" fill="none" stroke="var(--gold)" stroke-width="2"/>
+    </svg>
+    <div class="ht">
+      <p class="eyebrow">Universidad de Strixhaven · Oficina de Registro Académico</p>
+      <h1>Planificador Decenal</h1>
+      <p class="subtitle">Tu decena de diez días · Año 0 · curso 4565–4566 AR</p>
+    </div>
+    <div class="fields">
+      <div class="f"><label>Estudiante</label><span class="line"></span></div>
+      <div class="f"><label>Decena</label><span class="line short"></span><label>del</label><span class="line short"></span><label>al</label><span class="line short"></span></div>
+    </div>
+  </header>
+  <div class="gridwrap"><table class="plan"><thead><tr><th class="corner"><span>Hora</span></th><th class="d-c"><span class="dn">1</span><span class="dname">Lunes</span><span class="dt">Clases</span></th><th class="d-c"><span class="dn">2</span><span class="dname">Martes</span><span class="dt">Clases</span></th><th class="d-c"><span class="dn">3</span><span class="dname">Arcanes</span><span class="dt">Clases</span></th><th class="d-c"><span class="dn">4</span><span class="dname">Astres</span><span class="dt">Clases</span></th><th class="d-c"><span class="dn">5</span><span class="dname">Miércoles</span><span class="dt">Clases</span></th><th class="d-s"><span class="dn">6</span><span class="dname">Jueves</span><span class="dt">Sin clase</span></th><th class="d-s"><span class="dn">7</span><span class="dname">Viernes</span><span class="dt">Sin clase</span></th><th class="d-s"><span class="dn">8</span><span class="dname">Dracones</span><span class="dt">Sin clase</span></th><th class="d-l"><span class="dn">9</span><span class="dname">Sábado</span><span class="dt">Libre</span></th><th class="d-l"><span class="dn">10</span><span class="dname">Domingo</span><span class="dt">Libre</span></th></tr></thead><tbody><tr class="r-early"><th scope="row"><span class="rl">Temprano</span><span class="rh">6:00–8:30</span></th><td class="d-c"></td><td class="d-c"></td><td class="d-c"></td><td class="d-c"></td><td class="d-c"></td><td class="d-s"></td><td class="d-s"></td><td class="d-s"></td><td class="d-l"></td><td class="d-l"></td></tr><tr class=""><th scope="row"><span class="rl">Mañana</span><span class="rh">9:00–10:30</span></th><td class="d-c"><span class="pre">GEN 101</span></td><td class="d-c"><span class="pre">GEN 102</span></td><td class="d-c"><span class="pre">GEN 101</span></td><td class="d-c"><span class="pre">GEN 102</span></td><td class="d-c"></td><td class="d-s"></td><td class="d-s"></td><td class="d-s"></td><td class="d-l"></td><td class="d-l"></td></tr><tr class=""><th scope="row"><span class="rl">Mañana</span><span class="rh">11:00–12:30</span></th><td class="d-c"></td><td class="d-c"><span class="pre">GEN 103</span></td><td class="d-c"></td><td class="d-c"></td><td class="d-c"><span class="pre">GEN 103</span></td><td class="d-s"></td><td class="d-s"></td><td class="d-s"></td><td class="d-l"></td><td class="d-l"></td></tr><tr class="r-thin"><th scope="row"><span class="rl">Comida</span><span class="rh">12:30–14:00</span></th><td class="d-c"></td><td class="d-c"></td><td class="d-c"></td><td class="d-c"></td><td class="d-c"></td><td class="d-s"></td><td class="d-s"></td><td class="d-s"></td><td class="d-l"></td><td class="d-l"></td></tr><tr class=""><th scope="row"><span class="rl">Tarde</span><span class="rh">14:00–15:30</span></th><td class="d-c"></td><td class="d-c"></td><td class="d-c"></td><td class="d-c"></td><td class="d-c"></td><td class="d-s"></td><td class="d-s"></td><td class="d-s"></td><td class="d-l"></td><td class="d-l"></td></tr><tr class=""><th scope="row"><span class="rl">Tarde</span><span class="rh">16:00–17:30</span></th><td class="d-c"></td><td class="d-c"></td><td class="d-c"></td><td class="d-c"></td><td class="d-c"></td><td class="d-s"></td><td class="d-s"></td><td class="d-s"></td><td class="d-l"></td><td class="d-l"></td></tr><tr class=""><th scope="row"><span class="rl">Clubes</span><span class="rh">18:00–19:30</span></th><td class="d-c"></td><td class="d-c"></td><td class="d-c"></td><td class="d-c"></td><td class="d-c"></td><td class="d-s"></td><td class="d-s"></td><td class="d-s"></td><td class="d-l"></td><td class="d-l"></td></tr><tr class=""><th scope="row"><span class="rl">Nocturna</span><span class="rh">20:00–21:30</span></th><td class="d-c"></td><td class="d-c"></td><td class="d-c"></td><td class="d-c"></td><td class="d-c"><span class="hint">sin nocturna</span></td><td class="d-s"></td><td class="d-s"></td><td class="d-s"></td><td class="d-l"></td><td class="d-l"></td></tr><tr class="r-early"><th scope="row"><span class="rl">Noche</span><span class="rh">21:30 en adelante</span></th><td class="d-c"></td><td class="d-c"></td><td class="d-c"></td><td class="d-c"></td><td class="d-c"></td><td class="d-s"></td><td class="d-s"></td><td class="d-s"></td><td class="d-l"></td><td class="d-l"></td></tr></tbody></table></div>
+  <ul class="legend">
+    <li><span class="sw c"></span><b>Clases</b> · días 1 a 5</li>
+    <li><span class="sw s"></span><b>Sin clase</b> · días 6 a 8: estudio, laboratorios, entrenamientos y entregas</li>
+    <li><span class="sw l"></span><b>Libre</b> · días 9 y 10: partidos, torneos y salidas</li>
+    <li><span class="sw g"></span><b>Tus obligatorias</b>, ya apuntadas</li>
+  </ul>
+  <footer>
+    <span>Apunta optativas, clubes, trabajo y entregas en su casilla. Imprime una hoja por decena.</span>
+    <span class="sig">Oficina de Registro · Biblioplex</span>
+  </footer>
+</section>
+
+<section class="sheet">
+  <header class="crest">
+    <svg viewBox="0 0 100 110" role="img" aria-label="Escudo de Strixhaven">
+      <path d="M50 4 L92 18 V54 C92 80 72 98 50 106 C28 98 8 80 8 54 V18 Z" fill="var(--navy)" stroke="var(--gold)" stroke-width="3"/>
+      <path d="M50 22 C38 22 30 32 30 44 C30 58 40 66 50 76 C60 66 70 58 70 44 C70 32 62 22 50 22 Z" fill="none" stroke="var(--gold)" stroke-width="2.5"/>
+      <circle cx="42" cy="44" r="6" fill="var(--gold)"/><circle cx="58" cy="44" r="6" fill="var(--gold)"/>
+      <circle cx="42" cy="44" r="2.4" fill="var(--navy)"/><circle cx="58" cy="44" r="2.4" fill="var(--navy)"/>
+      <path d="M47 52 L50 58 L53 52 Z" fill="var(--gold)"/>
+      <path d="M30 30 L22 18 M70 30 L78 18" stroke="var(--gold)" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M24 86 Q50 74 76 86" fill="none" stroke="var(--gold)" stroke-width="2"/>
+    </svg>
+    <div class="ht">
+      <p class="eyebrow">Universidad de Strixhaven · Oficina de Registro Académico</p>
+      <h1>Planificador Decenal</h1>
+      <p class="subtitle">Mi horario fijo y notas de la decena</p>
+    </div>
+    <div class="fields">
+      <div class="f"><label>Estudiante</label><span class="line"></span></div>
+      <div class="f"><label>Decena</label><span class="line short"></span><label>del</label><span class="line short"></span><label>al</label><span class="line short"></span></div>
+    </div>
+  </header>
+  <div class="two">
+    <div>
+      <h2>Mi horario fijo</h2>
+      <table class="fix">
+        <colgroup><col><col class="c2"><col class="c3"><col></colgroup>
+        <thead><tr><th>Tipo</th><th>Curso, club o trabajo</th><th>Día y hora</th><th>Lugar</th></tr></thead>
+        <tbody><tr class="req"><td class="k">Obligatoria</td><td>GEN 101 · Fisiologías Mágicas</td><td>Lunes y arcanes · 9:00</td><td>Sala B7, Biblioplex</td></tr><tr class="req"><td class="k">Obligatoria</td><td>GEN 102 · Auras Mágicas Básicas</td><td>Martes y astres · 9:00</td><td>Aula 3, Biblioplex</td></tr><tr class="req"><td class="k">Obligatoria</td><td>GEN 103 · Notación Mágica</td><td>Martes y miércoles · 11:00</td><td>Sala de Lectura Oeste</td></tr><tr class=""><td class="k">Optativa</td><td></td><td></td><td></td></tr><tr class=""><td class="k">Optativa</td><td></td><td></td><td></td></tr><tr class=""><td class="k">Optativa</td><td></td><td></td><td></td></tr><tr class=""><td class="k">Club</td><td></td><td></td><td></td></tr><tr class=""><td class="k">Club</td><td></td><td></td><td></td></tr><tr class=""><td class="k">Club</td><td></td><td></td><td></td></tr><tr class=""><td class="k">Trabajo</td><td></td><td></td><td></td></tr></tbody>
+      </table>
+    </div>
+    <div>
+      <div class="box">
+        <h3>Cómo va la decena</h3>
+        <ul class="rules">
+          <li>Clases de 9:00 a 17:30, los días 1 a 5. Las nocturnas son de 20:00 a 21:30, los días 1 a 4.</li>
+          <li>En días de clase, los clubes se reúnen de 18:00 a 19:30. Ninguno coincide con una clase.</li>
+          <li>Límites: de 1 a 3 optativas, hasta 3 clubes y 1 trabajo.</li>
+          <li>Días 6 a 8: los laboratorios no tienen hora fija; reserva tu turno con el docente. Las tareas se entregan el dracones.</li>
+          <li>Comedor: desayuno de 7:00 a 9:00, comida de 12:00 a 14:00 y cena de 18:30 a 20:00.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Entregas y exámenes</h3>
+        <span class="wl"></span><span class="wl"></span><span class="wl"></span>
+      </div>
+      <div class="box">
+        <h3>Notas</h3>
+        <span class="wl"></span><span class="wl"></span><span class="wl"></span>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <span>Los horarios pueden cambiar por incidentes en el campus.</span>
+    <span class="sig">Oficina de Registro · Biblioplex</span>
+  </footer>
+</section>
+</main>

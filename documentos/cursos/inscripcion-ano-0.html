@@ -1,0 +1,499 @@
+<title>Inscripción de Cursos del Año 0</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Alegreya:ital,wght@0,400;0,600;1,400&family=Alegreya+Sans+SC:wght@500;700&display=swap">
+<style>
+/* Layout: registrar's catalogue sheet — crest header, gold-framed required block, then one banded section per college */
+:root {
+  --paper: #f5f6f8; --sheet: #ffffff; --ink: #1c2233; --muted: #5a6275; --rule: #d6d9e2;
+  --gold: #a07a1f; --gold-soft: #f6efdc; --navy: #1f2a4a;
+  --lor: #b23a2e; --pri: #c4452b; --pri2: #2f5fb3; --qua: #2f8a5b; --qua2: #2a6fa8; --sil: #2a2a2a; --sil2: #c9ccd4; --wit: #2b3a2a; --wit2: #5f8f3c; --gen: #6b5a9a;
+  --display: "Cinzel", "Trajan Pro", Georgia, serif;
+  --body: "Alegreya", Georgia, "Times New Roman", serif;
+  --label: "Alegreya Sans SC", "Gill Sans", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #10131c; --sheet: #171b27; --ink: #e8e9ee; --muted: #a2a8b8; --rule: #2c3245;
+  --gold: #d8b25a; --gold-soft: #2a2416; --navy: #0b1020; --sil: #d9dbe2; --wit: #8fb46a; --gen: #a593d6; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --paper: #10131c; --sheet: #171b27; --ink: #e8e9ee; --muted: #a2a8b8; --rule: #2c3245;
+  --gold: #d8b25a; --gold-soft: #2a2416; --navy: #0b1020; --sil: #d9dbe2; --wit: #8fb46a; --gen: #a593d6; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 32px 48px }
+.sheet { max-width: 920px; margin: 0 auto; background: var(--sheet); border: 1px solid var(--rule); padding: clamp(20px, 5vw, 56px) }
+.crest { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; padding-bottom: 24px; border-bottom: 3px double var(--gold) }
+.crest svg { width: 92px; height: auto }
+.eyebrow { font-family: var(--label); letter-spacing: .14em; font-size: 14px; color: var(--gold); margin: 0 }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(26px, 5vw, 42px); line-height: 1.1; margin: 4px 0 6px; text-wrap: balance; letter-spacing: .02em }
+.subtitle { margin: 0; color: var(--muted); font-style: italic }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 20px 0 0; padding: 0; list-style: none; font-family: var(--label); font-size: 15px; letter-spacing: .04em; color: var(--muted) }
+.meta b { color: var(--ink); font-weight: 700 }
+.notice { margin: 28px 0 0; padding: 16px 20px; border-left: 4px solid var(--navy); background: color-mix(in srgb, var(--navy) 6%, transparent) }
+.notice p { margin: 0 }
+.notice p + p { margin-top: 6px }
+h2 { font-family: var(--display); font-size: 22px; letter-spacing: .06em; margin: 44px 0 4px; text-wrap: balance }
+.section-lead { margin: 0 0 18px; color: var(--muted) }
+.required { border: 2px solid var(--gold); background: var(--gold-soft); padding: 8px 20px 4px; position: relative }
+.stamp { position: absolute; top: -14px; right: 18px; background: var(--gold); color: var(--sheet); font-family: var(--label); font-weight: 700; letter-spacing: .16em; font-size: 13px; padding: 4px 12px }
+.course { display: grid; grid-template-columns: 92px 1fr; gap: 18px; padding: 18px 0; border-bottom: 1px solid var(--rule) }
+.list .course:last-child, .required .course:last-child { border-bottom: 0 }
+.code { font-family: var(--label); font-weight: 700; letter-spacing: .08em; font-size: 15px; color: var(--muted); padding-top: 3px; font-variant-numeric: tabular-nums }
+.req .code { color: var(--gold) }
+.course .body { min-width: 0 }
+h4 { font-family: var(--body); font-weight: 600; font-size: 20px; line-height: 1.25; margin: 0 0 4px; text-wrap: balance }
+.desc { margin: 0 0 10px; max-width: 62ch }
+dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 20px; margin: 0 }
+dl div { min-width: 0 }
+dt { font-family: var(--label); font-size: 13px; letter-spacing: .12em; color: var(--muted) }
+dd { margin: 0; font-size: 15.5px }
+.college { margin-top: 30px; break-inside: auto }
+.col-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding-bottom: 8px; border-bottom: 2px solid var(--accent) }
+.col-head h3 { font-family: var(--display); font-size: 20px; margin: 0; letter-spacing: .05em; color: var(--accent) }
+.col-sub { font-style: italic; color: var(--muted) }
+.swatch { width: 22px; height: 14px; align-self: center; background: linear-gradient(90deg, var(--accent) 50%, var(--accent2) 50%) }
+.c-gen { --accent: var(--gen); --accent2: var(--gold) }
+.c-lor { --accent: var(--lor); --accent2: var(--sil2) }
+.c-pri { --accent: var(--pri); --accent2: var(--pri2) }
+.c-qua { --accent: var(--qua); --accent2: var(--qua2) }
+.c-sil { --accent: var(--sil); --accent2: var(--sil2) }
+.c-wit { --accent: var(--wit); --accent2: var(--wit2) }
+footer { margin-top: 44px; padding-top: 16px; border-top: 3px double var(--gold); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 15px }
+.sig { font-family: var(--display); color: var(--ink) }
+.mates { grid-column: 1 / -1 }
+.lvl { display: inline-block; vertical-align: middle; margin-left: 8px; padding: 1px 8px 0; border: 1px solid var(--accent, var(--gold)); color: var(--accent, var(--gold)); font-family: var(--label); font-size: 12px; font-weight: 700; letter-spacing: .1em; white-space: nowrap }
+@media (max-width: 640px) {
+  .crest { grid-template-columns: 1fr; justify-items: start }
+  .course { grid-template-columns: 1fr; gap: 4px }
+  dl { grid-template-columns: 1fr }
+}
+@media print {
+  body { background: #fff; padding: 0 }
+  .sheet { border: 0; max-width: none }
+  .course { break-inside: avoid }
+  .college > .col-head { break-after: avoid }
+}
+
+.letter { margin: 26px 0 0; max-width: 66ch }
+.letter p { margin: 0 0 10px }
+.cols2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 22px }
+.panel { border: 1px solid var(--rule); padding: 16px 20px; min-width: 0 }
+.panel h3 { font-family: var(--display); font-size: 17px; letter-spacing: .06em; margin: 0 0 10px }
+.dates { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px }
+.dates li { display: grid; gap: 2px }
+.dates b { font-family: var(--label); letter-spacing: .05em; font-size: 15px; color: var(--gold) }
+.dates span { font-size: 15.5px }
+.rules { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 16px }
+.reqlist { list-style: none; margin: 0; padding: 0 }
+.reqlist li { display: grid; grid-template-columns: 92px 1fr; gap: 18px; padding: 12px 0; border-bottom: 1px solid color-mix(in srgb, var(--gold) 35%, transparent) }
+.reqlist li:last-child { border-bottom: 0 }
+.reqlist .code { color: var(--gold) }
+.rbody { min-width: 0; display: grid }
+.rbody b { font-weight: 600; font-size: 18px }
+.rmeta { color: var(--muted); font-size: 15px }
+.gridwrap { overflow-x: auto; margin-top: 8px }
+table.week { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 14px; font-variant-numeric: tabular-nums }
+.week th, .week td { border: 1px solid var(--rule); padding: 6px 6px; vertical-align: top; text-align: left }
+.week thead th { font-family: var(--label); letter-spacing: .08em; font-weight: 700; background: color-mix(in srgb, var(--navy) 7%, transparent) }
+.week tbody th { font-family: var(--label); font-weight: 500; white-space: nowrap; color: var(--muted) }
+.chip { display: inline-block; margin: 2px 3px 2px 0; padding: 1px 6px; font-family: var(--label); font-weight: 700; letter-spacing: .04em; font-size: 12.5px; border: 1px solid var(--accent, var(--rule)); color: var(--accent, var(--ink)); white-space: nowrap }
+.chip-req { background: var(--gold); border-color: var(--gold); color: var(--sheet) }
+.k-gen { --accent: var(--gen) } .k-lor { --accent: var(--lor) } .k-pri { --accent: var(--pri2) } .k-qua { --accent: var(--qua) } .k-sil { --accent: var(--sil) } .k-wit { --accent: var(--wit2) }
+.free { color: var(--muted) }
+.legend { margin: 8px 0 0; color: var(--muted); font-size: 15px }
+.opt { display: grid; grid-template-columns: 22px 1fr; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--rule) }
+.list .opt:last-child { border-bottom: 0 }
+.box { width: 20px; height: 20px; border: 2px solid var(--ink); margin-top: 4px; background: var(--sheet) }
+.obody { min-width: 0 }
+.otop { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline }
+.otop .code { padding-top: 0 }
+.opt h4 { margin: 0 }
+.opt .desc { margin: 4px 0 8px }
+.form { margin-top: 44px; border: 2px solid var(--navy); padding: clamp(16px, 4vw, 32px); break-inside: avoid }
+.form h2 { margin-top: 0 }
+.field { display: grid; grid-template-columns: 210px 1fr; gap: 12px; align-items: end; margin-top: 18px }
+.field label { font-family: var(--label); letter-spacing: .08em; font-size: 14px; color: var(--muted) }
+.line { border-bottom: 1px solid var(--ink); min-height: 28px }
+.picks { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: 15px }
+.picks th { font-family: var(--label); letter-spacing: .08em; font-weight: 500; font-size: 13px; color: var(--muted); text-align: left; padding: 6px 8px; border-bottom: 2px solid var(--ink) }
+.picks td { border-bottom: 1px solid var(--ink); height: 40px; padding: 4px 8px }
+.picks td:first-child { font-family: var(--label); font-weight: 700; letter-spacing: .04em; white-space: nowrap }
+.colpick { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 10px }
+.colpick span { display: inline-flex; align-items: center; gap: 8px }
+.colpick .box { margin-top: 0; width: 16px; height: 16px }
+.sign { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 34px }
+.sign div { display: grid; gap: 4px }
+.small { font-size: 14px; color: var(--muted); margin-top: 18px }
+@media (max-width: 640px) {
+  .cols2, .sign { grid-template-columns: 1fr }
+  .reqlist li { grid-template-columns: 1fr; gap: 2px }
+  .field { grid-template-columns: 1fr; gap: 4px }
+}
+@media print { .opt, .reqlist li, .panel { break-inside: avoid } .form { break-before: page } }
+</style>
+
+<main class="sheet">
+  <header class="crest">
+    <svg viewBox="0 0 100 110" role="img" aria-label="Escudo de Strixhaven">
+      <path d="M50 4 L92 18 V54 C92 80 72 98 50 106 C28 98 8 80 8 54 V18 Z" fill="var(--navy)" stroke="var(--gold)" stroke-width="3"/>
+      <path d="M50 22 C38 22 30 32 30 44 C30 58 40 66 50 76 C60 66 70 58 70 44 C70 32 62 22 50 22 Z" fill="none" stroke="var(--gold)" stroke-width="2.5"/>
+      <circle cx="42" cy="44" r="6" fill="var(--gold)"/><circle cx="58" cy="44" r="6" fill="var(--gold)"/>
+      <circle cx="42" cy="44" r="2.4" fill="var(--navy)"/><circle cx="58" cy="44" r="2.4" fill="var(--navy)"/>
+      <path d="M47 52 L50 58 L53 52 Z" fill="var(--gold)"/>
+      <path d="M30 30 L22 18 M70 30 L78 18" stroke="var(--gold)" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M24 86 Q50 74 76 86" fill="none" stroke="var(--gold)" stroke-width="2"/>
+    </svg>
+    <div>
+      <p class="eyebrow">Universidad de Strixhaven · Oficina de Registro Académico</p>
+      <h1>Inscripción de Cursos del Año 0</h1>
+      <p class="subtitle">Estudios Generales · primer semestre, 4565-4566 AR · calendario decenal</p>
+    </div>
+  </header>
+
+  <div class="letter">
+    <p>Bienvenido a Strixhaven. Este año perteneces a Estudios Generales: todavía no eres de ningún colegio, y este curso sirve para que descubras cuál es el tuyo.</p>
+    <p>Ya estás inscrito en los tres cursos obligatorios. Lo único que tienes que decidir ahora son tus <b>optativas</b>. Lee el catálogo, marca las que te interesen y entrega el formulario de la última página.</p>
+  </div>
+
+  <div class="cols2">
+    <section class="panel">
+      <h3>Fechas que importan</h3>
+      <ul class="dates"><li><b>Lunes 11 de septiembre, 15:00</b><span>Recibes esta hoja en la sesión «Planifica tu curso» de la orientación, en la sala B7 de la Biblioplex.</span></li><li><b>Arcanes 13 de septiembre, 16:00</b><span>Último momento para entregarla en el mostrador de información de la Biblioplex (B4).</span></li><li><b>Astres 14 de septiembre</b><span>Empiezan las clases.</span></li><li><b>Dracones 8 de octubre</b><span>Cierre de altas y bajas, al terminar la tercera decena. Desde aquí tus optativas quedan fijas hasta el final del semestre.</span></li></ul>
+    </section>
+    <section class="panel">
+      <h3>Reglas de inscripción</h3>
+      <ol class="rules">
+        <li>Eliges <b>de 1 a 3 optativas</b>, de cualquier colegio.</li>
+        <li>No puedes elegir dos optativas a la misma hora. Revisa el cuadro de la decena antes de decidir.</li>
+        <li>Las optativas de <b>Nivel 2.º año</b> se dan con alumnos de 2.º del colegio y solo tienen 4 plazas para el Año 0. Puedes cursar una por semestre; si se llena, entra tu reserva.</li>
+        <li>Las tres primeras decenas son de prueba: puedes asistir, cambiar o dejar optativas avisando en el mostrador de información de la Biblioplex.</li>
+        <li>Desde el dracones 8 de octubre tu horario queda fijo hasta el final del semestre. Dejar una clase después cuenta como suspenso.</li>
+        <li>Cada semestre vuelves a elegir optativas, clubes y trabajo.</li>
+        <li>Además de tus clases, puedes estar en <b>hasta 3 clubes</b> y tener <b>1 trabajo</b>. Con 3 optativas, 3 clubes y un trabajo todavía te quedan libres el sábado y el domingo, y tiempo para estudiar de jueves a dracones.</li>
+      </ol>
+    </section>
+  </div>
+
+  <h2>Tus optativas y tu futuro colegio</h2>
+  <div class="letter" style="margin-top:6px">
+    <p>Al final del año declararás tu colegio. Ninguna optativa es requisito para entrar en un colegio, pero lo que cursas ahora te ayuda a decidir y a llegar preparado.</p>
+    <p>Cada colegio tiene una <b>clase magistral (código 101)</b> que explica qué es el colegio y cómo se trabaja allí. Si dudas entre dos colegios, empieza por sus 101. Las demás optativas te dejan probar la magia de cada colegio, y en ellas te sentarás junto a los alumnos de 1.º de ese colegio (o de 2.º, en las de nivel 2.º año): buena ocasión para conocer a quienes podrían ser tus compañeros de colegio.</p>
+    <p>El horario está hecho para que puedas combinar: las optativas de un mismo colegio no coinciden entre sí, las cinco 101 tampoco (son a las 16:00, una cada día) y ningún club ni trabajo del campus se reúne a la hora de una clase del Año 0. Si no sabes qué elegir, la profesora Mavinda Sharpbeak, orientadora del Año 0, te atiende en la Oficina de Registro.</p>
+  </div>
+
+  <h2>Cursos obligatorios</h2>
+  <p class="section-lead">Ya estás inscrito en ellos. Dos sesiones por decena cada uno.</p>
+  <div class="required">
+    <span class="stamp">OBLIGATORIO</span>
+    <ul class="reqlist"><li><span class="code">GEN 101</span><div class="rbody"><b>Fisiologías Mágicas</b>
+<span class="rmeta">Lunes y Arcanes · 9:00–10:30 · Sala de conferencias B7, Biblioplex · Profesora Verelda Lang</span></div></li><li><span class="code">GEN 102</span><div class="rbody"><b>Auras Mágicas Básicas</b>
+<span class="rmeta">Martes y Astres · 9:00–10:30 · Aula 3, Biblioplex · Profesor Nils · ayudante: Orvlo</span></div></li><li><span class="code">GEN 103</span><div class="rbody"><b>Hablar el Mismo Idioma: Notación Mágica</b>
+<span class="rmeta">Martes y Miércoles · 11:00–12:30 · Sala de Lectura Oeste, Biblioplex · Profesor Brenneth Blackstone · ayudante: Xyla Langnig</span></div></li></ul>
+  </div>
+
+  <h2>La decena de un vistazo</h2>
+  <p class="section-lead">En Arcavios la semana dura diez días: la decena. Las clases van del lunes al miércoles (días 1 a 5). Jueves (6) es día de estudio y horas de despacho, viernes y dracones (7 y 8) son de laboratorios (sin hora fija: reservas tu turno con el docente) y entrega de tareas, y sábado y domingo (9 y 10) son de descanso. Los códigos dorados son tus obligatorias. Dos optativas en la misma casilla no se pueden combinar.</p>
+  <div class="gridwrap"><table class="week"><thead><tr><th></th><th scope=col>1 · Lunes</th><th scope=col>2 · Martes</th><th scope=col>3 · Arcanes</th><th scope=col>4 · Astres</th><th scope=col>5 · Miércoles</th></tr></thead><tbody><tr><th scope="row">9:00–10:30</th><td><span class="chip chip-req">GEN 101</span></td><td><span class="chip chip-req">GEN 102</span></td><td><span class="chip chip-req">GEN 101</span></td><td><span class="chip chip-req">GEN 102</span></td><td><span class="chip k-qua">QUA 125</span><span class="chip k-sil">SIL 105</span><span class="chip k-wit">WIT 120</span></td></tr><tr><th scope="row">11:00–12:30</th><td><span class="chip k-lor">LOR 105</span><span class="chip k-sil">SIL 120</span></td><td><span class="chip chip-req">GEN 103</span></td><td><span class="chip k-gen">GEN 115</span><span class="chip k-lor">LOR 110</span></td><td><span class="chip k-gen">GEN 120</span><span class="chip k-qua">QUA 110</span></td><td><span class="chip chip-req">GEN 103</span></td></tr><tr><th scope="row">14:00–15:30</th><td><span class="chip k-gen">GEN 110</span><span class="chip k-sil">SIL 110</span></td><td><span class="chip k-pri">PRI 110</span><span class="chip k-wit">WIT 115</span></td><td><span class="chip k-lor">LOR 115</span><span class="chip k-pri">PRI 125</span><span class="chip k-sil">SIL 125</span></td><td><span class="chip k-lor">LOR 120</span><span class="chip k-sil">SIL 115</span><span class="chip k-wit">WIT 125</span></td><td><span class="chip k-gen">GEN 125</span><span class="chip k-pri">PRI 115</span></td></tr><tr><th scope="row">16:00–17:30</th><td><span class="chip k-lor">LOR 101</span><span class="chip k-qua">QUA 115</span></td><td><span class="chip k-pri">PRI 101</span><span class="chip k-qua">QUA 120</span></td><td><span class="chip k-qua">QUA 101</span><span class="chip k-wit">WIT 110</span></td><td><span class="chip k-lor">LOR 125</span><span class="chip k-sil">SIL 101</span></td><td><span class="chip k-pri">PRI 130</span><span class="chip k-wit">WIT 101</span></td></tr><tr><th scope="row">20:00–21:30</th><td><span class="chip k-qua">QUA 130</span></td><td><span class="chip k-sil">SIL 130</span></td><td><span class="chip k-wit">WIT 130</span></td><td><span class="chip k-pri">PRI 120</span></td><td><span class=free>—</span></td></tr></tbody></table></div>
+
+  <h2>Catálogo de optativas</h2>
+  <p class="section-lead">35 optativas, una sesión por decena. Marca las que te interesen.</p>
+  <section class="college c-gen">
+  <header class="col-head"><span class="swatch" aria-hidden="true"></span><h3>Estudios Generales</h3><span class="col-sub">Abiertos a estudiantes de todos los colegios</span></header>
+  <div class="list"><article class="opt">
+  <span class="box" aria-hidden="true"></span>
+  <div class="obody">
+    <div class="otop"><span class="code">GEN 110</span><h4>Llama del Conocimiento: Lecciones de los Fundadores</h4></div>
+    <p class="desc">La historia de Strixhaven y las lecciones que dejaron los cinco dragones fundadores.</p>
+    <dl><div><dt>Horario</dt><dd>Lunes · 14:00–15:30</dd></div><div><dt>Salón</dt><dd>Salón de los Fundadores, Biblioplex</dd></div><div><dt>Docente</dt><dd>Profesor Hofri Ghostforge · ayudante: Lianna Flametongue</dd></div><div class="mates"><dt>Compañeros</dt><dd>Alumnos del Año 0, de cualquier tendencia</dd></div></dl>
+  </div>
+</article><article class="opt">
+  <span class="box" aria-hidden="true"></span>
+  <div class="obody">
+    <div class="otop"><span class="code">GEN 115</span><h4>Libros que Muerden: Ecología de la Biblioplex</h4></div>
+    <p class="desc">Qué tomos están vivos, cuáles mienten y cómo salir de la biblioteca sin perder un dedo.</p>
+    <dl><div><dt>Horario</dt><dd>Arcanes · 11:00–12:30</dd></div><div><dt>Salón</dt><dd>Sección Restringida, Biblioplex</dd></div><div><dt>Docente</dt><dd>Profesor Fain · ayudante: Quill-Nine</dd></div><div class="mates"><dt>Compañeros</dt><dd>Alumnos del Año 0, de cualquier tendencia</dd></div></dl>
+  </div>
+</article><article class="opt">
+  <span class="box" aria-hidden="true"></span>
+  <div class="obody">
+    <div class="otop"><span class="code">GEN 120</span><h4>Cuidado y Alimentación de Mascotas de Colegio</h4></div>
+    <p class="desc">Cada estudiante cuida una mascota menor durante el semestre. Si la descuida, la mascota se escapa.</p>
+    <dl><div><dt>Horario</dt><dd>Astres · 11:00–12:30</dd></div><div><dt>Salón</dt><dd>Establos de mascotas, junto al Estadio</dd></div><div><dt>Docente</dt><dd>Profesora Willowdusk · ayudante: Pip Thornwhistle</dd></div><div class="mates"><dt>Compañeros</dt><dd>Alumnos del Año 0, de cualquier tendencia</dd></div></dl>
+  </div>
+</article><article class="opt">
+  <span class="box" aria-hidden="true"></span>
+  <div class="obody">
+    <div class="otop"><span class="code">GEN 125</span><h4>Bajo Llave: Proteger lo que está tras Puertas Cerradas</h4></div>
+    <p class="desc">Cómo sellar, esconder y proteger objetos valiosos con magia.</p>
+    <dl><div><dt>Horario</dt><dd>Miércoles · 14:00–15:30</dd></div><div><dt>Salón</dt><dd>Aula del sótano, Biblioplex</dd></div><div><dt>Docente</dt><dd>Profesor Fain</dd></div><div class="mates"><dt>Compañeros</dt><dd>Alumnos del Año 0, de cualquier tendencia</dd></div></dl>
+  </div>
+</article></div>
+</section><section class="college c-lor">
+  <header class="col-head"><span class="swatch" aria-hidden="true"></span><h3>Lorehold</h3><span class="col-sub">Colegio de Arqueomancia</span></header>
+  <div class="list"><article class="opt">
+  <span class="box" aria-hidden="true"></span>
+  <div class="obody">
+    <div class="otop"><span class="code">LOR 101</span><h4>Introducción a la Arqueomancia</h4></div>
+    <p class="desc">Qué es Lorehold: métodos de registro y tácticas de exploración. Clase magistral para todo el Año 0.</p>
+    <dl><div><dt>Horario</dt><dd>Lunes · 16:00–17:30</dd></div><div><dt>Salón</dt><dd>Auditorio de Lorehold</dd></div><div><dt>Docente</dt><dd>Decanos Augusta Tullus y Plargg</dd></div><div class="mates"><dt>Compañeros</dt><dd>Es la clase de colegio de los alumnos de 1.º de Lorehold; el Año 0 entra sin límite.</dd></div></dl>
+  </div>
+</article><article class="opt">
+  <span class="box" aria-hidden="true"></span>
+  <div class="obody">
+    <div class="otop"><span class="code">LOR 105</span><h4>Cartografía de lo que Ya No Existe</h4></div>
+    <p class="desc">Dibujar mapas de Arcavios tal como era hace siglos, con ayuda de los espíritus que lo recuerdan.</p>
+    <dl><div><dt>Horario</dt><dd>Lunes · 11:00–12:30</dd></div><div><dt>Salón</dt><dd>Sala de Mapas, campus de Lorehold</dd></div><div><dt>Docente</dt><dd>Profesor Osgir, el Reconstructor · ayudante: Ambrosia Vell</dd></div><div class="mates"><dt>Compañeros</dt><dd>Alumnos de 1.º de Lorehold, con plazas para el Año 0.</dd></div></dl>
+  </div>
+</article><article class="opt">
+  <span class="box" aria-hidden="true"></span>
+  <div class="obody">
+    <div class="otop"><span class="code">LOR 110</span><h4>Retrospectiva: Artefactos Arcanos Históricos</h4></div>
+    <p class="desc">Examinar e identificar artefactos antiguos. La clase se interrumpe cada vez que llega un hallazgo nuevo.</p>
+    <dl><div><dt>Horario</dt><dd>Arcanes · 11:00–12:30</dd></div><div><dt>Salón</dt><dd>Despacho de Osgir, campus de Lorehold</dd></div><div><dt>Docente</dt><dd>Profesor Osgir, el Reconstructor</dd></div><div class="mates"><dt>Compañeros</dt><dd>Alumnos de 1.º de Lorehold, con plazas para el Año 0.</dd></div></dl>
+  </div>
+</article><article class="opt">
+  <span class="box" aria-hidden="true"></span>
+  <div class="obody">
+    <div class="otop"><span class="code">LOR 115</span><h4>Lo Viejo Vuelve a Ser Nuevo: Preservación Arqueológica</h4></div>
+    <p class="desc">Construir y reparar ayudantes mecánicos a partir de piezas antiguas.</p>
+    <dl><div><dt>Horario</dt><dd>Arcanes · 14:00–15:30</dd></div><div><dt>Salón</dt><dd>Sala de Restauración, campus de Lorehold</dd></div><div><dt>Docente</dt><dd>Profesora Losheel</dd></div><div class="mates"><dt>Compañeros</dt><dd>Alumnos de 1.º de Lorehold, con plazas para el Año 0.</dd></div></dl>
+  </div>
+</article><article class="opt">
+  <span class="box" aria-hidden="true"></span>
+  <div class="obody">
+    <div class="otop"><span class="code">LOR 120</span><h4>Caer en la Ruina: Explorar Sitios Históricos <span class="lvl">Nivel 2.º año</span></h4></div>
+    <p class="desc">Entrar en ruinas y, sobre todo, saber cuándo salir corriendo.</p>
+    <dl><div><dt>Horario</dt><dd>Astres · 14:00–15:30</dd></div><div><dt>Salón</dt><dd>Ruinas de prácticas, afueras del campus</dd></div><div><dt>Docente</dt><dd>Decano Plargg · ayudante: Marrick Deepfinder</dd></div><div class="mates"><dt>Compañeros</dt><dd>Se da con los alumnos de 2.º de Lorehold; cupo para el Año 0: 4 plazas.</dd></div></dl>
+  </div>
+</article><article class="opt">
+  <span class="box" aria-hidden="true"></span>
+  <div class="obody">
+    <div class="otop"><span class="code">LOR 125</span><h4>¡Apúntalo!: Registro Histórico Completo</h4></div>
+    <p class="desc">Llevar un diario detallado cada día. La historia la decide quien la lee.</p>
+    <dl><div><dt>Horario</dt><dd>Astres · 16:00–17:30</dd></div><div><dt>Salón</dt><dd>Archivo de Lorehold</dd></div><div><dt>Docente</dt><dd>Decana Augusta Tullus · ayudante: Riri Brighteye</dd></div><div class="mates"><dt>Compañeros</dt><dd>Alumnos de 1.º de Lorehold, con plazas para el Año 0.</dd></div></dl>
+  </div>
+</article></div>
+</section><section class="college c-pri">
+  <header class="col-head"><span class="swatch" aria-hidden="true"></span><h3>Prismari</h3><span class="col-sub">Colegio de Artes Elementales</span></header>
+  <div class="list"><article class="opt">
+  <span class="box" aria-hidden="true"></span>
+  <div class="obody">
+    <div class="otop"><span class="code">PRI 101</span><h4>Historia de la Magia y el Arte</h4></div>
+    <p class="desc">Qué es Prismari, a través de obras maestras y exposiciones caóticas. Clase magistral para todo el Año 0.</p>
+    <dl><div><dt>Horario</dt><dd>Martes · 16:00–17:30</dd></div><div><dt>Salón</dt><dd>Galería principal de Opus Walk</dd></div><div><dt>Docente</dt><dd>Decanos Uvilda y Nassari</dd></div><div class="mates"><dt>Compañeros</dt><dd>Es la clase de colegio de los alumnos de 1.º de Prismari; el Año 0 entra sin límite.</dd></div></dl>
+  </div>
+</article><article class="opt">
+  <span class="box" aria-hidden="true"></span>
+  <div class="obody">
+    <div class="otop"><span class="code">PRI 110</span><h4>Jugar con Fuego: Fuego en Actuaciones Apasionadas <span class="lvl">Nivel 2.º año</span></h4></div>
+    <p class="desc">Canalizar el fuego en danza y música. Se trabaja en parejas y el examen es una actuación.</p>
+    <dl><div><dt>Horario</dt><dd>Martes · 14:00–15:30</dd></div><div><dt>Salón</dt><dd>Estudio de danza, campus de Prismari</dd></div><div><dt>Docente</dt><dd>Nassari, del decanato de la Expresión · ayudante: Ignaria «Iggy» Kahafi</dd></div><div class="mates"><dt>Compañeros</dt><dd>Se da con los alumnos de 2.º de Prismari; cupo para el Año 0: 4 plazas.</dd></div></dl>
+  </div>
+</article><article class="opt">
+  <span class="box" aria-hidden="true"></span>
+  <div class="obody">
+    <div class="otop"><span class="code">PRI 115</span><h4>Ojo de la Tormenta: Fundamentos del Arte Tempestuoso</h4></div>
+    <p class="desc">Convertir movimiento y sonido en ráfagas de viento.</p>
+    <dl><div><dt>Horario</dt><dd>Miércoles · 14:00–15:30</dd></div><div><dt>Salón</dt><dd>Terraza junto a Furygale</dd></div><div><dt>Docente</dt><dd>Profesor Zaffai · ayudante: Rock «Earsplitter»</dd></div><div class="mates"><dt>Compañeros</dt><dd>Alumnos de 1.º de Prismari, con plazas para el Año 0.</dd></div></dl>
+  </div>
+</article><article class="opt">
+  <span class="box" aria-hidden="true"></span>
+  <div class="obody">
+    <div class="otop"><span class="code">PRI 120</span><h4>Colores al Vuelo: Introducción a la Opusmancia</h4></div>
+    <p class="desc">Canalizar emociones en orbes de colores y lanzarlos al cielo nocturno.</p>
+    <dl><div><dt>Horario</dt><dd>Astres · 20:00–21:30 (nocturna)</dd></div><div><dt>Salón</dt><dd>Azotea de Opus Walk</dd></div><div><dt>Docente</dt><dd>Profesora Veyran</dd></div><div class="mates"><dt>Compañeros</dt><dd>Alumnos de 1.º de Prismari, con plazas para el Año 0.</dd></div></dl>
+  </div>
+</article><article class="opt">
+  <span class="box" aria-hidden="true"></span>
+  <div class="obody">
+    <div class="otop"><span class="code">PRI 125</span><h4>El Arte de la Guerra: Combate y Danza</h4></div>
+    <p class="desc">Moverse con eficacia y esquivar al rival. Casi todo el trabajo es en grupo.</p>
+    <dl><div><dt>Horario</dt><dd>Arcanes · 14:00–15:30</dd></div><div><dt>Salón</dt><dd>Gimnasio de Prismari</dd></div><div><dt>Docente</dt><dd>Instructor Arkin Minexes</dd></div><div class="mates"><dt>Compañeros</dt><dd>Alumnos de 1.º de Prismari, con plazas para el Año 0.</dd></div></dl>
+  </div>
+</article><article class="opt">
+  <span class="box" aria-hidden="true"></span>
+  <div class="obody">
+    <div class="otop"><span class="code">PRI 130</span><h4>Escultura Elemental en Vivo</h4></div>
+    <p class="desc">Moldear agua, tierra y llama en obras que duran lo que dura la emoción que las creó.</p>
+    <dl><div><dt>Horario</dt><dd>Miércoles · 16:00–17:30</dd></div><div><dt>Salón</dt><dd>Taller abierto de Opus Walk</dd></div><div><dt>Docente</dt><dd>Decana Uvilda Mistcoiler · ayudante: Kael Brasa</dd></div><div class="mates"><dt>Compañeros</dt><dd>Alumnos de 1.º de Prismari, con plazas para el Año 0.</dd></div></dl>
+  </div>
+</article></div>
+</section><section class="college c-qua">
+  <header class="col-head"><span class="swatch" aria-hidden="true"></span><h3>Quandrix</h3><span class="col-sub">Colegio de Matemática Mágica</span></header>
+  <div class="list"><article class="opt">
+  <span class="box" aria-hidden="true"></span>
+  <div class="obody">
+    <div class="otop"><span class="code">QUA 101</span><h4>Magia Computacional Inicial</h4></div>
+    <p class="desc">Qué es Quandrix: teorías imposibles y ecuaciones que mejoran la magia. Clase magistral para todo el Año 0.</p>
+    <dl><div><dt>Horario</dt><dd>Arcanes · 16:00–17:30</dd></div><div><dt>Salón</dt><dd>Gran Sala del Arithmodrome</dd></div><div><dt>Docente</dt><dd>Decanos Kianne e Imbraham</dd></div><div class="mates"><dt>Compañeros</dt><dd>Es la clase de colegio de los alumnos de 1.º de Quandrix; el Año 0 entra sin límite.</dd></div></dl>
+  </div>
+</article><article class="opt">
+  <span class="box" aria-hidden="true"></span>
+  <div class="obody">
+    <div class="otop"><span class="code">QUA 110</span><h4>Aves de un Mismo Plumaje: Patrones Naturales</h4></div>
+    <p class="desc">Encontrar las matemáticas en la naturaleza, como la proporción áurea.</p>
+    <dl><div><dt>Horario</dt><dd>Astres · 11:00–12:30</dd></div><div><dt>Salón</dt><dd>Jardín del Arithmodrome</dd></div><div><dt>Docente</dt><dd>Profesor Ruxa</dd></div><div class="mates"><dt>Compañeros</dt><dd>Alumnos de 1.º de Quandrix, con plazas para el Año 0.</dd></div></dl>
+  </div>
+</article><article class="opt">
+  <span class="box" aria-hidden="true"></span>
+  <div class="obody">
+    <div class="otop"><span class="code">QUA 115</span><h4>Repetición, Repetición, Repetición: Formas y Fractales</h4></div>
+    <p class="desc">Conjurar teoremas vivientes y usar fractales para mover cosas a través del espacio.</p>
+    <dl><div><dt>Horario</dt><dd>Lunes · 16:00–17:30</dd></div><div><dt>Salón</dt><dd>Torus Hall, aula 2</dd></div><div><dt>Docente</dt><dd>Profesora Deekah</dd></div><div class="mates"><dt>Compañeros</dt><dd>Alumnos de 1.º de Quandrix, con plazas para el Año 0.</dd></div></dl>
+  </div>
+</article><article class="opt">
+  <span class="box" aria-hidden="true"></span>
+  <div class="obody">
+    <div class="otop"><span class="code">QUA 120</span><h4>Dolores de Crecimiento: Números Grandes, Heridas Grandes <span class="lvl">Nivel 2.º año</span></h4></div>
+    <p class="desc">Teoría de la abstracción y la gravedad. Una clase densa y difícil de seguir.</p>
+    <dl><div><dt>Horario</dt><dd>Martes · 16:00–17:30</dd></div><div><dt>Salón</dt><dd>Torus Hall, aula 5</dd></div><div><dt>Docente</dt><dd>Decano Imbraham · ayudante: Renald Rothton</dd></div><div class="mates"><dt>Compañeros</dt><dd>Se da con los alumnos de 2.º de Quandrix; cupo para el Año 0: 4 plazas.</dd></div></dl>
+  </div>
+</article><article class="opt">
+  <span class="box" aria-hidden="true"></span>
+  <div class="obody">
+    <div class="otop"><span class="code">QUA 125</span><h4>No Odies, Cultiva: Aumento para Principiantes</h4></div>
+    <p class="desc">Agrandarse y encogerse a uno mismo y a otros, con ejercicios físicos.</p>
+    <dl><div><dt>Horario</dt><dd>Miércoles · 9:00–10:30</dd></div><div><dt>Salón</dt><dd>Patio de prácticas del Arithmodrome</dd></div><div><dt>Docente</dt><dd>Profesor Ruxa</dd></div><div class="mates"><dt>Compañeros</dt><dd>Alumnos de 1.º de Quandrix, con plazas para el Año 0.</dd></div></dl>
+  </div>
+</article><article class="opt">
+  <span class="box" aria-hidden="true"></span>
+  <div class="obody">
+    <div class="otop"><span class="code">QUA 130</span><h4>Probabilidad Aplicada al Mage Tower</h4></div>
+    <p class="desc">Estadística del deporte del campus: dónde colocarse y cuándo arriesgar.</p>
+    <dl><div><dt>Horario</dt><dd>Lunes · 20:00–21:30 (nocturna)</dd></div><div><dt>Salón</dt><dd>Gradas del Estadio</dd></div><div><dt>Docente</dt><dd>Profesores Adrix y Nev · ayudante: Thessaly Nim</dd></div><div class="mates"><dt>Compañeros</dt><dd>Alumnos de 1.º de Quandrix, con plazas para el Año 0.</dd></div></dl>
+  </div>
+</article></div>
+</section><section class="college c-sil">
+  <header class="col-head"><span class="swatch" aria-hidden="true"></span><h3>Silverquill</h3><span class="col-sub">Colegio de Elocuencia</span></header>
+  <div class="list"><article class="opt">
+  <span class="box" aria-hidden="true"></span>
+  <div class="obody">
+    <div class="otop"><span class="code">SIL 101</span><h4>Inkomancia Inicial</h4></div>
+    <p class="desc">Qué es Silverquill: el poder de la palabra escrita y hablada. Clase magistral para todo el Año 0.</p>
+    <dl><div><dt>Horario</dt><dd>Astres · 16:00–17:30</dd></div><div><dt>Salón</dt><dd>Auditorio de Silverquill</dd></div><div><dt>Docente</dt><dd>Decanos Shaile y Embrose</dd></div><div class="mates"><dt>Compañeros</dt><dd>Es la clase de colegio de los alumnos de 1.º de Silverquill; el Año 0 entra sin límite.</dd></div></dl>
+  </div>
+</article><article class="opt">
+  <span class="box" aria-hidden="true"></span>
+  <div class="obody">
+    <div class="otop"><span class="code">SIL 105</span><h4>Etiqueta del Duelo Mágico</h4></div>
+    <p class="desc">Saludos, reglas de honor y cómo insultar al rival sin que te descalifiquen.</p>
+    <dl><div><dt>Horario</dt><dd>Miércoles · 9:00–10:30</dd></div><div><dt>Salón</dt><dd>Sala de Duelos, campus de Silverquill</dd></div><div><dt>Docente</dt><dd>Profesor Nils · ayudante: Serafine Dusklight</dd></div><div class="mates"><dt>Compañeros</dt><dd>Alumnos de 1.º de Silverquill, con plazas para el Año 0.</dd></div></dl>
+  </div>
+</article><article class="opt">
+  <span class="box" aria-hidden="true"></span>
+  <div class="obody">
+    <div class="otop"><span class="code">SIL 110</span><h4>Poesía Slam: Insultos Mágicos Devastadores</h4></div>
+    <p class="desc">Elegir las palabras más hirientes. El examen es un duelo verbal contra la profesora.</p>
+    <dl><div><dt>Horario</dt><dd>Lunes · 14:00–15:30</dd></div><div><dt>Salón</dt><dd>Sala de Debate, Effigy Row</dd></div><div><dt>Docente</dt><dd>Profesora Breena</dd></div><div class="mates"><dt>Compañeros</dt><dd>Alumnos de 1.º de Silverquill, con plazas para el Año 0.</dd></div></dl>
+  </div>
+</article><article class="opt">
+  <span class="box" aria-hidden="true"></span>
+  <div class="obody">
+    <div class="otop"><span class="code">SIL 115</span><h4>Palabras Cortantes: Convertir Palabras en Armas <span class="lvl">Nivel 2.º año</span></h4></div>
+    <p class="desc">Materializar la sombra como arma. Uno de los cursos más exigentes del año.</p>
+    <dl><div><dt>Horario</dt><dd>Astres · 14:00–15:30</dd></div><div><dt>Salón</dt><dd>Sala de Esgrima, campus de Silverquill</dd></div><div><dt>Docente</dt><dd>Decano Embrose</dd></div><div class="mates"><dt>Compañeros</dt><dd>Se da con los alumnos de 2.º de Silverquill; cupo para el Año 0: 4 plazas.</dd></div></dl>
+  </div>
+</article><article class="opt">
+  <span class="box" aria-hidden="true"></span>
+  <div class="obody">
+    <div class="otop"><span class="code">SIL 120</span><h4>Una Palabra Amable: La Magia de los Cumplidos</h4></div>
+    <p class="desc">Usar las palabras para curar y animar. Exámenes orales.</p>
+    <dl><div><dt>Horario</dt><dd>Lunes · 11:00–12:30</dd></div><div><dt>Salón</dt><dd>Aula de Retórica, campus de Silverquill</dd></div><div><dt>Docente</dt><dd>Profesora Mavinda Sharpbeak · ayudante: Smart Mouth</dd></div><div class="mates"><dt>Compañeros</dt><dd>Alumnos de 1.º de Silverquill, con plazas para el Año 0.</dd></div></dl>
+  </div>
+</article><article class="opt">
+  <span class="box" aria-hidden="true"></span>
+  <div class="obody">
+    <div class="otop"><span class="code">SIL 125</span><h4>Don de Palabra: Técnicas de Oratoria</h4></div>
+    <p class="desc">Técnicas de discurso. El examen es dar un discurso usando lo aprendido.</p>
+    <dl><div><dt>Horario</dt><dd>Arcanes · 14:00–15:30</dd></div><div><dt>Salón</dt><dd>Anfiteatro de Effigy Row</dd></div><div><dt>Docente</dt><dd>Decana Shaile Talonrook</dd></div><div class="mates"><dt>Compañeros</dt><dd>Alumnos de 1.º de Silverquill, con plazas para el Año 0.</dd></div></dl>
+  </div>
+</article><article class="opt">
+  <span class="box" aria-hidden="true"></span>
+  <div class="obody">
+    <div class="otop"><span class="code">SIL 130</span><h4>Tinta que Recuerda: Caligrafía Secreta</h4></div>
+    <p class="desc">Escribir mensajes que solo lee su destinatario y cartas que se borran solas.</p>
+    <dl><div><dt>Horario</dt><dd>Martes · 20:00–21:30 (nocturna)</dd></div><div><dt>Salón</dt><dd>Scriptorium, campus de Silverquill</dd></div><div><dt>Docente</dt><dd>Profesor Brenneth Blackstone · ayudante: Ilario Venn</dd></div><div class="mates"><dt>Compañeros</dt><dd>Alumnos de 1.º de Silverquill, con plazas para el Año 0.</dd></div></dl>
+  </div>
+</article></div>
+</section><section class="college c-wit">
+  <header class="col-head"><span class="swatch" aria-hidden="true"></span><h3>Witherbloom</h3><span class="col-sub">Colegio de Esencias</span></header>
+  <div class="list"><article class="opt">
+  <span class="box" aria-hidden="true"></span>
+  <div class="obody">
+    <div class="otop"><span class="code">WIT 101</span><h4>Arcano-botánica para Principiantes</h4></div>
+    <p class="desc">Qué es Witherbloom: respetar la naturaleza y aprovechar su energía vital. Clase magistral para todo el Año 0.</p>
+    <dl><div><dt>Horario</dt><dd>Miércoles · 16:00–17:30</dd></div><div><dt>Salón</dt><dd>Invernadero del Cultivarium</dd></div><div><dt>Docente</dt><dd>Decanos Lisette y Valentin</dd></div><div class="mates"><dt>Compañeros</dt><dd>Es la clase de colegio de los alumnos de 1.º de Witherbloom; el Año 0 entra sin límite.</dd></div></dl>
+  </div>
+</article><article class="opt">
+  <span class="box" aria-hidden="true"></span>
+  <div class="obody">
+    <div class="otop"><span class="code">WIT 110</span><h4>C.U.R.A.: Calmar, Hablar, Evaluar, Sanar</h4></div>
+    <p class="desc">Curar heridas y ayudar al herido a sobrellevar el susto.</p>
+    <dl><div><dt>Horario</dt><dd>Arcanes · 16:00–17:30</dd></div><div><dt>Salón</dt><dd>Enfermería de Witherbloom</dd></div><div><dt>Docente</dt><dd>Decana Lisette</dd></div><div class="mates"><dt>Compañeros</dt><dd>Alumnos de 1.º de Witherbloom, con plazas para el Año 0.</dd></div></dl>
+  </div>
+</article><article class="opt">
+  <span class="box" aria-hidden="true"></span>
+  <div class="obody">
+    <div class="otop"><span class="code">WIT 115</span><h4>Empantanarse: Principios de Invocación de Espíritus</h4></div>
+    <p class="desc">Invocar espíritus de criaturas, empezando por ratones y avanzando a bestias mayores.</p>
+    <dl><div><dt>Horario</dt><dd>Martes · 14:00–15:30</dd></div><div><dt>Salón</dt><dd>Orillas de Sedgemoor</dd></div><div><dt>Docente</dt><dd>Profesor Tivash · ayudante: Kojil el Domador</dd></div><div class="mates"><dt>Compañeros</dt><dd>Alumnos de 1.º de Witherbloom, con plazas para el Año 0.</dd></div></dl>
+  </div>
+</article><article class="opt">
+  <span class="box" aria-hidden="true"></span>
+  <div class="obody">
+    <div class="otop"><span class="code">WIT 120</span><h4>Una Espina Clavada: Componentes Mal Identificados</h4></div>
+    <p class="desc">Distinguir ingredientes inofensivos de los peligrosos. El examen es identificar muestras.</p>
+    <dl><div><dt>Horario</dt><dd>Miércoles · 9:00–10:30</dd></div><div><dt>Salón</dt><dd>Patrulla por el bosque con la profesora</dd></div><div><dt>Docente</dt><dd>Profesora Willowdusk</dd></div><div class="mates"><dt>Compañeros</dt><dd>Alumnos de 1.º de Witherbloom, con plazas para el Año 0.</dd></div></dl>
+  </div>
+</article><article class="opt">
+  <span class="box" aria-hidden="true"></span>
+  <div class="obody">
+    <div class="otop"><span class="code">WIT 125</span><h4>Arrancar la Mala Hierba: Introducción a la Magia de Plaga <span class="lvl">Nivel 2.º año</span></h4></div>
+    <p class="desc">Drenar vida y marchitar la naturaleza. El decano intenta que abandones la clase.</p>
+    <dl><div><dt>Horario</dt><dd>Astres · 14:00–15:30</dd></div><div><dt>Salón</dt><dd>Laboratorio junto a la Ciénaga del Castigo</dd></div><div><dt>Docente</dt><dd>Decano Valentin · ayudante: Venoc Plaguescale</dd></div><div class="mates"><dt>Compañeros</dt><dd>Se da con los alumnos de 2.º de Witherbloom; cupo para el Año 0: 4 plazas.</dd></div></dl>
+  </div>
+</article><article class="opt">
+  <span class="box" aria-hidden="true"></span>
+  <div class="obody">
+    <div class="otop"><span class="code">WIT 130</span><h4>Pociones de Medianoche: Brebajes para Época de Exámenes</h4></div>
+    <p class="desc">Tónicos para no dormir, para recordar y para olvidar, cada uno con su efecto secundario.</p>
+    <dl><div><dt>Horario</dt><dd>Arcanes · 20:00–21:30 (nocturna)</dd></div><div><dt>Salón</dt><dd>Laboratorio de pociones del Cultivarium</dd></div><div><dt>Docente</dt><dd>Decano Valentin · ayudante: Morwen Agrimonia</dd></div><div class="mates"><dt>Compañeros</dt><dd>Alumnos de 1.º de Witherbloom, con plazas para el Año 0.</dd></div></dl>
+  </div>
+</article></div>
+</section>
+
+  <section class="panel" style="margin-top:30px">
+    <h3>Más adelante en el curso</h3>
+    <ul class="dates"><li><b>29 y 30 de noviembre</b><span>Parciales del primer semestre. En diciembre, vacaciones de invierno.</span></li><li><b>11 a 28 de enero de 4566</b><span>Elección de optativas, clubes y trabajo del segundo semestre (de febrero a junio).</span></li><li><b>29 y 30 de enero</b><span>Finales del primer semestre.</span></li><li><b>Dracones 28 de febrero</b><span>Cierre de altas y bajas del segundo semestre.</span></li><li><b>1 a 8 de junio de 4566</b><span>Declaración de colegio. Los colegios se anuncian el 17 de julio.</span></li></ul>
+  </section>
+
+  <section class="form">
+    <p class="eyebrow">Entregar antes del arcanes 13 de septiembre, 16:00, en el mostrador de información de la Biblioplex (B4)</p>
+    <h2>Formulario de elección de optativas</h2>
+    <div class="field"><label for="f-nombre">Nombre del estudiante</label><div class="line" id="f-nombre"></div></div>
+    <div class="field"><label for="f-origen">Lugar de origen</label><div class="line" id="f-origen"></div></div>
+    <table class="picks">
+      <thead><tr><th></th><th>Código</th><th>Nombre del curso</th><th>Día y hora</th></tr></thead>
+      <tbody>
+        <tr><td>Optativa 1</td><td></td><td></td><td></td></tr>
+        <tr><td>Optativa 2 (opcional)</td><td></td><td></td><td></td></tr>
+        <tr><td>Optativa 3 (opcional)</td><td></td><td></td><td></td></tr>
+        <tr><td>Reserva, si una se llena</td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+    <div class="field" style="grid-template-columns:1fr"><label>Hoy, ¿qué colegio te atrae más?</label>
+      <div class="colpick"><span><span class="box" aria-hidden="true"></span>Lorehold</span><span><span class="box" aria-hidden="true"></span>Prismari</span><span><span class="box" aria-hidden="true"></span>Quandrix</span><span><span class="box" aria-hidden="true"></span>Silverquill</span><span><span class="box" aria-hidden="true"></span>Witherbloom</span><span><span class="box" aria-hidden="true"></span>Todavía no lo sé</span></div>
+    </div>
+    <div class="field"><label for="f-por">¿Por qué?</label><div class="line" id="f-por"></div></div>
+    <div class="sign">
+      <div><div class="line"></div><label>Firma del estudiante</label></div>
+      <div><div class="line"></div><label>Sello de la Oficina de Registro</label></div>
+    </div>
+    <p class="small">Tu respuesta sobre el colegio no te compromete a nada. Solo ayuda a la orientadora a aconsejarte.</p>
+  </section>
+
+  <footer>
+    <span>Los horarios pueden cambiar por incidentes en el campus.</span>
+    <span class="sig">Oficina de Registro · Biblioplex</span>
+  </footer>
+</main>

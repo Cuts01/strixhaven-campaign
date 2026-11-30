@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mapa del Campus para Alumnos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Alegreya:ital,wght@0,400;0,600;1,400&family=Alegreya+Sans+SC:wght@500;700&display=swap">
+<style>
+:root {
+  --paper: #f5f6f8; --sheet: #ffffff; --ink: #1c2233; --muted: #5a6275; --rule: #d6d9e2;
+  --gold: #a07a1f; --gold-soft: #f6efdc; --navy: #1f2a4a;
+  --lor: #b23a2e; --pri: #c4452b; --pri2: #2f5fb3; --qua: #2f8a5b; --qua2: #2a6fa8; --sil: #2a2a2a; --sil2: #c9ccd4; --wit: #2b3a2a; --wit2: #5f8f3c; --gen: #6b5a9a; --inv: #8a6d3b;
+  --display: "Cinzel", "Trajan Pro", Georgia, serif;
+  --body: "Alegreya", Georgia, "Times New Roman", serif;
+  --label: "Alegreya Sans SC", "Gill Sans", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #10131c; --sheet: #171b27; --ink: #e8e9ee; --muted: #a2a8b8; --rule: #2c3245;
+  --gold: #d8b25a; --gold-soft: #2a2416; --navy: #0b1020; --sil: #d9dbe2; --wit: #8fb46a; --gen: #a593d6; --inv: #c9a66b; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --paper: #10131c; --sheet: #171b27; --ink: #e8e9ee; --muted: #a2a8b8; --rule: #2c3245;
+  --gold: #d8b25a; --gold-soft: #2a2416; --navy: #0b1020; --sil: #d9dbe2; --wit: #8fb46a; --gen: #a593d6; --inv: #c9a66b; color-scheme: dark }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 32px 48px }
+.sheet { max-width: 920px; margin: 0 auto; background: var(--sheet); border: 1px solid var(--rule); padding: clamp(20px, 5vw, 56px) }
+.crest { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; padding-bottom: 24px; border-bottom: 3px double var(--gold) }
+.crest svg { width: 92px; height: auto }
+.eyebrow { font-family: var(--label); letter-spacing: .14em; font-size: 14px; color: var(--gold); margin: 0 }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(26px, 5vw, 42px); line-height: 1.1; margin: 4px 0 6px; text-wrap: balance; letter-spacing: .02em }
+.subtitle { margin: 0; color: var(--muted); font-style: italic }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 20px 0 0; padding: 0; list-style: none; font-family: var(--label); font-size: 15px; letter-spacing: .04em; color: var(--muted) }
+.meta b { color: var(--ink); font-weight: 700 }
+.notice { margin: 28px 0 0; padding: 16px 20px; border-left: 4px solid var(--navy); background: color-mix(in srgb, var(--navy) 6%, transparent) }
+.notice p { margin: 0 }
+.notice ul { margin: 6px 0 0; padding-left: 20px }
+.notice li + li { margin-top: 4px }
+h2 { font-family: var(--display); font-size: 22px; letter-spacing: .06em; margin: 48px 0 4px; text-wrap: balance }
+.section-lead { margin: 0 0 18px; color: var(--muted); max-width: 70ch }
+.required { border: 2px solid var(--gold); background: var(--gold-soft); padding: 18px 20px 12px; position: relative; margin-top: 14px }
+.stamp { position: absolute; top: -14px; right: 18px; background: var(--gold); color: var(--sheet); font-family: var(--label); font-weight: 700; letter-spacing: .16em; font-size: 13px; padding: 4px 12px }
+.required h3 { font-family: var(--display); font-size: 18px; letter-spacing: .05em; margin: 0 0 6px }
+.required p, .required ul { margin: 0 0 8px }
+.required ul { padding-left: 20px }
+.paytable { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 15.5px }
+.paytable th { font-family: var(--label); font-weight: 700; letter-spacing: .1em; font-size: 13px; color: var(--muted); text-align: left; border-bottom: 1px solid var(--gold); padding: 4px 8px 4px 0 }
+.paytable td { padding: 6px 8px 6px 0; border-bottom: 1px solid color-mix(in srgb, var(--gold) 30%, transparent); vertical-align: top }
+.fairt td:first-child { font-weight: 600 }
+.paytable td.n { white-space: nowrap; font-weight: 600; font-variant-numeric: tabular-nums }
+.tag { font-family: var(--label); font-size: 12px; letter-spacing: .12em; padding: 1px 7px; border: 1px solid currentColor; color: var(--gold); white-space: nowrap; vertical-align: 2px }
+.tag.prop { color: var(--muted) }
+.course { display: grid; grid-template-columns: 92px 1fr; gap: 18px; padding: 20px 0; border-bottom: 1px solid var(--rule) }
+.list .course:last-child { border-bottom: 0 }
+.code { font-family: var(--label); font-weight: 700; letter-spacing: .08em; font-size: 14px; color: var(--accent, var(--muted)); padding-top: 3px; display: flex; flex-direction: column; gap: 2px; font-variant-numeric: tabular-nums }
+.code .hr { color: var(--muted); font-weight: 500 }
+.code .pay { font-family: var(--display); font-size: 24px; color: var(--gold); letter-spacing: .02em }
+.course .body { min-width: 0 }
+h4 { font-family: var(--body); font-weight: 600; font-size: 20px; line-height: 1.25; margin: 0; text-wrap: balance }
+.orig { margin: 0 0 6px; font-style: italic; color: var(--muted); font-size: 15px }
+.desc { margin: 4px 0 10px; max-width: 64ch }
+dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 22px; margin: 0 }
+dl div { min-width: 0 }
+dl .wide { grid-column: 1 / -1 }
+dt { font-family: var(--label); font-size: 13px; letter-spacing: .12em; color: var(--muted) }
+dd { margin: 0; font-size: 15.5px }
+.src { font-family: var(--label); font-size: 11.5px; letter-spacing: .12em; color: var(--gold); border: 1px solid var(--gold); padding: 0 5px; margin-left: 6px; white-space: nowrap; vertical-align: 1px }
+.members { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 12px }
+.members .lbl { font-family: var(--label); font-size: 13px; letter-spacing: .12em; color: var(--muted); margin-right: 4px }
+.who { display: inline-flex; align-items: baseline; gap: 6px; padding: 3px 10px 3px 8px; border: 1px solid var(--rule); background: color-mix(in srgb, var(--accent) 7%, transparent); font-size: 15px; line-height: 1.3 }
+.who i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); align-self: center; flex: none }
+.who small { font-family: var(--label); font-size: 12.5px; letter-spacing: .06em; color: var(--muted) }
+.who.sug { border-style: dashed; background: transparent }
+.college { margin-top: 30px }
+.col-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding-bottom: 8px; border-bottom: 2px solid var(--accent) }
+.col-head h3 { font-family: var(--display); font-size: 20px; margin: 0; letter-spacing: .05em; color: var(--accent) }
+.col-sub { font-style: italic; color: var(--muted) }
+.count { margin-left: auto; font-family: var(--label); font-weight: 700; color: var(--muted); font-size: 15px }
+.swatch { width: 22px; height: 14px; align-self: center; background: linear-gradient(90deg, var(--accent) 50%, var(--accent2) 50%) }
+.c-gen { --accent: var(--gen); --accent2: var(--gold) }
+.c-lor { --accent: var(--lor); --accent2: var(--sil2) }
+.c-pri { --accent: var(--pri); --accent2: var(--pri2) }
+.c-qua { --accent: var(--qua); --accent2: var(--qua2) }
+.c-sil { --accent: var(--sil); --accent2: var(--sil2) }
+.c-wit { --accent: var(--wit); --accent2: var(--wit2) }
+.c-inv { --accent: var(--inv); --accent2: var(--gold) }
+.fair { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px }
+.fair li { border-top: 1px solid var(--rule); padding-top: 8px; font-size: 15.5px }
+.minis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; margin-top: 8px }
+.mini { padding: 14px 0; border-bottom: 1px solid var(--rule); break-inside: avoid; --accent: var(--gen) }
+.mini h4 { font-size: 18px }
+.mini .spon { margin: 2px 0 0; font-family: var(--label); font-size: 14px; letter-spacing: .05em; color: var(--gen) }
+.mini .spon span { color: var(--muted) }
+.mini .desc { margin: 4px 0 4px; font-size: 15.5px }
+.mini .sk { margin: 0; font-size: 14.5px; color: var(--muted) }
+.mini .sk b { font-family: var(--label); letter-spacing: .08em; font-weight: 700 }
+.mini .members { margin-top: 8px }
+.mini.secret { --accent: var(--sil) }
+.mini.secret .spon { color: var(--ink) }
+.secretbox { margin-top: 26px; border: 1px dashed var(--muted); padding: 6px 20px 4px }
+.secretbox h3 { font-family: var(--display); font-size: 18px; letter-spacing: .05em; margin: 12px 0 0 }
+.secretbox p.section-lead { margin-bottom: 0 }
+.secretbox .mini:last-child, .minis .mini:nth-last-child(-n+2) { border-bottom: 0 }
+.notes { margin: 0; padding-left: 20px }
+.notes li + li { margin-top: 6px }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 15px; color: var(--muted); margin: 0 0 6px }
+footer { margin-top: 44px; padding-top: 16px; border-top: 3px double var(--gold); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 15px }
+.sig { font-family: var(--display); color: var(--ink) }
+@media (max-width: 640px) {
+  .paytable td.n { white-space: normal }
+  .paytable { font-size: 14.5px }
+  .crest { grid-template-columns: 1fr; justify-items: start }
+  .course { grid-template-columns: 1fr; gap: 4px }
+  .code { flex-direction: row; gap: 10px }
+  dl, .fair, .minis { grid-template-columns: 1fr }
+  .minis .mini:nth-last-child(2) { border-bottom: 1px solid var(--rule) }
+}
+@media print {
+  body { background: #fff; padding: 0 }
+  .sheet { border: 0; max-width: none; padding: 0 }
+  .course, .mini, .required, .fair li { break-inside: avoid }
+  .col-head, h2 { break-after: avoid }
+}
+
+.c-adm { --accent: var(--navy); --accent2: var(--gold) }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .c-adm { --accent: #8ea2d8 } }
+:root[data-theme="dark"] .c-adm { --accent: #8ea2d8 }
+.code .kind { color: var(--accent) }
+.course { grid-template-columns: 112px 1fr }
+.staff { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--rule) }
+.staff li { padding: 7px 0; border-bottom: 1px solid var(--rule); font-size: 15.5px }
+.staff b { font-weight: 600 }
+.blk { margin-top: 12px }
+.blk .lbl, .staffh { display: block; font-family: var(--label); font-size: 13px; letter-spacing: .12em; color: var(--muted); margin: 14px 0 2px }
+.others { margin: 6px 0 0; padding-left: 18px; font-size: 15.5px }
+.others li + li { margin-top: 3px }
+.hooks { margin-top: 14px; padding: 10px 14px; border-left: 3px solid var(--gold); background: var(--gold-soft) }
+.hooks .lbl { display: block; font-family: var(--label); font-size: 13px; letter-spacing: .12em; color: var(--gold); font-weight: 700 }
+.hooks ul { margin: 4px 0 0; padding-left: 18px; font-size: 15.5px }
+.hooks li + li { margin-top: 4px }
+.src.sup { color: var(--pri2); border-color: var(--pri2) }
+.src.dir { color: var(--gen); border-color: var(--gen) }
+.src.prop { color: var(--muted); border-color: var(--muted); border-style: dashed }
+.colgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; margin-top: 8px }
+.cmini { padding: 14px 0; border-bottom: 1px solid var(--rule); break-inside: avoid }
+.cmini h4 { font-size: 18px; color: var(--ink) }
+.cmini .where { margin: 2px 0 0; font-family: var(--label); font-size: 14px; letter-spacing: .05em; color: var(--accent) }
+.cmini p.desc { font-size: 15.5px; margin: 4px 0 6px }
+.cmini .members { margin-top: 6px }
+.sbox { margin-top: 18px; border: 1px dashed var(--muted); padding: 4px 20px 14px }
+.sitem { padding: 14px 0; border-bottom: 1px solid var(--rule); break-inside: avoid; --accent: var(--sil) }
+.sitem:last-child { border-bottom: 0 }
+.sitem .who2 { margin: 2px 0 6px; font-style: italic; color: var(--muted); font-size: 15.5px }
+.sitem .dm { margin: 8px 0 0; padding: 8px 12px; border-left: 3px solid var(--lor); background: color-mix(in srgb, var(--lor) 6%, transparent); font-size: 15.5px }
+.sitem .dm b { font-family: var(--label); letter-spacing: .08em; color: var(--lor) }
+.wtab td:first-child { font-weight: 600 }
+@media (max-width: 640px) {
+  .course { grid-template-columns: 1fr }
+  .colgrid { grid-template-columns: 1fr }
+  .wtab thead { display: none }
+  .wtab tr { display: block; padding: 8px 0; border-bottom: 1px solid var(--rule) }
+  .wtab td { display: block; border: 0; padding: 0 }
+}
+@media print { .cmini, .sitem, .hooks, .staff li { break-inside: avoid } }
+
+.c-adm { --accent: var(--navy); --accent2: var(--gold) }
+.c-prop { --accent: #5a6275 }
+.mapbox { margin: 14px 0 0; border: 1px solid var(--rule); background: #efe3c8; overflow-x: auto; -webkit-overflow-scrolling: touch }
+.mapbox svg { display: block; width: 100% }
+.mapbox.wide svg { min-width: 760px }
+.mapbox.tall { max-width: 640px; margin-inline: auto }
+.hint { display: none; font-family: var(--label); font-size: 13px; letter-spacing: .1em; color: var(--muted); margin: 6px 0 0 }
+@media (max-width: 760px) { .hint { display: block } }
+svg .pin circle { fill: var(--accent); stroke: #fff8e6; stroke-width: 3.5 }
+svg .pin.prop circle { fill: #fff8e6; stroke: #1f2a4a; stroke-width: 3; stroke-dasharray: 5 3 }
+svg .pin text { fill: #fff8e6; font-family: "Alegreya Sans SC", sans-serif; font-weight: 700; font-size: 18px; text-anchor: middle }
+svg .pin.prop text { fill: #1f2a4a }
+svg .lbl rect { fill: rgba(255, 249, 232, .93); stroke: var(--accent); stroke-width: 2.5 }
+svg .lbl.c-prop rect { stroke-dasharray: 6 4 }
+svg .lbl text { fill: #1c2233; font-family: "Cinzel", Georgia, serif; font-weight: 700; text-anchor: middle; letter-spacing: .02em }
+svg .lbl.dir rect { fill: var(--accent); stroke: #fff8e6; stroke-width: 2 }
+svg .lbl.dir text { fill: #fff8e6; font-family: "Alegreya Sans SC", sans-serif }
+svg .lbl.c-sil.dir rect { fill: #2a2a2a }
+svg .lead { stroke: #1c2233; stroke-width: 2.5; stroke-dasharray: 2 4; stroke-linecap: round }
+svg .zone { fill: none; stroke: #6b5a9a; stroke-width: 4; stroke-dasharray: 12 8 }
+/* colores fijos: el mapa es una ilustración clara también en modo oscuro */
+svg .c-gen { --accent: #6b5a9a } svg .c-sil { --accent: #2a2a2a } svg .c-lor { --accent: #b23a2e }
+svg .c-qua { --accent: #2f6fa8 } svg .c-pri { --accent: #c4452b } svg .c-wit { --accent: #3f6b2a } svg .c-adm { --accent: #1f2a4a }
+.legend2 { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px }
+.legend2 li { display: grid; grid-template-columns: 34px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--rule); break-inside: avoid; font-size: 15.5px }
+.legend2 .k { width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: var(--sheet); display: grid; place-items: center; font-family: var(--label); font-weight: 700; font-size: 15px }
+.legend2 li.isprop .k { background: transparent; color: var(--ink); border: 2px dashed var(--muted) }
+.legend2 b { font-weight: 600; font-size: 16.5px }
+.legend2 i { color: var(--muted); font-size: 14px }
+.legend2 p { margin: 2px 0 0 }
+.legend2 .src { font-size: 10.5px }
+.legend2 li.c-sil .k { background: #2a2a2a; color: #fff }
+@media (max-width: 640px) { .legend2 { grid-template-columns: 1fr } }
+@media print {
+  .mapbox { overflow: visible; break-inside: avoid } .mapbox.wide svg { min-width: 0 }
+  .legend2 li { break-inside: avoid } .pb { break-before: page } .mapbox.tall { max-width: 145mm } .section-lead { break-after: avoid } .hint { display: none !important }
+}
+</style></head><body>
+<main class="sheet">
+  <header class="crest">
+    <svg viewBox="0 0 100 110" role="img" aria-label="Escudo de Strixhaven">
+      <path d="M50 4 L92 18 V54 C92 80 72 98 50 106 C28 98 8 80 8 54 V18 Z" fill="var(--navy)" stroke="var(--gold)" stroke-width="3"/>
+      <path d="M50 22 C38 22 30 32 30 44 C30 58 40 66 50 76 C60 66 70 58 70 44 C70 32 62 22 50 22 Z" fill="none" stroke="var(--gold)" stroke-width="2.5"/>
+      <circle cx="42" cy="44" r="6" fill="var(--gold)"/><circle cx="58" cy="44" r="6" fill="var(--gold)"/>
+      <circle cx="42" cy="44" r="2.4" fill="var(--navy)"/><circle cx="58" cy="44" r="2.4" fill="var(--navy)"/>
+      <path d="M47 52 L50 58 L53 52 Z" fill="var(--gold)"/>
+      <path d="M30 30 L22 18 M70 30 L78 18" stroke="var(--gold)" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M24 86 Q50 74 76 86" fill="none" stroke="var(--gold)" stroke-width="2"/>
+    </svg>
+    <div>
+      <p class="eyebrow">Universidad de Strixhaven · Oficina de Vida Estudiantil</p>
+      <h1>Mapa del Campus</h1>
+      <p class="subtitle">Plano para los alumnos de Estudios Generales · Curso 4565 AR</p>
+    </div>
+  </header>
+
+  <ul class="meta"><li><b>2</b> mapas</li><li><b>5</b> colegios</li><li><b>16</b> lugares del campus central</li></ul>
+
+  <div class="notice">
+    <p><b>Bienvenidos a Strixhaven.</b></p>
+    <ul>
+      <li>El mapa 1 muestra toda la universidad; el óvalo morado es el campus central, donde vivís y estudiáis este año. El mapa 2 lo muestra de cerca.</li>
+      <li>Busca el número de cada sitio en la lista que hay debajo de cada mapa.</li>
+      <li>El norte está arriba. Silverquill queda al norte; Lorehold, al noroeste; Quandrix, al noreste; Prismari, al suroeste; Witherbloom, al sureste. Sigue las Antorchas del Saber para llegar a cualquier colegio.</li>
+    </ul>
+  </div>
+
+  <h2 class="pb">Mapa 1 · Strixhaven y los cinco colegios</h2>
+  <p class="section-lead">Cada colegio tiene su propio campus, unido al centro por una fila de Antorchas del Saber.</p>
+  <figure class="mapbox tall"><svg viewBox="0 0 1120 1600" role="img" aria-label="Mapa general de Strixhaven con los cinco colegios y el campus central"><image href="strixhaven_general.jpg" width="1120" height="1600"/><ellipse class="zone" cx="565" cy="815" rx="240" ry="150"/><line class="lead" x1="560" y1="772" x2="560" y2="1010"/><line class="lead" x1="560" y1="545" x2="560" y2="395"/><line class="lead" x1="272" y1="705" x2="215" y2="590"/><line class="lead" x1="912" y1="712" x2="925" y2="600"/><line class="lead" x1="150" y1="975" x2="165" y2="860"/><line class="lead" x1="850" y1="1050" x2="850" y2="1165"/><g class="lbl c-gen"><rect x="419" y="986" width="282" height="48" rx="24"/><text x="560" y="1010" dy=".35em" font-size="28">CAMPUS CENTRAL</text></g><g class="pin c-gen"><circle cx="560" cy="772" r="15"/><text x="560" y="772" dy=".36em">A</text></g><g class="lbl c-sil"><rect x="445" y="371" width="230" height="48" rx="24"/><text x="560" y="395" dy=".35em" font-size="28">SILVERQUILL</text></g><g class="pin c-sil"><circle cx="560" cy="545" r="15"/><text x="560" y="545" dy=".36em">B</text></g><g class="lbl c-lor"><rect x="126" y="566" width="178" height="48" rx="24"/><text x="215" y="590" dy=".35em" font-size="28">LOREHOLD</text></g><g class="pin c-lor"><circle cx="272" cy="705" r="15"/><text x="272" y="705" dy=".36em">C</text></g><g class="lbl c-qua"><rect x="836" y="576" width="178" height="48" rx="24"/><text x="925" y="600" dy=".35em" font-size="28">QUANDRIX</text></g><g class="pin c-qua"><circle cx="912" cy="712" r="15"/><text x="912" y="712" dy=".36em">D</text></g><g class="lbl c-pri"><rect x="76" y="836" width="178" height="48" rx="24"/><text x="165" y="860" dy=".35em" font-size="28">PRISMARI</text></g><g class="pin c-pri"><circle cx="150" cy="975" r="15"/><text x="150" y="975" dy=".36em">E</text></g><g class="lbl c-wit"><rect x="735" y="1141" width="230" height="48" rx="24"/><text x="850" y="1165" dy=".35em" font-size="28">WITHERBLOOM</text></g><g class="pin c-wit"><circle cx="850" cy="1050" r="15"/><text x="850" y="1050" dy=".36em">F</text></g></svg></figure>
+  <ul class="legend2"><li class="c-gen"><span class="k">A</span><div><b>Campus Central</b><p>La Biblioplex, Archway Commons, el Café Firejolt, Bow&#x27;s End, el Estadio y la residencia del Año 0. Ver el mapa 2.</p></div></li><li class="c-sil"><span class="k">B</span><div><b>Silverquill</b><p>Al norte, al final del camino recto de antorchas. El Rose Stage y el Dramarium están aquí.</p></div></li><li class="c-lor"><span class="k">C</span><div><b>Lorehold</b><p>Al noroeste, en el cañón rojo: ruinas, excavaciones, Pillardrop y Effigy Row.</p></div></li><li class="c-qua"><span class="k">D</span><div><b>Quandrix</b><p>Al noreste, en la costa: el Cultivarium y el Arithmodrome.</p></div></li><li class="c-pri"><span class="k">E</span><div><b>Prismari</b><p>Al suroeste, sobre el volcán: Opus Walk; Furygale en las afueras.</p></div></li><li class="c-wit"><span class="k">F</span><div><b>Witherbloom</b><p>Al sureste, en el árbol y la ciénaga: Widdershins Hall (comedor de Gyome), Sedgemoor y la Ciénaga del Castigo.</p></div></li><li class="c-inv"><span class="k">·</span><div><b>Antorchas del Saber</b><p>Las cinco filas de torres-faro que salen de la Biblioplex hacia los cinco colegios (y siguen más de cien millas). Siguiendo una fila de antorchas se llega siempre a un colegio.</p></div></li><li class="c-inv"><span class="k">·</span><div><b>Lanzaderas</b><p>Unen el campus central con los cinco colegios cada hora; salen de la estación junto a la Biblioplex (n.º 15 del mapa 2).</p></div></li></ul>
+
+  <h2 class="pb">Mapa 2 · Campus central</h2>
+  <p class="section-lead">Donde vive y estudia el Año 0. Las flechas de color marcan hacia qué colegio sale cada camino.</p>
+  <figure class="mapbox wide"><svg viewBox="0 0 1600 1081" role="img" aria-label="Mapa del campus central de Strixhaven con los lugares numerados"><image href="campus_central.jpg" width="1600" height="1081"/><line class="lead" x1="440" y1="468" x2="440" y2="418"/><line class="lead" x1="1152" y1="728" x2="1258" y2="680"/><line class="lead" x1="1048" y1="772" x2="1048" y2="832"/><line class="lead" x1="905" y1="248" x2="905" y2="196"/><line class="lead" x1="638" y1="250" x2="600" y2="196"/><line class="lead" x1="1296" y1="548" x2="1296" y2="498"/><line class="lead" x1="1002" y1="468" x2="1100" y2="430"/><line class="lead" x1="262" y1="262" x2="262" y2="212"/><g class="lbl c-lor dir"><rect x="129" y="148" width="152" height="34" rx="17"/><text x="205" y="165" dy=".35em" font-size="20">↖ Lorehold</text></g><g class="lbl c-sil dir"><rect x="705" y="75" width="189" height="34" rx="17"/><text x="800" y="92" dy=".35em" font-size="20">↑ Silverquill</text></g><g class="lbl c-qua dir"><rect x="1296" y="283" width="152" height="34" rx="17"/><text x="1372" y="300" dy=".35em" font-size="20">Quandrix ↗</text></g><g class="lbl c-pri dir"><rect x="174" y="888" width="152" height="34" rx="17"/><text x="250" y="905" dy=".35em" font-size="20">↙ Prismari</text></g><g class="lbl c-wit dir"><rect x="1167" y="873" width="189" height="34" rx="17"/><text x="1262" y="890" dy=".35em" font-size="20">Witherbloom ↘</text></g><g class="lbl c-adm"><rect x="302" y="400" width="277" height="36" rx="18"/><text x="440" y="418" dy=".35em" font-size="21">Solar de los duelos</text></g><g class="lbl c-adm"><rect x="1113" y="662" width="290" height="36" rx="18"/><text x="1258" y="680" dy=".35em" font-size="21">Residencia del Año 0</text></g><g class="lbl c-adm"><rect x="864" y="814" width="368" height="36" rx="18"/><text x="1048" y="832" dy=".35em" font-size="21">Comedor del Campus Central</text></g><g class="lbl c-adm"><rect x="708" y="178" width="394" height="36" rx="18"/><text x="905" y="196" dy=".35em" font-size="21">Aulas y Laboratorios Mágicos</text></g><g class="lbl c-adm"><rect x="494" y="178" width="212" height="36" rx="18"/><text x="600" y="196" dy=".35em" font-size="21">Administración</text></g><g class="lbl c-adm"><rect x="1216" y="480" width="160" height="36" rx="18"/><text x="1296" y="498" dy=".35em" font-size="21">Enfermería</text></g><g class="lbl c-adm"><rect x="942" y="412" width="316" height="36" rx="18"/><text x="1100" y="430" dy=".35em" font-size="21">Estación de Lanzaderas</text></g><g class="lbl c-adm"><rect x="137" y="194" width="251" height="36" rx="18"/><text x="262" y="212" dy=".35em" font-size="21">Campos Intramuros</text></g><g class="pin c-adm"><circle cx="712" cy="452" r="17"/><text x="712" y="452" dy=".36em">1</text></g><g class="pin c-adm"><circle cx="640" cy="392" r="17"/><text x="640" y="392" dy=".36em">2</text></g><g class="pin c-adm"><circle cx="748" cy="742" r="17"/><text x="748" y="742" dy=".36em">3</text></g><g class="pin c-adm"><circle cx="922" cy="640" r="17"/><text x="922" y="640" dy=".36em">4</text></g><g class="pin c-adm"><circle cx="522" cy="492" r="17"/><text x="522" y="492" dy=".36em">5</text></g><g class="pin c-adm"><circle cx="440" cy="468" r="17"/><text x="440" y="468" dy=".36em">6</text></g><g class="pin c-adm"><circle cx="232" cy="640" r="17"/><text x="232" y="640" dy=".36em">7</text></g><g class="pin c-adm"><circle cx="118" cy="465" r="17"/><text x="118" y="465" dy=".36em">8</text></g><g class="pin c-adm"><circle cx="1046" cy="262" r="17"/><text x="1046" y="262" dy=".36em">9</text></g><g class="pin c-adm"><circle cx="1152" cy="728" r="17"/><text x="1152" y="728" dy=".36em">10</text></g><g class="pin c-adm"><circle cx="1048" cy="772" r="17"/><text x="1048" y="772" dy=".36em">11</text></g><g class="pin c-adm"><circle cx="905" cy="248" r="17"/><text x="905" y="248" dy=".36em">12</text></g><g class="pin c-adm"><circle cx="638" cy="250" r="17"/><text x="638" y="250" dy=".36em">13</text></g><g class="pin c-adm"><circle cx="1296" cy="548" r="17"/><text x="1296" y="548" dy=".36em">14</text></g><g class="pin c-adm"><circle cx="1002" cy="468" r="17"/><text x="1002" y="468" dy=".36em">15</text></g><g class="pin c-adm"><circle cx="262" cy="262" r="17"/><text x="262" y="262" dy=".36em">16</text></g></svg></figure>
+  <p class="hint">Desliza el mapa hacia los lados para verlo entero.</p>
+  <ul class="legend2"><li class="c-adm"><span class="k">1</span><div><b>La Biblioplex</b><p>La gran biblioteca, en el centro exacto del campus. Dentro: el Salón de los Oráculos, la Tienda de Alumnos y el Café de la Biblioplex.</p></div></li><li class="c-adm"><span class="k">2</span><div><b>El Dawnbow</b><p>El arco estelar que se curva sobre la Biblioplex. En su pie occidental está Bow&#x27;s End.</p></div></li><li class="c-adm"><span class="k">3</span><div><b>Archway Commons</b><p>El parque justo al sur de la Biblioplex, bajo un arco estelar más pequeño. Punto de reunión del Año 0, citas y juegos de clubes.</p></div></li><li class="c-adm"><span class="k">4</span><div><b>Café Firejolt</b><p>Al borde de Archway Commons, junto a la Biblioplex. Lo lleva Ellina Tanglewood. Fama de sitio del Año 0.</p></div></li><li class="c-adm"><span class="k">5</span><div><b>Taberna Bow&#x27;s End</b><p>En el pie occidental del Dawnbow. La lleva Tulk «the Bulk» Tusktooth. Bar de los mayores: música en vivo, comida grasienta y Ajedrez Dragón la noche antes de los días libres.</p></div></li><li class="c-adm"><span class="k">6</span><div><b>Solar de los duelos</b><p>El solar de detrás de Bow&#x27;s End, donde algunos arreglan sus diferencias a duelo.</p></div></li><li class="c-adm"><span class="k">7</span><div><b>Estadio de Strixhaven</b><p>Cerca de Bow&#x27;s End. Partidos de Mage Tower para miles de espectadores.</p></div></li><li class="c-adm"><span class="k">8</span><div><b>Aerojaunt Field</b><p>Campo abierto del oeste del campus, donde entrenan los equipos y juega el Club de Silkball.</p></div></li><li class="c-adm"><span class="k">9</span><div><b>Mansión del Capitán Dapplewing</b><p>Al final de un sendero arbolado del noreste. Despachos de profesores y cenas solo con invitación.</p></div></li><li class="c-adm"><span class="k">10</span><div><b>Residencia del Año 0</b><p>Donde dormís todos los alumnos de Estudios Generales (alas este, norte y sur). Cerca de Archway Commons y del Firejolt.</p></div></li><li class="c-adm"><span class="k">11</span><div><b>Comedor del Campus Central</b><p>Junto a la residencia del Año 0. Desayuno, comida y cena para el Año 0 y los alumnos que comen en el centro.</p></div></li><li class="c-adm"><span class="k">12</span><div><b>Aulas y Laboratorios Mágicos</b><p>Las clases del Año 0 y las de estudios interdisciplinares, al norte de la Biblioplex.</p></div></li><li class="c-adm"><span class="k">13</span><div><b>Administración</b><p>Oficinas de la administración: decanos, matrícula y Vida Estudiantil (Zoei).</p></div></li><li class="c-adm"><span class="k">14</span><div><b>Enfermería</b><p>La lleva Asana. En el lado este, apartada del ruido.</p></div></li><li class="c-adm"><span class="k">15</span><div><b>Estación de Lanzaderas</b><p>Junto a la Biblioplex. Una lanzadera cada hora a cada colegio; el viaje dura unos 15 minutos.</p></div></li><li class="c-adm"><span class="k">16</span><div><b>Campos Intramuros</b><p>Campos de entrenamiento y deporte casual, junto a Aerojaunt Field.</p></div></li></ul>
+
+  <footer>
+    <span>Si te pierdes, pregunta en recepción de la residencia o en el Café Firejolt.</span>
+    <span class="sig">Zoei · Vida Estudiantil</span>
+  </footer>
+</main>
+</body></html>

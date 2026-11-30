@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clubes y Trabajos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Alegreya:ital,wght@0,400;0,600;1,400&family=Alegreya+Sans+SC:wght@500;700&display=swap">
+<style>
+:root {
+  --paper: #f5f6f8; --sheet: #ffffff; --ink: #1c2233; --muted: #5a6275; --rule: #d6d9e2;
+  --gold: #a07a1f; --gold-soft: #f6efdc; --navy: #1f2a4a;
+  --lor: #b23a2e; --pri: #c4452b; --pri2: #2f5fb3; --qua: #2f8a5b; --qua2: #2a6fa8; --sil: #2a2a2a; --sil2: #c9ccd4; --wit: #2b3a2a; --wit2: #5f8f3c; --gen: #6b5a9a; --inv: #8a6d3b;
+  --display: "Cinzel", "Trajan Pro", Georgia, serif;
+  --body: "Alegreya", Georgia, "Times New Roman", serif;
+  --label: "Alegreya Sans SC", "Gill Sans", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #10131c; --sheet: #171b27; --ink: #e8e9ee; --muted: #a2a8b8; --rule: #2c3245;
+  --gold: #d8b25a; --gold-soft: #2a2416; --navy: #0b1020; --sil: #d9dbe2; --wit: #8fb46a; --gen: #a593d6; --inv: #c9a66b; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --paper: #10131c; --sheet: #171b27; --ink: #e8e9ee; --muted: #a2a8b8; --rule: #2c3245;
+  --gold: #d8b25a; --gold-soft: #2a2416; --navy: #0b1020; --sil: #d9dbe2; --wit: #8fb46a; --gen: #a593d6; --inv: #c9a66b; color-scheme: dark }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 32px 48px }
+.sheet { max-width: 920px; margin: 0 auto; background: var(--sheet); border: 1px solid var(--rule); padding: clamp(20px, 5vw, 56px) }
+.crest { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; padding-bottom: 24px; border-bottom: 3px double var(--gold) }
+.crest svg { width: 92px; height: auto }
+.eyebrow { font-family: var(--label); letter-spacing: .14em; font-size: 14px; color: var(--gold); margin: 0 }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(26px, 5vw, 42px); line-height: 1.1; margin: 4px 0 6px; text-wrap: balance; letter-spacing: .02em }
+.subtitle { margin: 0; color: var(--muted); font-style: italic }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 20px 0 0; padding: 0; list-style: none; font-family: var(--label); font-size: 15px; letter-spacing: .04em; color: var(--muted) }
+.meta b { color: var(--ink); font-weight: 700 }
+.notice { margin: 28px 0 0; padding: 16px 20px; border-left: 4px solid var(--navy); background: color-mix(in srgb, var(--navy) 6%, transparent) }
+.notice p { margin: 0 }
+.notice ul { margin: 6px 0 0; padding-left: 20px }
+.notice li + li { margin-top: 4px }
+h2 { font-family: var(--display); font-size: 22px; letter-spacing: .06em; margin: 48px 0 4px; text-wrap: balance }
+.section-lead { margin: 0 0 18px; color: var(--muted); max-width: 70ch }
+.required { border: 2px solid var(--gold); background: var(--gold-soft); padding: 18px 20px 12px; position: relative; margin-top: 14px }
+.stamp { position: absolute; top: -14px; right: 18px; background: var(--gold); color: var(--sheet); font-family: var(--label); font-weight: 700; letter-spacing: .16em; font-size: 13px; padding: 4px 12px }
+.required h3 { font-family: var(--display); font-size: 18px; letter-spacing: .05em; margin: 0 0 6px }
+.required p, .required ul { margin: 0 0 8px }
+.required ul { padding-left: 20px }
+.paytable { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 15.5px }
+.paytable th { font-family: var(--label); font-weight: 700; letter-spacing: .1em; font-size: 13px; color: var(--muted); text-align: left; border-bottom: 1px solid var(--gold); padding: 4px 8px 4px 0 }
+.paytable td { padding: 6px 8px 6px 0; border-bottom: 1px solid color-mix(in srgb, var(--gold) 30%, transparent); vertical-align: top }
+.fairt td:first-child { font-weight: 600 }
+.paytable td.n { white-space: nowrap; font-weight: 600; font-variant-numeric: tabular-nums }
+.tag { font-family: var(--label); font-size: 12px; letter-spacing: .12em; padding: 1px 7px; border: 1px solid currentColor; color: var(--gold); white-space: nowrap; vertical-align: 2px }
+.tag.prop { color: var(--muted) }
+.course { display: grid; grid-template-columns: 92px 1fr; gap: 18px; padding: 20px 0; border-bottom: 1px solid var(--rule) }
+.list .course:last-child { border-bottom: 0 }
+.code { font-family: var(--label); font-weight: 700; letter-spacing: .08em; font-size: 14px; color: var(--accent, var(--muted)); padding-top: 3px; display: flex; flex-direction: column; gap: 2px; font-variant-numeric: tabular-nums }
+.code .hr { color: var(--muted); font-weight: 500 }
+.code .pay { font-family: var(--display); font-size: 24px; color: var(--gold); letter-spacing: .02em }
+.course .body { min-width: 0 }
+h4 { font-family: var(--body); font-weight: 600; font-size: 20px; line-height: 1.25; margin: 0; text-wrap: balance }
+.orig { margin: 0 0 6px; font-style: italic; color: var(--muted); font-size: 15px }
+.desc { margin: 4px 0 10px; max-width: 64ch }
+dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 22px; margin: 0 }
+dl div { min-width: 0 }
+dl .wide { grid-column: 1 / -1 }
+dt { font-family: var(--label); font-size: 13px; letter-spacing: .12em; color: var(--muted) }
+dd { margin: 0; font-size: 15.5px }
+.src { font-family: var(--label); font-size: 11.5px; letter-spacing: .12em; color: var(--gold); border: 1px solid var(--gold); padding: 0 5px; margin-left: 6px; white-space: nowrap; vertical-align: 1px }
+.members { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 12px }
+.members .lbl { font-family: var(--label); font-size: 13px; letter-spacing: .12em; color: var(--muted); margin-right: 4px }
+.who { display: inline-flex; align-items: baseline; gap: 6px; padding: 3px 10px 3px 8px; border: 1px solid var(--rule); background: color-mix(in srgb, var(--accent) 7%, transparent); font-size: 15px; line-height: 1.3 }
+.who i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); align-self: center; flex: none }
+.who small { font-family: var(--label); font-size: 12.5px; letter-spacing: .06em; color: var(--muted) }
+.who.sug { border-style: dashed; background: transparent }
+.college { margin-top: 30px }
+.col-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding-bottom: 8px; border-bottom: 2px solid var(--accent) }
+.col-head h3 { font-family: var(--display); font-size: 20px; margin: 0; letter-spacing: .05em; color: var(--accent) }
+.col-sub { font-style: italic; color: var(--muted) }
+.count { margin-left: auto; font-family: var(--label); font-weight: 700; color: var(--muted); font-size: 15px }
+.swatch { width: 22px; height: 14px; align-self: center; background: linear-gradient(90deg, var(--accent) 50%, var(--accent2) 50%) }
+.c-gen { --accent: var(--gen); --accent2: var(--gold) }
+.c-lor { --accent: var(--lor); --accent2: var(--sil2) }
+.c-pri { --accent: var(--pri); --accent2: var(--pri2) }
+.c-qua { --accent: var(--qua); --accent2: var(--qua2) }
+.c-sil { --accent: var(--sil); --accent2: var(--sil2) }
+.c-wit { --accent: var(--wit); --accent2: var(--wit2) }
+.c-inv { --accent: var(--inv); --accent2: var(--gold) }
+.fair { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px }
+.fair li { border-top: 1px solid var(--rule); padding-top: 8px; font-size: 15.5px }
+.minis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; margin-top: 8px }
+.mini { padding: 14px 0; border-bottom: 1px solid var(--rule); break-inside: avoid; --accent: var(--gen) }
+.mini h4 { font-size: 18px }
+.mini .spon { margin: 2px 0 0; font-family: var(--label); font-size: 14px; letter-spacing: .05em; color: var(--gen) }
+.mini .spon span { color: var(--muted) }
+.mini .desc { margin: 4px 0 4px; font-size: 15.5px }
+.mini .sk { margin: 0; font-size: 14.5px; color: var(--muted) }
+.mini .sk b { font-family: var(--label); letter-spacing: .08em; font-weight: 700 }
+.mini .members { margin-top: 8px }
+.mini.secret { --accent: var(--sil) }
+.mini.secret .spon { color: var(--ink) }
+.secretbox { margin-top: 26px; border: 1px dashed var(--muted); padding: 6px 20px 4px }
+.secretbox h3 { font-family: var(--display); font-size: 18px; letter-spacing: .05em; margin: 12px 0 0 }
+.secretbox p.section-lead { margin-bottom: 0 }
+.secretbox .mini:last-child, .minis .mini:nth-last-child(-n+2) { border-bottom: 0 }
+.notes { margin: 0; padding-left: 20px }
+.notes li + li { margin-top: 6px }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 15px; color: var(--muted); margin: 0 0 6px }
+footer { margin-top: 44px; padding-top: 16px; border-top: 3px double var(--gold); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 15px }
+.sig { font-family: var(--display); color: var(--ink) }
+@media (max-width: 640px) {
+  .paytable td.n { white-space: normal }
+  .paytable { font-size: 14.5px }
+  .crest { grid-template-columns: 1fr; justify-items: start }
+  .course { grid-template-columns: 1fr; gap: 4px }
+  .code { flex-direction: row; gap: 10px }
+  dl, .fair, .minis { grid-template-columns: 1fr }
+  .minis .mini:nth-last-child(2) { border-bottom: 1px solid var(--rule) }
+}
+@media print {
+  body { background: #fff; padding: 0 }
+  .sheet { border: 0; max-width: none; padding: 0 }
+  .course, .mini, .required, .fair li { break-inside: avoid }
+  .col-head, h2 { break-after: avoid }
+}
+
+.lbl.mh { font-family: var(--label); font-size: 13px; letter-spacing: .12em; color: var(--muted); margin: 12px 0 4px }
+.mlist { display: grid; gap: 3px; font-size: 15px; line-height: 1.45 }
+.yrow { display: grid; grid-template-columns: 52px 1fr; gap: 10px; align-items: baseline }
+.ylbl { font-family: var(--label); font-weight: 700; font-size: 13px; letter-spacing: .08em; color: var(--muted) }
+.ynames { display: flex; flex-wrap: wrap; gap: 2px 14px; min-width: 0 }
+.m { display: inline-flex; align-items: baseline; gap: 5px; white-space: nowrap }
+.m i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); align-self: center; flex: none }
+.m small { font-family: var(--label); font-size: 12px; color: var(--muted); letter-spacing: .04em }
+.m.lead { outline: 1.5px solid var(--gold); outline-offset: 1px; padding: 0 4px }
+.mempty { margin: 0; font-size: 15px; color: var(--muted); font-style: italic }
+.none { color: var(--muted); font-style: italic; font-size: 15px }
+.teams { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 10px }
+.team { border-top: 3px solid var(--accent); padding: 12px 0 6px; break-inside: avoid; min-width: 0 }
+.team header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px }
+.team h4 { font-family: var(--display); color: var(--accent); font-size: 19px; letter-spacing: .04em }
+.team .when { font-family: var(--label); font-size: 13.5px; color: var(--muted); letter-spacing: .05em }
+.team .members { margin-top: 8px }
+.team dl { margin-top: 6px }
+.psub { font-family: var(--display); font-size: 17px; letter-spacing: .05em; margin: 22px 0 6px }
+.parties { display: grid; gap: 0 }
+.party { display: grid; grid-template-columns: 72px 1fr; gap: 18px; padding: 16px 0; border-bottom: 1px solid var(--rule); break-inside: avoid }
+.party .lvl { display: flex; flex-direction: column; align-items: center; justify-content: center; border: 2px solid var(--muted); height: 72px; font-family: var(--label); font-size: 12px; letter-spacing: .12em; color: var(--muted) }
+.party.vet .lvl { border-color: var(--gold); color: var(--gold); background: var(--gold-soft) }
+.party .lvl .n { font-family: var(--display); font-size: 30px; line-height: 1; color: var(--ink) }
+.pbody { min-width: 0 }
+.pmeta { margin: 2px 0 0; font-family: var(--label); font-size: 14px; letter-spacing: .05em; color: var(--muted) }
+.tw { overflow-x: auto }
+.ptable { border-collapse: collapse; font-size: 15px; margin-top: 4px }
+.ptable th { font-family: var(--label); font-size: 12.5px; letter-spacing: .1em; color: var(--muted); text-align: left; padding: 2px 16px 4px 0; font-weight: 700 }
+.ptable td { padding: 3px 16px 3px 0; vertical-align: middle }
+.loose { margin-top: 14px }
+@media (max-width: 640px) {
+  .teams { grid-template-columns: 1fr }
+  .party { grid-template-columns: 1fr; gap: 6px }
+  .party .lvl { flex-direction: row; gap: 8px; height: auto; width: max-content; padding: 2px 10px }
+  .party .lvl .n { font-size: 22px }
+  .yrow { grid-template-columns: 1fr; gap: 0 }
+  .m { white-space: normal }
+}
+@media print { .team, .party { break-inside: avoid } }
+.party .lvl{height:auto;align-self:start;padding:8px 4px;text-align:center;font-size:11px}
+</style></head><body>
+<main class="sheet">
+  <header class="crest">
+    <svg viewBox="0 0 100 110" role="img" aria-label="Escudo de Strixhaven">
+      <path d="M50 4 L92 18 V54 C92 80 72 98 50 106 C28 98 8 80 8 54 V18 Z" fill="var(--navy)" stroke="var(--gold)" stroke-width="3"/>
+      <path d="M50 22 C38 22 30 32 30 44 C30 58 40 66 50 76 C60 66 70 58 70 44 C70 32 62 22 50 22 Z" fill="none" stroke="var(--gold)" stroke-width="2.5"/>
+      <circle cx="42" cy="44" r="6" fill="var(--gold)"/><circle cx="58" cy="44" r="6" fill="var(--gold)"/>
+      <circle cx="42" cy="44" r="2.4" fill="var(--navy)"/><circle cx="58" cy="44" r="2.4" fill="var(--navy)"/>
+      <path d="M47 52 L50 58 L53 52 Z" fill="var(--gold)"/>
+      <path d="M30 30 L22 18 M70 30 L78 18" stroke="var(--gold)" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M24 86 Q50 74 76 86" fill="none" stroke="var(--gold)" stroke-width="2"/>
+    </svg>
+    <div>
+      <p class="eyebrow">Universidad de Strixhaven · Oficina de Vida Estudiantil</p>
+      <h1>Guía de Clubes y Trabajos</h1>
+      <p class="subtitle">Folleto para los alumnos nuevos · Semana de Bienvenida · Primer semestre, 4565-4566 AR</p>
+    </div>
+  </header>
+  <ul class="meta">
+    <li><b>41</b> clubes abiertos</li>
+    <li><b>10</b> lugares de trabajo</li>
+    <li>Paga: <b>5 po</b> por decena</li>
+    <li>Inscripción: <b>Semana de Bienvenida</b></li>
+  </ul>
+  <div class="notice">
+    <p><b>Cómo funciona</b></p>
+    <ul>
+      <li>Cada alumno puede estar en <b>hasta 3 clubes</b> y tener <b>1 trabajo</b>. Nunca en dos trabajos.</li>
+      <li>Las inscripciones se hacen <b>al empezar el curso</b>, en la Semana de Bienvenida. Puedes dejar un club cuando quieras, pero pierdes lo que te da en ese momento.</li>
+      <li><b>Cada club te da un dado de estudiante</b> (d4) para sumar a una prueba con una de las habilidades del club. Puedes tirarlo después del d20, antes de saber el resultado, y se recupera tras un descanso largo.</li>
+      <li>En cada club y cada trabajo <b>conocerás a alguien</b>: ganas un punto de relación (bueno o malo, tú eliges) con un compañero de ese club o trabajo.</li>
+      <li>Quien suspende un examen y tiene que ir a tutorías <b>pierde sus clubes y su trabajo</b> hasta que apruebe un examen.</li>
+    </ul>
+  </div>
+  <div class="notice">
+    <p><b>Cuándo se reúnen los clubes</b></p>
+    <ul>
+      <li><b>Lunes, martes, arcanes, astres y miércoles (días 1 a 5, de clase):</b> reuniones cortas a las 18:00 de los clubes que no necesitan mucho espacio, como debate, oratoria, idiomas, poesía o el periódico.</li>
+      <li><b>Jueves, viernes y dracones (días 6 a 8, sin clase):</b> entrenamientos largos, talleres y laboratorios, entre ratos de estudio y entregas.</li>
+      <li><b>Sábado y domingo (días 9 y 10, libres):</b> partidos, torneos, conciertos, funciones, fiestas y salidas de los grupos de aventureros.</li>
+      <li><b>Ajedrez Dragón:</b> la noche del dracones, víspera de los días libres, los mayores juegan en la Taberna Bow's End hasta la madrugada.</li>
+    </ul>
+  </div>
+
+  <h2>La feria de clubes</h2>
+  <p class="section-lead">Durante la orientación en la Biblioplex, los clubes buscan alumnos nuevos. Casi todos tienen mesa en el Centro de Actividades de Alumnos; algunos te esperan en otro sitio.</p>
+  <table class="paytable fairt"><thead><tr><th>Club</th><th>Dónde encontrarlo</th></tr></thead><tbody><tr><td>Club de Horticultura Fantástica</td><td>Jardín de Libros</td></tr><tr><td>Distinguida Sociedad de Bellas Artes</td><td>Galería de Arte de Alumnos</td></tr><tr><td>Gremio Dramático de los Comediantes</td><td>Anfiteatro de la Biblioplex</td></tr><tr><td>Gremio de Rol en Vivo</td><td>Zona de estudio oeste de la Biblioplex</td></tr><tr><td>Animadores de la Torre de Magos</td><td>Centro de Actividades de Alumnos</td></tr><tr><td>Asociación de la Banda de Espectáculos</td><td>Centro de Actividades de Alumnos</td></tr><tr><td>Club Intramuros de Danza Acuática</td><td>Centro de Actividades de Alumnos</td></tr><tr><td>Club Intramuros de Gimnasia</td><td>Centro de Actividades de Alumnos</td></tr><tr><td>Club Intramuros de Silkball</td><td>Centro de Actividades de Alumnos</td></tr><tr><td>Club de Ajedrez Dragón</td><td>Centro de Actividades de Alumnos</td></tr><tr><td>Futuros Emprendedores de Strixhaven</td><td>Centro de Actividades de Alumnos</td></tr><tr><td>Magos Estudiantes de la Fe</td><td>Centro de Actividades de Alumnos</td></tr><tr><td>Sociedad Histórica de la Guardia Dragón</td><td>Centro de Actividades de Alumnos</td></tr><tr><td>Sociedad de Lenguas Muertas</td><td>Centro de Actividades de Alumnos</td></tr><tr><td>Sociedad de Levantadores de Hierro</td><td>Centro de Actividades de Alumnos</td></tr><tr><td>Strixhaven Star</td><td>Centro de Actividades de Alumnos</td></tr></tbody></table>
+
+  <h2>Clubes oficiales</h2>
+  <p class="section-lead">Los clubes con más historia del campus. De cada uno se indica quién lo preside y quién lleva la vicepresidencia: son a quienes hay que buscar para apuntarse.</p>
+  <section class="college c-pri">
+  <header class="col-head"><span class="swatch" aria-hidden="true"></span><h3>Arte y escena</h3><span class="col-sub">Música, teatro, bellas artes y danza</span><span class="count">4</span></header>
+  <div class="list"><article class="course">
+  <div class="code"><span>JUE · VIE · DOM</span><span class="hr">15:00</span></div>
+  <div class="body">
+    <h4>Gremio Dramático de los Comediantes</h4>
+    <p class="desc">Montan obras con mucha tramoya, versiones nuevas de clásicos y números de magia y música.</p>
+    <dl>
+      <div><dt>Reunión</dt><dd>Jueves y viernes · 15:00–18:00 · funciones el domingo</dd></div>
+      <div><dt>Lugar</dt><dd>Rose Stage, campus de Silverquill; si está ocupado, Anfiteatro de la Biblioplex</dd></div>
+      <div><dt>Profesor encargado</dt><dd>Dramitia, Reina del Escenario · directora de Artes Escénicas</dd></div>
+      <div><dt>Habilidades del club</dt><dd>Arcanos, Engaño</dd></div>
+      <div class="wide"><dt>Evento del año</dt><dd>Una obra por estación, con una función al aire libre en el Rose Stage.</dd></div>
+    </dl>
+    <div class="members"><span class="lbl">Presidencia</span><span class="who c-qua"><i aria-hidden="true"></i>Thistle Glen Elendra <small>Quandrix · 3.º</small></span></div><div class="members"><span class="lbl">Vicepresidencia</span><span class="who c-qua"><i aria-hidden="true"></i>Clover Trébol <small>Quandrix · 3.º</small></span></div>
+  </div>
+</article><article class="course">
+  <div class="code"><span>VIE · SÁB · DOM</span><span class="hr">15:00</span></div>
+  <div class="body">
+    <h4>Asociación de la Banda de Espectáculos</h4>
+    <p class="desc">Zanfonas, gaitas, flautas y tambores. Ensayan entre semana y dan conciertos muy animados.</p>
+    <dl>
+      <div><dt>Reunión</dt><dd>Viernes · 15:00–18:00 · conciertos los sábados y domingos</dd></div>
+      <div><dt>Lugar</dt><dd>Explanada de Opus Walk, campus de Prismari</dd></div>
+      <div><dt>Profesor encargado</dt><dd>Zaffai, Director del Trueno · profesor de la Expresión (Prismari)</dd></div>
+      <div><dt>Habilidades del club</dt><dd>Interpretación, Juego de Manos</dd></div>
+      <div class="wide"><dt>Evento del año</dt><dd>De uno a tres conciertos al año; tocan en los bailes de Zoei y en los partidos grandes.</dd></div>
+    </dl>
+    <div class="members"><span class="lbl">Presidencia</span><span class="who c-lor"><i aria-hidden="true"></i>Dagnal Brawnanvil <small>Lorehold · 3.º</small></span></div><div class="members"><span class="lbl">Vicepresidencia</span><span class="who c-qua"><i aria-hidden="true"></i>Rakk Ardiente <small>Quandrix · 2.º</small></span></div>
+  </div>
+</article><article class="course">
+  <div class="code"><span>JUE</span><span class="hr">15:00</span></div>
+  <div class="body">
+    <h4>Distinguida Sociedad de Bellas Artes</h4>
+    <p class="desc">Pintores, escultores, grabadores y mosaiquistas que crean y comentan las últimas técnicas.</p>
+    <dl>
+      <div><dt>Reunión</dt><dd>Jueves · 15:00–18:00</dd></div>
+      <div><dt>Lugar</dt><dd>Galería de Arte de Alumnos, Biblioplex</dd></div>
+      <div><dt>Profesor encargado</dt><dd>Ignaria «Iggy» Kahafi · profesora de la Expresión (Prismari)</dd></div>
+      <div><dt>Habilidades del club</dt><dd>Interpretación o Juego de Manos</dd></div>
+      <div class="wide"><dt>Evento del año</dt><dd>Cada estación, cada miembro presenta una obra a crítica de los demás.</dd></div>
+    </dl>
+    <div class="members"><span class="lbl">Presidencia</span><span class="who c-pri"><i aria-hidden="true"></i>Marisol Quenby <small>Prismari · 3.º</small></span></div><div class="members"><span class="lbl">Vicepresidencia</span><span class="who c-pri"><i aria-hidden="true"></i>Glimmergel Burbujas <small>Prismari · 3.º</small></span></div>
+  </div>
+</article><article class="course">
+  <div class="code"><span>VIE · DOM</span><span class="hr">10:00</span></div>
+  <div class="body">
+    <h4>Club Intramuros de Danza Acuática</h4>
+    <p class="desc">Nadadores que coreografían bailes en el agua con las canciones de moda.</p>
+    <dl>
+      <div><dt>Reunión</dt><dd>Viernes · 10:00–12:00 · espectáculos el domingo</dd></div>
+      <div><dt>Lugar</dt><dd>Estanque de los Fractales, campus de Quandrix</dd></div>
+      <div><dt>Profesor encargado</dt><dd>Adrix y Nev, Gemelos Lanzadores · profesores de Quandrix</dd></div>
+      <div><dt>Habilidades del club</dt><dd>Atletismo, Interpretación</dd></div>
+      <div class="wide"><dt>Evento del año</dt><dd>Espectáculo público a final de curso.</dd></div>
+    </dl>
+    <div class="members"><span class="lbl">Presidencia</span><span class="who c-pri"><i aria-hidden="true"></i>Aurora Dawnward <small>Prismari · 3.º</small></span></div><div class="members"><span class="lbl">Vicepresidencia</span><span class="who c-pri"><i aria-hidden="true"></i>Matías Ellery <small>Prismari · 3.º</small></span></div>
+  </div>
+</article></div>
+</section>
+<section class="college c-lor">
+  <header class="col-head"><span class="swatch" aria-hidden="true"></span><h3>Deporte</h3><span class="col-sub">Silkball, gimnasia, pesas y animación</span><span class="count">4</span></header>
+  <div class="list"><article class="course">
+  <div class="code"><span>JUE · DRA · SÁB</span><span class="hr">15:00</span></div>
+  <div class="body">
+    <h4>Club Intramuros de Silkball</h4>
+    <p class="desc">Un deporte duro que se juega en campos embarrados con pelotas de seda de araña.</p>
+    <dl>
+      <div><dt>Reunión</dt><dd>Jueves y dracones · 15:00–17:30 · partidos el sábado por la mañana</dd></div>
+      <div><dt>Lugar</dt><dd>Campos Intramuros</dd></div>
+      <div><dt>Profesor encargado</dt><dd>Shtomp · gerente del Estadio y de los Campos Intramuros</dd></div>
+      <div><dt>Habilidades del club</dt><dd>Atletismo, Intimidación</dd></div>
+      <div class="wide"><dt>Evento del año</dt><dd>Liga interna con partido cada sábado.</dd></div>
+    </dl>
+    <div class="members"><span class="lbl">Presidencia</span><span class="who c-lor"><i aria-hidden="true"></i>Javenesh Stoutclaw <small>Lorehold · 2.º</small></span></div><div class="members"><span class="lbl">Vicepresidencia</span><span class="who c-wit"><i aria-hidden="true"></i>Melwythorne <small>Witherbloom · 1.º</small></span></div>
+  </div>
+</article><article class="course">
+  <div class="code"><span>JUE · VIE · DOM</span><span class="hr">10:00</span></div>
+  <div class="body">
+    <h4>Club Intramuros de Gimnasia</h4>
+    <p class="desc">Gimnastas que pulen ejercicios de suelo espectaculares y compiten entre sí.</p>
+    <dl>
+      <div><dt>Reunión</dt><dd>Jueves y viernes · 10:00–12:00 · competiciones el domingo</dd></div>
+      <div><dt>Lugar</dt><dd>Gimnasio de Prismari</dd></div>
+      <div><dt>Profesor encargado</dt><dd>Zeph · profesor de la Perfección (Prismari)</dd></div>
+      <div><dt>Habilidades del club</dt><dd>Acrobacias, Interpretación</dd></div>
+      <div class="wide"><dt>Evento del año</dt><dd>Competición de suelo una vez por estación.</dd></div>
+    </dl>
+    <div class="members"><span class="lbl">Presidencia</span><span class="who c-sil"><i aria-hidden="true"></i>Bianca Ibarra <small>Silverquill · 3.º</small></span></div><div class="members"><span class="lbl">Vicepresidencia</span><span class="who c-lor"><i aria-hidden="true"></i>Maia Ibarra <small>Lorehold · 3.º</small></span></div>
+  </div>
+</article><article class="course">
+  <div class="code"><span>JUE · VIE · DRA</span><span class="hr">9:00</span></div>
+  <div class="body">
+    <h4>Sociedad de Levantadores de Hierro</h4>
+    <p class="desc">Culturistas que se ayudan a ganar músculo y amistades aún más fuertes.</p>
+    <dl>
+      <div><dt>Reunión</dt><dd>Jueves, viernes y dracones · 9:00–10:30</dd></div>
+      <div><dt>Lugar</dt><dd>Sala de pesas bajo las gradas del Estadio</dd></div>
+      <div><dt>Profesor encargado</dt><dd>Rock «Earsplitter» · profesor de la Expresión (Prismari)</dd></div>
+      <div><dt>Habilidades del club</dt><dd>Atletismo, Medicina</dd></div>
+      <div class="wide"><dt>Evento del año</dt><dd>Gran competición anual con premios en metálico.</dd></div>
+    </dl>
+    <div class="members"><span class="lbl">Presidencia</span><span class="who c-qua"><i aria-hidden="true"></i>Vaeril Galanodel <small>Quandrix · 3.º</small></span></div><div class="members"><span class="lbl">Vicepresidencia</span><span class="who c-wit"><i aria-hidden="true"></i>Eldeth Brawnanvil <small>Witherbloom · 3.º</small></span></div>
+  </div>
+</article><article class="course">
+  <div class="code"><span>VIE · SÁB · DOM</span><span class="hr">15:00</span></div>
+  <div class="body">
+    <h4>Animadores de la Torre de Magos</h4>
+    <p class="desc">Gritos coordinados, uniformes y espíritu de escuela para animar a los equipos oficiales de Mage Tower.</p>
+    <dl>
+      <div><dt>Reunión</dt><dd>Viernes · 15:00–17:00 · todos los partidos de Mage Tower (sábado y domingo)</dd></div>
+      <div><dt>Lugar</dt><dd>Estadio de Strixhaven</dd></div>
+      <div><dt>Profesor encargado</dt><dd>Arkin Minexes · instructor de la Expresión (Prismari)</dd></div>
+      <div><dt>Habilidades del club</dt><dd>Percepción, Persuasión</dd></div>
+      <div class="wide"><dt>Evento del año</dt><dd>Animan cada partido; el gran día es la Batalla de Strixhaven.</dd></div>
+    </dl>
+    <div class="members"><span class="lbl">Presidencia</span><span class="who c-wit"><i aria-hidden="true"></i>Pieza de Mournland <small>Witherbloom · 3.º</small></span></div><div class="members"><span class="lbl">Vicepresidencia</span><span class="who c-lor"><i aria-hidden="true"></i>Estía Solsticio <small>Lorehold · 2.º</small></span></div>
+  </div>
+</article></div>
+</section>
+<section class="college c-qua">
+  <header class="col-head"><span class="swatch" aria-hidden="true"></span><h3>Saber y juegos</h3><span class="col-sub">Historia, idiomas, ajedrez y rol</span><span class="count">4</span></header>
+  <div class="list"><article class="course">
+  <div class="code"><span>MAR</span><span class="hr">18:00</span></div>
+  <div class="body">
+    <h4>Sociedad de Lenguas Muertas</h4>
+    <p class="desc">Aprenden solos lenguas antiguas y casi extintas con los tomos de la Biblioplex y traducen sus obras favoritas.</p>
+    <dl>
+      <div><dt>Reunión</dt><dd>Martes · 18:00–19:30</dd></div>
+      <div><dt>Lugar</dt><dd>Sala de Lectura Oeste, Biblioplex</dd></div>
+      <div><dt>Profesor encargado</dt><dd>Xyla Langnig · profesora del Orden (Lorehold)</dd></div>
+      <div><dt>Habilidades del club</dt><dd>Atletismo, Historia</dd></div>
+      <div class="wide"><dt>Evento del año</dt><dd>Presentación de traducciones al final del curso.</dd></div>
+    </dl>
+    <div class="members"><span class="lbl">Presidencia</span><span class="who c-lor"><i aria-hidden="true"></i>Dak Shra&#x27;kt <small>Lorehold · 3.º</small></span></div><div class="members"><span class="lbl">Vicepresidencia</span><span class="who c-sil"><i aria-hidden="true"></i>Driope Pezuñaligera <small>Silverquill · 3.º</small></span></div>
+  </div>
+</article><article class="course">
+  <div class="code"><span>LUN</span><span class="hr">18:00</span></div>
+  <div class="body">
+    <h4>Sociedad Histórica de la Guardia Dragón</h4>
+    <p class="desc">Historiadores de todas las épocas que se reúnen a debatir e investigar sus temas favoritos.</p>
+    <dl>
+      <div><dt>Reunión</dt><dd>Lunes · 18:00–19:30, con té y pastas</dd></div>
+      <div><dt>Lugar</dt><dd>Archivo de Lorehold</dd></div>
+      <div><dt>Profesor encargado</dt><dd>Riri Brighteye · profesora del Orden (Lorehold)</dd></div>
+      <div><dt>Habilidades del club</dt><dd>Arcanos, Historia</dd></div>
+      <div class="wide"><dt>Evento del año</dt><dd>Una conferencia extra de Riri cada estación, que aquí sí esperan con ganas.</dd></div>
+    </dl>
+    <div class="members"><span class="lbl">Presidencia</span><span class="who c-lor"><i aria-hidden="true"></i>Amara Duskhollow <small>Lorehold · 3.º</small></span></div><div class="members"><span class="lbl">Vicepresidencia</span><span class="who c-lor"><i aria-hidden="true"></i>Bhedum «Rampart» Sooviij <small>Lorehold · 1.º</small></span></div>
+  </div>
+</article><article class="course">
+  <div class="code"><span>AST · DRA</span><span class="hr">18:00</span></div>
+  <div class="body">
+    <h4>Club de Ajedrez Dragón</h4>
+    <p class="desc">Expertos en ajedrez dragón que analizan estrategias, compiten y prueban variantes caseras de las reglas. Renald no ha perdido nunca.</p>
+    <dl>
+      <div><dt>Reunión</dt><dd>Astres 18:00–19:30 · noche del dracones desde las 21:00 hasta la madrugada</dd></div>
+      <div><dt>Lugar</dt><dd>Centro de Actividades de Alumnos, Biblioplex; la noche del dracones, en la Taberna Bow&#x27;s End</dd></div>
+      <div><dt>Profesor encargado</dt><dd>Renald Rothton · profesor de Quandrix</dd></div>
+      <div><dt>Habilidades del club</dt><dd>Engaño, Investigación</dd></div>
+      <div class="wide"><dt>Evento del año</dt><dd>Torneo de primavera. Los de 2.º y 3.º juegan además partidas la noche del dracones, víspera de los días libres, en la Taberna Bow&#x27;s End, hasta la madrugada.</dd></div>
+    </dl>
+    <div class="members"><span class="lbl">Presidencia</span><span class="who c-sil"><i aria-hidden="true"></i>Víctor Oakes <small>Silverquill · 3.º</small></span></div><div class="members"><span class="lbl">Vicepresidencia</span><span class="who c-lor"><i aria-hidden="true"></i>Dalia Jessup <small>Lorehold · 3.º</small></span></div>
+  </div>
+</article><article class="course">
+  <div class="code"><span>MIÉ · DOM</span><span class="hr">18:00</span></div>
+  <div class="body">
+    <h4>Gremio de Rol en Vivo</h4>
+    <p class="desc">Mezclan estrategia y teatro, a menudo con mascotas, para representar historias fantásticas con reglas propias.</p>
+    <dl>
+      <div><dt>Reunión</dt><dd>Miércoles 18:00–19:30 · partidas en el Commons el domingo</dd></div>
+      <div><dt>Lugar</dt><dd>Archway Commons y la zona de estudio oeste de la Biblioplex</dd></div>
+      <div><dt>Profesor encargado</dt><dd>Rixy · profesora de la Teoría (Quandrix); se disfraza en cada partida</dd></div>
+      <div><dt>Habilidades del club</dt><dd>Trato con Animales, Interpretación</dd></div>
+      <div class="wide"><dt>Evento del año</dt><dd>Partidas abiertas en el Commons para cualquiera que se apunte, como «Contempladores contra Behires».</dd></div>
+    </dl>
+    <div class="members"><span class="lbl">Presidencia</span><span class="who c-pri"><i aria-hidden="true"></i>Skamos Penumbra <small>Prismari · 3.º</small></span></div><div class="members"><span class="lbl">Vicepresidencia</span><span class="who c-lor"><i aria-hidden="true"></i>Bryseis Canción <small>Lorehold · 3.º</small></span></div>
+  </div>
+</article></div>
+</section>
+<section class="college c-sil">
+  <header class="col-head"><span class="swatch" aria-hidden="true"></span><h3>Fe, prensa y negocio</h3><span class="col-sub">Periódico, emprendedores, horticultura y fe</span><span class="count">4</span></header>
+  <div class="list"><article class="course">
+  <div class="code"><span>AST · DRA</span><span class="hr">18:00</span></div>
+  <div class="body">
+    <h4>Strixhaven Star</h4>
+    <p class="desc">Buscadores de la verdad y escritores que cuentan las noticias del campus, entrevistan a gente importante y sacan el periódico mensual.</p>
+    <dl>
+      <div><dt>Reunión</dt><dd>Astres 18:00–19:30 · cierre de edición el último dracones del mes</dd></div>
+      <div><dt>Lugar</dt><dd>Redacción en Effigy Row, campus de Silverquill</dd></div>
+      <div><dt>Profesor encargado</dt><dd>Breena, la Demagoga · profesora de la Sombra (Silverquill), editora</dd></div>
+      <div><dt>Habilidades del club</dt><dd>Investigación, Perspicacia</dd></div>
+      <div class="wide"><dt>Evento del año</dt><dd>Un número al mes, repartido por todo el campus.</dd></div>
+    </dl>
+    <div class="members"><span class="lbl">Presidencia</span><span class="who c-sil"><i aria-hidden="true"></i>Lucan Lightbringer <small>Silverquill · 3.º</small></span></div><div class="members"><span class="lbl">Vicepresidencia</span><span class="who c-wit"><i aria-hidden="true"></i>Baggi Grojsh <small>Witherbloom · 3.º</small></span></div>
+  </div>
+</article><article class="course">
+  <div class="code"><span>LUN</span><span class="hr">18:00</span></div>
+  <div class="body">
+    <h4>Futuros Emprendedores de Strixhaven</h4>
+    <p class="desc">Discuten teorías de negocio y montan pequeñas empresas que venden a otros alumnos. Lo que ganan paga las actividades del club.</p>
+    <dl>
+      <div><dt>Reunión</dt><dd>Lunes · 18:00–19:30</dd></div>
+      <div><dt>Lugar</dt><dd>Trastienda del Café Firejolt</dd></div>
+      <div><dt>Profesor encargado</dt><dd>Marrick Deepfinder · profesor del Caos (Lorehold)</dd></div>
+      <div><dt>Habilidades del club</dt><dd>Perspicacia, Persuasión</dd></div>
+      <div class="wide"><dt>Evento del año</dt><dd>Puesto de venta en la Batalla de Strixhaven.</dd></div>
+    </dl>
+    <div class="members"><span class="lbl">Presidencia</span><span class="who c-sil"><i aria-hidden="true"></i>Kelvex Qelvar <small>Silverquill · 3.º</small></span></div><div class="members"><span class="lbl">Vicepresidencia</span><span class="who c-qua"><i aria-hidden="true"></i>Livia Ellery <small>Quandrix · 3.º</small></span></div>
+  </div>
+</article><article class="course">
+  <div class="code"><span>VIE · SÁB</span><span class="hr">9:00</span></div>
+  <div class="body">
+    <h4>Club de Horticultura Fantástica</h4>
+    <p class="desc">Mezclan magia y jardinería para crear variedades nuevas de plantas, muchas cultivadas en el campus.</p>
+    <dl>
+      <div><dt>Reunión</dt><dd>Viernes · 9:00–12:00 · excursiones por portal el sábado</dd></div>
+      <div><dt>Lugar</dt><dd>Jardín de Libros, Biblioplex, y una parcela en Sedgemoor</dd></div>
+      <div><dt>Profesor encargado</dt><dd>Verooja · profesor del Crecimiento (Witherbloom)</dd></div>
+      <div><dt>Habilidades del club</dt><dd>Naturaleza, Supervivencia</dd></div>
+      <div class="wide"><dt>Evento del año</dt><dd>Excursiones por portal a otras regiones de Arcavios.</dd></div>
+    </dl>
+    <div class="members"><span class="lbl">Presidencia</span><span class="who c-wit"><i aria-hidden="true"></i>Urzmaktok Grojsh <small>Witherbloom · 2.º</small></span></div><div class="members"><span class="lbl">Vicepresidencia</span><span class="who c-wit"><i aria-hidden="true"></i>Dina <small>Witherbloom · 1.º</small></span></div>
+  </div>
+</article><article class="course">
+  <div class="code"><span>MIÉ</span><span class="hr">18:00</span></div>
+  <div class="body">
+    <h4>Magos Estudiantes de la Fe</h4>
+    <p class="desc">Alumnos de muchas fes que comparten oraciones y debates de teología y celebran las fiestas sagradas de los demás.</p>
+    <dl>
+      <div><dt>Reunión</dt><dd>Miércoles · 18:00–19:30</dd></div>
+      <div><dt>Lugar</dt><dd>Sala de Meditación, Biblioplex</dd></div>
+      <div><dt>Profesor encargado</dt><dd>Helioz Sunmane · profesor de la Radiancia (Silverquill)</dd></div>
+      <div><dt>Habilidades del club</dt><dd>Perspicacia, Religión</dd></div>
+      <div class="wide"><dt>Evento del año</dt><dd>Celebraciones de festividades a lo largo del año.</dd></div>
+    </dl>
+    <div class="members"><span class="lbl">Presidencia</span><span class="who c-qua"><i aria-hidden="true"></i>Ivesse Ixar <small>Quandrix · 3.º</small></span></div><div class="members"><span class="lbl">Vicepresidencia</span><span class="who c-wit"><i aria-hidden="true"></i>Rafael Montero <small>Witherbloom · 3.º</small></span></div>
+  </div>
+</article></div>
+</section>
+
+  <h2>Equipos de Mage Tower</h2>
+  <p class="section-lead">Cada colegio tiene su equipo, y estar en él cuenta como club. En un partido juegan cinco por bando. Los de Año 0 solo pueden entrar como suplentes; las pruebas se anuncian en la Semana de Bienvenida.</p>
+  <div class="teams"><article class="team c-lor">
+  <header><span class="swatch" aria-hidden="true"></span><h4>Lorehold</h4><span class="when">Jueves y dracones · 9:00–12:00, Estadio</span></header>
+  <p class="desc">Juegan lento y con muro. Vramma lleva tres años sin perder un artefacto en su mitad del campo.</p>
+  <dl>
+    <div><dt>Entrenador</dt><dd>Tervis Sharpwing · profesor de combate (Lorehold)</dd></div>
+    <div><dt>Mascota</dt><dd>un espíritu de guerrero atado a un yelmo</dd></div>
+  </dl>
+  <div class="members"><span class="lbl">Capitán</span><span class="who c-lor"><i aria-hidden="true"></i>Vramma Ivoryn <small>Lorehold · 3.º</small></span></div>
+  <div class="members"><span class="lbl">Subcapitán</span><span class="who c-lor"><i aria-hidden="true"></i>Verdeia Brotealba <small>Lorehold · 3.º</small></span></div>
+</article><article class="team c-pri">
+  <header><span class="swatch" aria-hidden="true"></span><h4>Prismari</h4><span class="when">Jueves y dracones · 15:00–18:00, Estadio</span></header>
+  <p class="desc">El equipo más espectacular y el que más faltas comete. Brakk embiste primero y pregunta después.</p>
+  <dl>
+    <div><dt>Entrenador</dt><dd>Kael Brasa · profesor de Prismari</dd></div>
+    <div><dt>Mascota</dt><dd>un elemental de fuego del tamaño de un gato</dd></div>
+  </dl>
+  <div class="members"><span class="lbl">Capitán</span><span class="who c-pri"><i aria-hidden="true"></i>Brakk Hornbreaker <small>Prismari · 3.º</small></span></div>
+  <div class="members"><span class="lbl">Subcapitán</span><span class="who c-pri"><i aria-hidden="true"></i>Silvane Ombrin <small>Prismari · 3.º</small></span></div>
+</article><article class="team c-qua">
+  <header><span class="swatch" aria-hidden="true"></span><h4>Quandrix</h4><span class="when">Viernes 9:00–12:00 y jueves 18:00–20:30, Estadio</span></header>
+  <p class="desc">Juegan con jugadas ensayadas y estadísticas. Si el partido se sale del guion, se bloquean.</p>
+  <dl>
+    <div><dt>Entrenador</dt><dd>Thessaly Nim · profesora de Quandrix (ayudante en Probabilidad Aplicada al Mage Tower)</dd></div>
+    <div><dt>Mascota</dt><dd>un fractal vivo que se divide cuando lo atrapan</dd></div>
+  </dl>
+  <div class="members"><span class="lbl">Capitán</span><span class="who c-qua"><i aria-hidden="true"></i>Lucan Dawnward <small>Quandrix · 3.º</small></span></div>
+  <div class="members"><span class="lbl">Subcapitán</span><span class="who c-qua"><i aria-hidden="true"></i>Hootan Duskwing <small>Quandrix · 2.º</small></span></div>
+</article><article class="team c-sil">
+  <header><span class="swatch" aria-hidden="true"></span><h4>Silverquill</h4><span class="when">Viernes 15:00–18:00 y dracones 18:00–20:30, Estadio</span></header>
+  <p class="desc">Ganan tanto con insultos mágicos como con jugadas. Torvald es el capitán más limpio de la liga; Thurk, el más sucio.</p>
+  <dl>
+    <div><dt>Entrenador</dt><dd>Serafine Dusklight · profesora de Silverquill (ayudante en Etiqueta del Duelo Mágico)</dd></div>
+    <div><dt>Mascota</dt><dd>un cuervo de tinta</dd></div>
+  </dl>
+  <div class="members"><span class="lbl">Capitán</span><span class="who c-sil"><i aria-hidden="true"></i>Torvald Mazewalker <small>Silverquill · 3.º</small></span></div>
+  <div class="members"><span class="lbl">Subcapitán</span><span class="who c-sil"><i aria-hidden="true"></i>Thurk Reedtooth <small>Silverquill · 3.º</small></span></div>
+</article><article class="team c-wit">
+  <header><span class="swatch" aria-hidden="true"></span><h4>Witherbloom</h4><span class="when">Viernes 18:00–20:30 y dracones al amanecer, entre la niebla, Estadio</span></header>
+  <p class="desc">Desgastan al rival: drenan vida, embarran el campo y aguantan hasta el final. Elowen no soporta perder.</p>
+  <dl>
+    <div><dt>Entrenador</dt><dd>Kojil el Domador · profesor del Crecimiento (Witherbloom)</dd></div>
+    <div><dt>Mascota</dt><dd>un sapo del pantano que escupe ácido</dd></div>
+  </dl>
+  <div class="members"><span class="lbl">Capitán</span><span class="who c-wit"><i aria-hidden="true"></i>Elowen Xiloscient <small>Witherbloom · 3.º</small></span></div>
+  <div class="members"><span class="lbl">Subcapitán</span><span class="who c-wit"><i aria-hidden="true"></i>Pim Alasdeseda <small>Witherbloom · 3.º</small></span></div>
+</article></div>
+
+  <h2>Consejo Estudiantil</h2>
+  <p class="section-lead">El órgano de gobierno del alumnado: un representante por colegio, elegido por sus compañeros.</p>
+  <div class="council-wrap"><article class="team c-sil council">
+  <p class="desc">Representa al alumnado ante el profesorado y los decanos, reparte el presupuesto de los clubes, aprueba los clubes nuevos y organiza con Zoei los grandes eventos del curso. Cada colegio tiene un voto; la presidenta desempata. Los de Año 0 no tienen representante propio: llevan sus quejas a la monitora de su residencia, que las sube al Consejo.</p>
+  <dl>
+    <div><dt>Asesora</dt><dd>Zoei · administradora de Vida Estudiantil (asesora, sin voto)</dd></div>
+    <div><dt>Reuniones</dt><dd>Día 1 de cada mes · 18:00, Sala del Consejo Estudiantil, planta baja de la Biblioplex. Sesiones extraordinarias cuando hace falta.</dd></div>
+  </dl>
+  <div class="tw"><table class="ptable"><thead><tr><th>Miembro</th><th>Cargo</th></tr></thead><tbody><tr><td><span class="who c-sil"><i aria-hidden="true"></i>Luna Everhart <small>Silverquill · 3.º</small></span></td><td>Presidenta · representante de Silverquill</td></tr><tr><td><span class="who c-lor"><i aria-hidden="true"></i>Quintorius «Quint» Kand <small>Lorehold · 1.º</small></span></td><td>Representante de Lorehold</td></tr><tr><td><span class="who c-qua"><i aria-hidden="true"></i>Leth Varo <small>Quandrix · 2.º</small></span></td><td>Representante de Quandrix</td></tr><tr><td><span class="who c-pri"><i aria-hidden="true"></i>Marisol Quenby <small>Prismari · 3.º</small></span></td><td>Representante de Prismari</td></tr><tr><td><span class="who c-wit"><i aria-hidden="true"></i>Bryony Wexley <small>Witherbloom · 3.º</small></span></td><td>Representante de Witherbloom</td></tr><tr><td><span class="who c-sil"><i aria-hidden="true"></i>Imelda Ravensworth <small>Silverquill · 3.º</small></span></td><td>Secretaria (sin voto)</td></tr></tbody></table></div>
+</article></div>
+
+  <h2>Más clubes</h2>
+  <p class="section-lead">Clubes más pequeños, cada uno patrocinado por un profesor. Muchos no tienen mesa en la feria: pregunta a quien los preside.</p>
+  <div class="minis"><article class="mini">
+  <h4>Comité de Organización de Eventos</h4>
+  <p class="spon">Zoei · administradora de Vida Estudiantil · <span>Lunes · 18:00, despacho de Vida Estudiantil</span></p>
+  <p class="desc">Organizan bailes, fiestas y concursos de talentos, y convencen a otros clubes de que colaboren. Son quienes montan la Semana de Bienvenida.</p>
+  <p class="sk"><b>Habilidades:</b> Intimidación, Interpretación, Persuasión</p>
+  <div class="members"><span class="lbl">Presidencia</span><span class="who c-sil"><i aria-hidden="true"></i>Celestine Duskhollow <small>Silverquill · 3.º</small></span></div><div class="members"><span class="lbl">Vicepresidencia</span><span class="who c-wit"><i aria-hidden="true"></i>Brindle Bramblecoat <small>Witherbloom · 3.º</small></span></div>
+</article><article class="mini">
+  <h4>Entusiastas de Artefactos Antiguos</h4>
+  <p class="spon">Osgir, el Reconstructor · profesor del Orden (Lorehold) · <span>Jueves · 15:00, taller de Osgir</span></p>
+  <p class="desc">Estudian piezas de la colección de Osgir. Él guarda sus réplicas de hallazgos nuevos para enseñarlas en el club.</p>
+  <p class="sk"><b>Habilidades:</b> Arcanos, Historia, Perspicacia</p>
+  <div class="members"><span class="lbl">Presidencia</span><span class="who c-lor"><i aria-hidden="true"></i>Boddynock Murnig <small>Lorehold · 3.º</small></span></div><div class="members"><span class="lbl">Vicepresidencia</span><span class="who c-lor"><i aria-hidden="true"></i>Brask Cinderfall <small>Lorehold · 3.º</small></span></div>
+</article><article class="mini">
+  <h4>Liga de Aventureros</h4>
+  <p class="spon">Verelda Lang · profesora del Crecimiento (Witherbloom) · <span>Arcanes 18:00, Aula 3 de la Biblioplex · salidas de los grupos los sábados y domingos</span></p>
+  <p class="desc">Aventureros novatos que estudian monstruos clásicos y trampas. Una vez al año, Verelda los lleva a una mazmorra de verdad.</p>
+  <p class="sk"><b>Habilidades:</b> Naturaleza, Percepción, Supervivencia</p>
+  <div class="members"><span class="lbl">Presidencia</span><span class="who c-qua"><i aria-hidden="true"></i>Noctua Sharpwing <small>Quandrix · 3.º</small></span></div><div class="members"><span class="lbl">Vicepresidencia</span><span class="who c-lor"><i aria-hidden="true"></i>Gorra Polvorrojo <small>Lorehold · 3.º</small></span></div>
+</article><article class="mini">
+  <h4>Club de Zoología de Arcavios</h4>
+  <p class="spon">Kojil el Domador · profesor del Crecimiento (Witherbloom) · <span>Viernes · 9:00, orillas de Sedgemoor</span></p>
+  <p class="desc">Aprenden a cuidar animales de Arcavios. Con Kojil delante, hasta los depredadores se calman.</p>
+  <p class="sk"><b>Habilidades:</b> Trato con Animales, Naturaleza, Supervivencia</p>
+  <div class="members"><span class="lbl">Presidencia</span><span class="who c-qua"><i aria-hidden="true"></i>Caleb Wren <small>Quandrix · 3.º</small></span></div><div class="members"><span class="lbl">Vicepresidencia</span><span class="who c-qua"><i aria-hidden="true"></i>Nerian Brightwood <small>Quandrix · 3.º</small></span></div>
+</article><article class="mini">
+  <h4>Patrulla del Pantano</h4>
+  <p class="spon">Willowdusk, Vidente de Esencias · profesora de Witherbloom · <span>Sábado al amanecer, Sedgemoor y la Ciénaga del Castigo</span></p>
+  <p class="desc">Acompañan a Willowdusk en sus rondas y aprenden a identificar plantas y huellas.</p>
+  <p class="sk"><b>Habilidades:</b> Naturaleza, Percepción, Supervivencia</p>
+  <div class="members"><span class="lbl">Presidencia</span><span class="who c-wit"><i aria-hidden="true"></i>Nube Viajera del Clan Sol <small>Witherbloom · 3.º</small></span></div><div class="members"><span class="lbl">Vicepresidencia</span><span class="who c-wit"><i aria-hidden="true"></i>Abril Castell <small>Witherbloom · 2.º</small></span></div>
+</article><article class="mini">
+  <h4>Club de Ingeniería Mecánica</h4>
+  <p class="spon">Losheel, Erudita Mecánica · profesora del Caos (Lorehold) · <span>Viernes · 15:00, Sala de Restauración de Lorehold</span></p>
+  <p class="desc">Estudian autómatas, casi siempre con uno de los de Losheel. A final de curso presentan uno propio.</p>
+  <p class="sk"><b>Habilidades:</b> Historia, Perspicacia, Investigación</p>
+  <div class="members"><span class="lbl">Presidencia</span><span class="who c-qua"><i aria-hidden="true"></i>Campana Plumanegra <small>Quandrix · 2.º</small></span></div><div class="members"><span class="lbl">Vicepresidencia</span><span class="who c-qua"><i aria-hidden="true"></i>Aethrin Tessane <small>Quandrix · 1.º</small></span></div>
+</article><article class="mini">
+  <h4>Asociación de Lanzadores Competitivos</h4>
+  <p class="spon">Liv Brandford · profesora de la Sombra (Silverquill) · <span>Jueves · 15:00, campo de tiro tras el Estadio · competiciones el domingo</span></p>
+  <p class="desc">Entrenan puntería mágica contra blancos lejanos y a cubierto. Competición cada estación, con premio en oro o una varita del mago de guerra.</p>
+  <p class="sk"><b>Habilidades:</b> Arcanos, ataque de conjuro, modificador de conjuro</p>
+  <div class="members"><span class="lbl">Presidencia</span><span class="who c-pri"><i aria-hidden="true"></i>Thak Tylk <small>Prismari · 3.º</small></span></div><div class="members"><span class="lbl">Vicepresidencia</span><span class="who c-pri"><i aria-hidden="true"></i>Kael Sunderwyn <small>Prismari · 2.º</small></span></div>
+</article><article class="mini">
+  <h4>Culinarios Unidos</h4>
+  <p class="spon">Gyome, Chef Maestro · chef de Witherbloom · <span>Dracones · 16:00, cocinas del comedor · cena benéfica un domingo</span></p>
+  <p class="desc">Recetas nuevas e ingredientes raros. Una vez al año, cena benéfica: el equipo perdedor friega.</p>
+  <p class="sk"><b>Habilidades:</b> Salvación de Constitución, Percepción, Supervivencia</p>
+  <div class="members"><span class="lbl">Presidencia</span><span class="who c-wit"><i aria-hidden="true"></i>Muddle Mudbutton <small>Witherbloom · 3.º</small></span></div><div class="members"><span class="lbl">Vicepresidencia</span><span class="who c-wit"><i aria-hidden="true"></i>Florian Brotealba <small>Witherbloom · 3.º</small></span></div>
+</article><article class="mini">
+  <h4>Grupo de Conjuraciones Monas</h4>
+  <p class="spon">Veyran, Voz de la Dualidad · profesora de la Perfección (Prismari) · <span>Cuando se quiera, azotea de Opus Walk</span></p>
+  <p class="desc">Veyran invoca elementales pequeños y adorables y los alumnos juegan con ellos. Sin compromiso.</p>
+  <p class="sk"><b>Habilidades:</b> Trato con Animales, Arcanos, salvación de Constitución</p>
+  <div class="members"><span class="lbl">Presidencia</span><span class="who c-qua"><i aria-hidden="true"></i>Khetu Alacielo <small>Quandrix · 3.º</small></span></div><div class="members"><span class="lbl">Vicepresidencia</span><span class="who c-wit"><i aria-hidden="true"></i>Marta Lockhart <small>Witherbloom · 3.º</small></span></div>
+</article><article class="mini">
+  <h4>Cuerpo de Formación de la Guardia Dragón</h4>
+  <p class="spon">Lianna Flametongue · instructora de la Guardia Dragón (Lorehold) · <span>Jueves y dracones · 7:00–9:00, explanada de los Fundadores</span></p>
+  <p class="desc">Entrenamiento para futuros reclutas de la Guardia Dragón. Algún fin de semana visitan a un dragón fundador.</p>
+  <p class="sk"><b>Habilidades:</b> Atletismo, ataques cuerpo a cuerpo y de conjuro</p>
+  <div class="members"><span class="lbl">Presidencia</span><span class="who c-lor"><i aria-hidden="true"></i>Huron Mazewalker <small>Lorehold · 2.º</small></span></div><div class="members"><span class="lbl">Vicepresidencia</span><span class="who c-lor"><i aria-hidden="true"></i>Juniper Orejalarga <small>Lorehold · 2.º</small></span></div>
+</article><article class="mini">
+  <h4>Sociedad de Poetas Encantadores</h4>
+  <p class="spon">Sace Solindiel · profesora de la Radiancia (Silverquill) · <span>Arcanes · 18:00, Scriptorium de Silverquill</span></p>
+  <p class="desc">Estudian y recitan poesía que hechiza al público. Recitales cada estación, muy concurridos por Silverquill.</p>
+  <p class="sk"><b>Habilidades:</b> Interpretación, Persuasión, salvación de Sabiduría</p>
+  <div class="members"><span class="lbl">Presidencia</span><span class="who c-sil"><i aria-hidden="true"></i>Orrin Ghirapur <small>Silverquill · 3.º</small></span></div><div class="members"><span class="lbl">Vicepresidencia</span><span class="who c-sil"><i aria-hidden="true"></i>Nemeia Brasa <small>Silverquill · 3.º</small></span></div>
+</article><article class="mini">
+  <h4>Entusiastas de la Entomología</h4>
+  <p class="spon">Clem Greenthumb · profesora de Quandrix · <span>Miércoles · 18:00, invernadero del Cultivarium</span></p>
+  <p class="desc">Observan insectos que Clem agranda para estudiarlos de cerca.</p>
+  <p class="sk"><b>Habilidades:</b> Trato con Animales, Perspicacia, Naturaleza</p>
+  <div class="members"><span class="lbl">Presidencia</span><span class="who c-wit"><i aria-hidden="true"></i>Fennel Brightwing <small>Witherbloom · 3.º</small></span></div><div class="members"><span class="lbl">Vicepresidencia</span><span class="who c-wit"><i aria-hidden="true"></i>Nivar Gélida <small>Witherbloom · 3.º</small></span></div>
+</article><article class="mini">
+  <h4>Futuros Arquitectos de Arcavios</h4>
+  <p class="spon">Bildra Forheim · profesora de Quandrix · <span>Martes · 18:00, Torus Hall</span></p>
+  <p class="desc">Debaten estilos de construcción y viajan algún fin de semana a ver edificios de Arcavios.</p>
+  <p class="sk"><b>Habilidades:</b> Arcanos, Perspicacia, Percepción</p>
+  <div class="members"><span class="lbl">Presidencia</span><span class="who c-pri"><i aria-hidden="true"></i>Bryseis Vela <small>Prismari · 3.º</small></span></div><div class="members"><span class="lbl">Vicepresidencia</span><span class="who c-qua"><i aria-hidden="true"></i>Evren Silverleaf <small>Quandrix · 3.º</small></span></div>
+</article><article class="mini">
+  <h4>Consorcio de Investigación Independiente</h4>
+  <p class="spon">Venoc Plaguescale · profesor de la Decadencia (Witherbloom) · <span>Sin reuniones fijas</span></p>
+  <p class="desc">Cada miembro investiga por su cuenta, con el profesor Venoc como patrocinador. No hay reuniones fijas.</p>
+  <p class="sk"><b>Habilidades:</b> Arcanos, Engaño, modificador de conjuro</p>
+  <div class="members"><span class="lbl">Presidencia</span><span class="who c-qua"><i aria-hidden="true"></i>Leth Varo <small>Quandrix · 2.º</small></span></div><div class="members"><span class="lbl">Vicepresidencia</span><span class="who c-qua"><i aria-hidden="true"></i>Amber Ungart <small>Quandrix · 2.º</small></span></div>
+</article><article class="mini">
+  <h4>Club Intramuros de Moldeado de Agua</h4>
+  <p class="spon">Ahkwa · profesora de la Perfección (Prismari) · <span>Viernes · 15:00, fuentes de Quandrix</span></p>
+  <p class="desc">Aquí no baila el alumno sino el agua. Actuación informal una vez al año.</p>
+  <p class="sk"><b>Habilidades:</b> Arcanos, Interpretación, modificador de conjuro</p>
+  <div class="members"><span class="lbl">Presidencia</span><span class="who c-pri"><i aria-hidden="true"></i>Rieta Brasa <small>Prismari · 2.º</small></span></div><div class="members"><span class="lbl">Vicepresidencia</span><span class="who c-pri"><i aria-hidden="true"></i>Bardin Loderr <small>Prismari · 2.º</small></span></div>
+</article><article class="mini">
+  <h4>Club de Culturismo</h4>
+  <p class="spon">Nils, Guardián de la Disciplina · profesor de la Radiancia (Silverquill) · <span>Jueves y dracones · 10:30–12:30, sala de pesas bajo las gradas del Estadio</span></p>
+  <p class="desc">Culturismo de exhibición: rutinas, dieta y posado. Comparten sala con los Levantadores de Hierro, que van a por la marca; aquí van a por la forma. El profesor Nils exige disciplina de cuartel.</p>
+  <p class="sk"><b>Habilidades:</b> Atletismo, Medicina, salvación de Constitución</p>
+  <div class="members"><span class="lbl">Presidencia</span><span class="who c-lor"><i aria-hidden="true"></i>Kavrun Tuskwise <small>Lorehold · 2.º</small></span></div><div class="members"><span class="lbl">Vicepresidencia</span><span class="who c-sil"><i aria-hidden="true"></i>Beatriz Kestrel <small>Silverquill · 2.º</small></span></div>
+</article><article class="mini">
+  <h4>Liga de Corredores Extraordinarios</h4>
+  <p class="spon">Jazack Quickfoot · profesor de Quandrix · <span>Jueves y viernes 8:00 en la pista del Estadio · carreras el sábado, salida en Archway Commons</span></p>
+  <p class="desc">El club de atletismo del campus: velocidad, fondo y saltos en la pista del Estadio, y rutas por el campus el sábado. Carrera anual por categorías.</p>
+  <p class="sk"><b>Habilidades:</b> Atletismo, salvación de Constitución, Medicina</p>
+  <div class="members"><span class="lbl">Presidencia</span><span class="who c-pri"><i aria-hidden="true"></i>Julián Everly <small>Prismari · 3.º</small></span></div><div class="members"><span class="lbl">Vicepresidencia</span><span class="who c-sil"><i aria-hidden="true"></i>Navril Ixar <small>Silverquill · 2.º</small></span></div>
+</article><article class="mini">
+  <h4>Orden de la Espada</h4>
+  <p class="spon">Tervis Sharpwing · profesor de combate (Lorehold) · <span>Viernes y dracones · 10:00–12:00, Sala de Esgrima de Silverquill · torneo un domingo</span></p>
+  <p class="desc">Combate con armas marciales: formas y combates de práctica. Torneo anual.</p>
+  <p class="sk"><b>Habilidades:</b> Atletismo, salvación de Destreza, ataques cuerpo a cuerpo</p>
+  <div class="members"><span class="lbl">Presidencia</span><span class="who c-lor"><i aria-hidden="true"></i>Ignan Skyward <small>Lorehold · 3.º</small></span></div><div class="members"><span class="lbl">Vicepresidencia</span><span class="who c-lor"><i aria-hidden="true"></i>Ankara Naktamun <small>Lorehold · 2.º</small></span></div>
+</article><article class="mini">
+  <h4>Asamblea de Canteros</h4>
+  <p class="spon">Hofri Ghostforge · profesor del Orden (Lorehold) · <span>Jueves · 9:00, patio de estatuas de Lorehold</span></p>
+  <p class="desc">Esculpen piedra, casi todos de Lorehold y Prismari. Exposición anual.</p>
+  <p class="sk"><b>Habilidades:</b> Historia, herramientas de albañil, Interpretación</p>
+  <div class="members"><span class="lbl">Presidencia</span><span class="who c-lor"><i aria-hidden="true"></i>Gorra Polvorrojo <small>Lorehold · 3.º</small></span></div><div class="members"><span class="lbl">Vicepresidencia</span><span class="who c-pri"><i aria-hidden="true"></i>Bastian Marlowe <small>Prismari · 3.º</small></span></div>
+</article><article class="mini">
+  <h4>Asociación de Alquimistas</h4>
+  <p class="spon">Asana Vargundil · profesora del Crecimiento (Witherbloom) · <span>Viernes · 15:00, laboratorio de Asana</span></p>
+  <p class="desc">Mezclan ingredientes y apuntan reacciones. A los mejores Asana les ofrece trabajo en su clínica.</p>
+  <p class="sk"><b>Habilidades:</b> Arcanos, Medicina, Naturaleza</p>
+  <div class="members"><span class="lbl">Presidencia</span><span class="who c-wit"><i aria-hidden="true"></i>Bryony Wexley <small>Witherbloom · 3.º</small></span></div><div class="members"><span class="lbl">Vicepresidencia</span><span class="who c-wit"><i aria-hidden="true"></i>Gideon Northcott <small>Witherbloom · 3.º</small></span></div>
+</article><article class="mini">
+  <h4>Club de Debate</h4>
+  <p class="spon">Luc Brandford · profesor de la Sombra (Silverquill) · <span>Arcanes · 18:00, Sala de Debate de Effigy Row</span></p>
+  <p class="desc">Investigan temas asignados y, al final de cada estación, debaten en público.</p>
+  <p class="sk"><b>Habilidades:</b> Intimidación, Interpretación, Persuasión</p>
+  <div class="members"><span class="lbl">Presidencia</span><span class="who c-sil"><i aria-hidden="true"></i>Selena Selesnya <small>Silverquill · 3.º</small></span></div><div class="members"><span class="lbl">Vicepresidencia</span><span class="who c-sil"><i aria-hidden="true"></i>Tobías Penrose <small>Silverquill · 3.º</small></span></div>
+</article><article class="mini">
+  <h4>Alianza Matemática</h4>
+  <p class="spon">Deekah, Teórica Fractal · profesora de Quandrix · <span>Martes · 18:00, Torus Hall</span></p>
+  <p class="desc">Ecuaciones que tardan semanas en resolverse. Concurso anual de velocidad.</p>
+  <p class="sk"><b>Habilidades:</b> Arcanos, Perspicacia, Inteligencia</p>
+  <div class="members"><span class="lbl">Presidencia</span><span class="who c-qua"><i aria-hidden="true"></i>Ysolde Brightwater <small>Quandrix · 3.º</small></span></div><div class="members"><span class="lbl">Vicepresidencia</span><span class="who c-qua"><i aria-hidden="true"></i>Wendel Kinscaer <small>Quandrix · 3.º</small></span></div>
+</article><article class="mini">
+  <h4>Club de Preguntas</h4>
+  <p class="spon">Orvlo · profesor de Estudios Generales · <span>Astres · 18:00, Aula 3 de la Biblioplex</span></p>
+  <p class="desc">Curiosidades sobre Strixhaven y las escuelas de magia. Concurso por equipos una vez al año.</p>
+  <p class="sk"><b>Habilidades:</b> Arcanos, Historia, Perspicacia</p>
+  <div class="members"><span class="lbl">Presidencia</span><span class="who c-qua"><i aria-hidden="true"></i>Sekhet Oreskos <small>Quandrix · 3.º</small></span></div><div class="members"><span class="lbl">Vicepresidencia</span><span class="who c-qua"><i aria-hidden="true"></i>Vohrin Stonemind <small>Quandrix · 3.º</small></span></div>
+</article><article class="mini">
+  <h4>Club de Oratoria</h4>
+  <p class="spon">Smart Mouth · profesor de la Radiancia (Silverquill) · <span>Lunes · 18:00, Aula de Retórica de Silverquill</span></p>
+  <p class="desc">Técnicas de discurso con el profesor kenku, que siempre tiene la palabra justa. Concurso anual.</p>
+  <p class="sk"><b>Habilidades:</b> Interpretación, Persuasión, Carisma</p>
+  <div class="members"><span class="lbl">Presidencia</span><span class="who c-sil"><i aria-hidden="true"></i>Imelda Ravensworth <small>Silverquill · 3.º</small></span></div><div class="members"><span class="lbl">Vicepresidencia</span><span class="who c-sil"><i aria-hidden="true"></i>Luna Everhart <small>Silverquill · 3.º</small></span></div>
+</article><article class="mini">
+  <h4>Club de Lucha</h4>
+  <p class="spon">Ruxa, Profesor Paciente · profesor de Quandrix · <span>Dracones · 15:00, patio de prácticas del Arithmodrome · competición un domingo</span></p>
+  <p class="desc">Llaves y escapes sin magia. Competición anual de luchador y de escapista.</p>
+  <p class="sk"><b>Habilidades:</b> Acrobacias, Atletismo, Perspicacia</p>
+  <div class="members"><span class="lbl">Presidencia</span><span class="who c-sil"><i aria-hidden="true"></i>Ithra Luzastral <small>Silverquill · 3.º</small></span></div><div class="members"><span class="lbl">Vicepresidencia</span><span class="who c-lor"><i aria-hidden="true"></i>Naivara Ilphelkiir <small>Lorehold · 3.º</small></span></div>
+</article></div>
+
+  <h2>Grupos de aventureros</h2>
+  <p class="section-lead">Los grupos registrados en la Liga de Aventureros, que patrocina la profesora Verelda Lang. Salir de aventuras con uno cuenta como estar en la Liga. Si buscas grupo, pregunta en la reunión del arcanes.</p>
+  <div class="parties"><article class="party vet">
+  <div class="lvl"><span>Veteranos</span></div>
+  <div class="pbody">
+    <h4>La Guardia del Ocaso</h4>
+    <p class="pmeta">Lorehold</p>
+    <p class="desc">Bajaron al nivel más hondo de Pillardrop y volvieron con el espíritu de un general antiguo que los sigue a todas partes y les da órdenes.</p>
+    <div class="members"><span class="lbl">Líder</span><span class="who c-lor"><i aria-hidden="true"></i>Gorra Polvorrojo <small>Lorehold · 3.º</small></span></div>
+    <div class="members"><span class="lbl">Segundo al mando</span><span class="who c-lor"><i aria-hidden="true"></i>Ignan Skyward <small>Lorehold · 3.º</small></span></div>
+  </div>
+</article><article class="party vet">
+  <div class="lvl"><span>Veteranos</span></div>
+  <div class="pbody">
+    <h4>La Tinta Roja</h4>
+    <p class="pmeta">Mixto: Silverquill, Witherbloom y Prismari</p>
+    <p class="desc">Se dice que aceptan encargos discretos de profesores y que nunca dicen de quién. Su nombre viene de la tinta roja con la que firman los contratos.</p>
+    <div class="members"><span class="lbl">Líder</span><span class="who c-sil"><i aria-hidden="true"></i>Nemeia Brasa <small>Silverquill · 3.º</small></span></div>
+    <div class="members"><span class="lbl">Segundo al mando</span><span class="who c-wit"><i aria-hidden="true"></i>Baggi Grojsh <small>Witherbloom · 3.º</small></span></div>
+  </div>
+</article><article class="party vet">
+  <div class="lvl"><span>Veteranos</span></div>
+  <div class="pbody">
+    <h4>El Teorema Errante</h4>
+    <p class="pmeta">Quandrix</p>
+    <p class="desc">El grupo de más nivel del campus. Cartografiaron una grieta fractal bajo el Arithmodrome; desde entonces Noctua a veces cuenta dos veces los mismos pasos.</p>
+    <div class="members"><span class="lbl">Líder</span><span class="who c-qua"><i aria-hidden="true"></i>Noctua Sharpwing <small>Quandrix · 3.º</small></span></div>
+    <div class="members"><span class="lbl">Segundo al mando</span><span class="who c-qua"><i aria-hidden="true"></i>Kelvar Novijen <small>Quandrix · 3.º</small></span></div>
+  </div>
+</article><article class="party">
+  <div class="lvl"><span>Nuevos</span></div>
+  <div class="pbody">
+    <h4>Chispa y Pluma</h4>
+    <p class="pmeta">Mixto: Lorehold, Quandrix, Silverquill y Prismari</p>
+    <p class="desc">Su primera misión fue bajar el sombrero de un profesor de un tejado. Desde entonces aceptan cualquier encargo por 10 po, y a veces se arrepienten.</p>
+    <div class="members"><span class="lbl">Líder</span><span class="who c-lor"><i aria-hidden="true"></i>Tuerca Delta-Once <small>Lorehold · 2.º</small></span></div>
+    <div class="members"><span class="lbl">Segundo al mando</span><span class="who c-qua"><i aria-hidden="true"></i>Garra Pelogris <small>Quandrix · 2.º</small></span></div>
+  </div>
+</article><article class="party">
+  <div class="lvl"><span>Nuevos</span></div>
+  <div class="pbody">
+    <h4>Los del Pantano</h4>
+    <p class="pmeta">Witherbloom</p>
+    <p class="desc">Apostaron a que pasaban una noche en la Ciénaga del Castigo. Willowdusk los encontró al amanecer subidos a un árbol, y aun así ganaron la apuesta.</p>
+    <div class="members"><span class="lbl">Líder</span><span class="who c-wit"><i aria-hidden="true"></i>Gorra Pezuñahierro <small>Witherbloom · 1.º</small></span></div>
+    <div class="members"><span class="lbl">Segundo al mando</span><span class="who c-wit"><i aria-hidden="true"></i>Tamsen Silverleaf <small>Witherbloom · 1.º</small></span></div>
+  </div>
+</article><article class="party">
+  <div class="lvl"><span>Nuevos</span></div>
+  <div class="pbody">
+    <h4>Sin Colegio Todavía</h4>
+    <p class="pmeta">Año 0, mixto</p>
+    <p class="desc">Se conocieron perdidos el día de la orientación. Han jurado seguir juntos elijan el colegio que elijan.</p>
+    <div class="members"><span class="lbl">Líder</span><span class="who c-gen"><i aria-hidden="true"></i>Lobo Pelogris <small>Estudios Generales · Año 0</small></span></div>
+    <div class="members"><span class="lbl">Segundo al mando</span><span class="who c-gen"><i aria-hidden="true"></i>Mara Ashgrove <small>Estudios Generales · Año 0</small></span></div>
+  </div>
+</article></div>
+
+  <h2>Trabajos</h2>
+  <p class="section-lead">Los anuncios se cuelgan en el tablón del despacho de Zoei durante la Semana de Bienvenida.</p>
+  <div class="required">
+    <span class="stamp">LA PAGA</span>
+    <ul>
+      <li>Todo trabajo paga <b>5 po al empezar cada decena</b>, sea cual sea el puesto.</li>
+      <li>Quien lo deja cobra hasta el final de esa decena.</li>
+      <li>Se puede cambiar de trabajo en mitad del curso. Solo se puede tener uno.</li>
+      <li>En el primer semestre (14 de septiembre a 30 de enero, sin contar diciembre: 11 decenas) son <b>55 po</b>.</li>
+    </ul>
+  </div>
+  <div class="list"><article class="course job">
+  <div class="code"><span class="pay">5 po</span><span class="hr">por decena</span></div>
+  <div class="body">
+    <h4>Biblioplex</h4>
+    <p class="desc">La gran biblioteca. Trabajo tranquilo entre libros que a veces muerden.</p>
+    <dl>
+      <div class="wide"><dt>Puestos</dt><dd>Dependiente de libros, reponedor, camarero del café, limpieza, jardinero, dependiente de la tienda</dd></div>
+      <div><dt>Responde ante</dt><dd>Isabough, bibliotecaria jefa</dd></div>
+      <div><dt>Turnos</dt><dd>Tardes de 18:00 a 19:30 en días de clase, jueves a dracones de 15:00 a 19:00, o sábado por la mañana</dd></div>
+    </dl>
+  </div>
+</article><article class="course job">
+  <div class="code"><span class="pay">5 po</span><span class="hr">por decena</span></div>
+  <div class="body">
+    <h4>Taberna Bow&#x27;s End</h4>
+    <p class="desc">Música en directo, comida grasienta y duelos en el solar de atrás. Es el bar de los alumnos mayores.</p>
+    <dl>
+      <div class="wide"><dt>Puestos</dt><dd>Subgerente, limpieza, cocinero, recepción, camarero</dd></div>
+      <div><dt>Responde ante</dt><dd>Tulk «the Bulk» Tusktooth, orco amable pero estricto</dd></div>
+      <div><dt>Turnos</dt><dd>Noches de 19:00 a 23:00 de jueves a domingo (nunca la noche de un día de clase)</dd></div>
+    </dl>
+  </div>
+</article><article class="course job">
+  <div class="code"><span class="pay">5 po</span><span class="hr">por decena</span></div>
+  <div class="body">
+    <h4>Terrenos del campus</h4>
+    <p class="desc">Mantener el campus limpio, algo difícil con cinco colegios lanzando hechizos.</p>
+    <dl>
+      <div class="wide"><dt>Puestos</dt><dd>Borrador de grafitis, cortacésped, recogedor de basura, barrendero, reparador de estatuas, basurero</dd></div>
+      <div><dt>Responde ante</dt><dd>Cleaner, el autómata de mantenimiento, y la treant Yedora</dd></div>
+      <div><dt>Turnos</dt><dd>Mañanas de 6:00 a 8:00, antes de clase</dd></div>
+    </dl>
+  </div>
+</article><article class="course job">
+  <div class="code"><span class="pay">5 po</span><span class="hr">por decena</span></div>
+  <div class="body">
+    <h4>Laboratorios mágicos</h4>
+    <p class="desc">Ayudar en los laboratorios donde los investigadores hacen sus experimentos.</p>
+    <dl>
+      <div class="wide"><dt>Puestos</dt><dd>Limpieza, preparador de especímenes, compañero de laboratorio voluntario</dd></div>
+      <div><dt>Responde ante</dt><dd>Melvi Le Donto, administradora de Laboratorios</dd></div>
+      <div><dt>Turnos</dt><dd>Tardes de 18:00 a 19:30 en días de clase; jueves a dracones, de 14:00 a 18:00</dd></div>
+    </dl>
+  </div>
+</article><article class="course job">
+  <div class="code"><span class="pay">5 po</span><span class="hr">por decena</span></div>
+  <div class="body">
+    <h4>Residencias</h4>
+    <p class="desc">Las cinco residencias de los colegios. Se trata con todo el mundo y uno se entera de todo.</p>
+    <dl>
+      <div class="wide"><dt>Puestos</dt><dd>Limpieza, ayudante de eventos, recepción, monitor de residencia</dd></div>
+      <div><dt>Responde ante</dt><dd>Zoei, administradora de Vida Estudiantil</dd></div>
+      <div><dt>Turnos</dt><dd>Noches y guardias de sábado y domingo</dd></div>
+    </dl>
+  </div>
+</article><article class="course job">
+  <div class="code"><span class="pay">5 po</span><span class="hr">por decena</span></div>
+  <div class="body">
+    <h4>Café Firejolt</h4>
+    <p class="desc">Junto a Archway Commons. El sitio de los del año 0, donde se estudia a base de cafeína.</p>
+    <dl>
+      <div class="wide"><dt>Puestos</dt><dd>Barista, cajero, limpieza, camarero</dd></div>
+      <div><dt>Responde ante</dt><dd>Ellina, elfa maga, prepara el Firejolt con su magia de fuego</dd></div>
+      <div><dt>Turnos</dt><dd>Mañanas de 7:00 a 8:30 o tardes de 18:00 a 19:30; jueves a dracones, también por la noche</dd></div>
+    </dl>
+  </div>
+</article><article class="course job">
+  <div class="code"><span class="pay">5 po</span><span class="hr">por decena</span></div>
+  <div class="body">
+    <h4>Campos Intramuros</h4>
+    <p class="desc">Donde se juega el silkball y otros deportes menores.</p>
+    <dl>
+      <div class="wide"><dt>Puestos</dt><dd>Limpieza, control de público, ayudante de material, jardinero, árbitro</dd></div>
+      <div><dt>Responde ante</dt><dd>Shtomp, que exige que le llamen «entrenador»</dd></div>
+      <div><dt>Turnos</dt><dd>Tardes de entrenamiento y partidos del sábado</dd></div>
+    </dl>
+  </div>
+</article><article class="course job">
+  <div class="code"><span class="pay">5 po</span><span class="hr">por decena</span></div>
+  <div class="body">
+    <h4>Sociedad de Artes Escénicas</h4>
+    <p class="desc">Teatro, conciertos y espectáculos, sobre todo en el Rose Stage.</p>
+    <dl>
+      <div class="wide"><dt>Puestos</dt><dd>Limpieza, ayudante general, encargado de refrescos, tramoyista, taquillero, acomodador</dd></div>
+      <div><dt>Responde ante</dt><dd>Dramitia, directora de Artes Escénicas</dd></div>
+      <div><dt>Turnos</dt><dd>Noches de función y ensayos generales</dd></div>
+    </dl>
+  </div>
+</article><article class="course job">
+  <div class="code"><span class="pay">5 po</span><span class="hr">por decena</span></div>
+  <div class="body">
+    <h4>Estadio de Strixhaven</h4>
+    <p class="desc">Miles de personas ven aquí los partidos de Mage Tower.</p>
+    <dl>
+      <div class="wide"><dt>Puestos</dt><dd>Limpieza, ayudante de animación, ayudante de material, jardinero, encargado de refrescos, taquillero, acomodador</dd></div>
+      <div><dt>Responde ante</dt><dd>Shtomp, gerente del Estadio</dd></div>
+      <div><dt>Turnos</dt><dd>Días de partido (sábado y domingo) y montajes del jueves al dracones</dd></div>
+    </dl>
+  </div>
+</article><article class="course job">
+  <div class="code"><span class="pay">5 po</span><span class="hr">por decena</span></div>
+  <div class="body">
+    <h4>Sedgemoor y el bayou</h4>
+    <p class="desc">Cuidar el pantano de Witherbloom: limpiar los caminos de tablones, vigilar las plantas peligrosas y recoger componentes para los laboratorios. Se trabaja en cuadrilla, nunca a solas.</p>
+    <dl>
+      <div class="wide"><dt>Puestos</dt><dd>Cuidador del bayou, recolector de componentes, guía de los caminos de tablones</dd></div>
+      <div><dt>Responde ante</dt><dd>Profesora Willowdusk; Morrow Pike (3.º) es el jefe de cuadrilla</dd></div>
+      <div><dt>Turnos</dt><dd>Al amanecer (antes de las 8:30) o al atardecer (18:00–19:30), y los sábados por la mañana</dd></div>
+    </dl>
+  </div>
+</article></div>
+
+  <footer>
+    <span>Las inscripciones cierran al terminar la Semana de Bienvenida.</span>
+    <span class="sig">Zoei · Vida Estudiantil</span>
+  </footer>
+</main>
+</body></html>
