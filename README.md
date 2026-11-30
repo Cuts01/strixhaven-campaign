@@ -17,10 +17,11 @@ En la carpeta [`documentos/`](documentos/). Los `.html` se abren en el navegador
 
 | Carpeta | Qué es |
 |---|---|
-| [`panel-del-alumno/`](documentos/panel-del-alumno/) | **Empieza aquí.** Todo lo de esta carpeta en una sola página con pestañas (Inicio, Horario, Calendario, Clubes y becas, Relaciones, Mapas), más un registro de tus relaciones que se guarda en tu navegador. |
+| [`panel-del-alumno/`](documentos/panel-del-alumno/) | **Empieza aquí.** Todo lo de esta carpeta en una sola página con pestañas (Inicio, Horario y evaluación, Calendario, Clubes y becas, Relaciones, Mapas), más un registro de tus relaciones que se guarda en tu navegador. |
 | [`calendario-decenal/`](documentos/calendario-decenal/) | La decena de 10 días, el calendario del curso 4565–4566 y qué días hay clase, cuáles no y cuáles son libres. |
 | [`calendario-de-orrithia/`](documentos/calendario-de-orrithia/) | Fiestas, ferias y eventos conocidos de Orrithia a lo largo del año. |
 | [`cursos/`](documentos/cursos/) | Catálogo de cursos, hoja de inscripción del Año 0 y el selector de horario interactivo. |
+| [`evaluacion/`](documentos/evaluacion/) | Cómo se te evalúa: pruebas menores con 2d6, Puntos de Preparación y examen final con d20, más una hoja de seguimiento que se guarda en tu navegador. |
 | [`planificador/`](documentos/planificador/) | Planificador decenal para apuntar clases, clubes, trabajo y estudio (A4 apaisado). |
 | [`lideres-de-clubes/`](documentos/lideres-de-clubes/) | Qué hace cada club y equipo de Mage Tower, con su capitán y cocapitán. |
 | [`becas/`](documentos/becas/) | Becas deportivas: quién las da, cuánto y qué piden. |
