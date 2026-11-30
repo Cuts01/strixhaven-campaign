@@ -1,0 +1,2960 @@
+{
+ "format": "dndsheet-campaign",
+ "version": 1,
+ "campaign": {
+  "id": "strixhaven-4565-ano0",
+  "name": "Strixhaven · Año 0",
+  "dm": "",
+  "notes": "Año 0 · Estudios Generales · primer semestre, otoño de 4565 AR.\nObligatorias: GEN 101, GEN 102 y GEN 103 (ya inscrito).\nOptativas: de 1 a 3. Las de Nivel 2.º año no tienen límite, pero no se recomiendan (DC 7).\nChecks de clase: 2d6 contra DC 3; estudiar da dados extra.\nClubes: hasta 3 (el equipo de Mage Tower cuenta como uno; no da Student Die, da un favor).\nTrabajo: uno como máximo, 5 gp por semana.\nBecas: Mage Tower es el único deporte con beca completa; los demás deportes dan media beca (2 gp por semana).\nAlgunos cursos dan media proficiency en una skill si te va bien.\nMeses de 30 días. Todo confirmado por el DM.",
+  "strixhaven": true,
+  "calendar": {
+   "dayNames": [
+    "Lunes",
+    "Martes",
+    "Arcanes",
+    "Astres",
+    "Miércoles",
+    "Jueves",
+    "Viernes",
+    "Dracones",
+    "Sábado",
+    "Domingo"
+   ],
+   "term": "Año 0 · primer semestre, otoño de 4565 AR",
+   "week": 1,
+   "day": 1,
+   "start": {
+    "day": 11,
+    "month": 9,
+    "year": 4565
+   },
+   "monthDays": 30,
+   "monthNames": [
+    "enero",
+    "febrero",
+    "marzo",
+    "abril",
+    "mayo",
+    "junio",
+    "julio",
+    "agosto",
+    "septiembre",
+    "octubre",
+    "noviembre",
+    "diciembre"
+   ]
+  },
+  "events": [
+   {
+    "id": "ev-orientacion",
+    "week": 1,
+    "day": 1,
+    "title": "Orientación: «Planifica tu curso», 15:00, sala B7",
+    "notes": ""
+   },
+   {
+    "id": "ev-entrega",
+    "week": 1,
+    "day": 3,
+    "title": "Entrega de optativas, 16:00, mostrador B4",
+    "notes": ""
+   },
+   {
+    "id": "ev-clases",
+    "week": 1,
+    "day": 4,
+    "title": "Empiezan las clases",
+    "notes": ""
+   },
+   {
+    "id": "ev-altas",
+    "week": 3,
+    "day": 8,
+    "title": "Cierre de altas y bajas",
+    "notes": ""
+   },
+   {
+    "id": "ev-fin-semestre",
+    "week": 8,
+    "day": 10,
+    "title": "Fin del primer semestre",
+    "notes": ""
+   }
+  ],
+  "catalog": {
+   "dayTypes": [
+    "Clases",
+    "Clases",
+    "Clases",
+    "Clases",
+    "Clases",
+    "Sin clase",
+    "Sin clase",
+    "Sin clase",
+    "Libre",
+    "Libre"
+   ],
+   "rules": {
+    "minElectives": 1,
+    "maxElectives": 3,
+    "maxLevel2": 3,
+    "maxClubs": 3,
+    "maxJobs": 1,
+    "teamCountsAsClub": true,
+    "jobUsesClubSlot": false,
+    "scholarshipReplacesJob": true,
+    "pay": "5 gp por semana",
+    "classDC": 3,
+    "level2DC": 7,
+    "checkDice": "2d6",
+    "studyDice": [
+     "d4",
+     "d6",
+     "d8"
+    ],
+    "teamGivesDie": false,
+    "teamPerk": "En vez de Student Die da un mini boon o «favor» que define el DM.",
+    "teamScholarship": "Mage Tower es el único deporte con beca completa",
+    "otherScholarship": "media beca: 2 gp por semana"
+   },
+   "courses": [
+    {
+     "id": "GEN101",
+     "code": "GEN 101",
+     "name": "Fisiologías Mágicas",
+     "college": "",
+     "required": true,
+     "level2": false,
+     "desc": "Anatomía de criaturas mágicas: disecciones, incubación de huevos y cómo acercarse a bestias como el hipogrifo sin ofenderlas.",
+     "room": "Sala de conferencias B7, Biblioplex",
+     "prof": "Profesora Verelda Lang",
+     "blocks": [
+      {
+       "day": 1,
+       "start": 540,
+       "end": 630
+      },
+      {
+       "day": 3,
+       "start": 540,
+       "end": 630
+      }
+     ]
+    },
+    {
+     "id": "GEN102",
+     "code": "GEN 102",
+     "name": "Auras Mágicas Básicas",
+     "college": "",
+     "required": true,
+     "level2": false,
+     "desc": "Reconocer los rastros que deja cada escuela de magia y leer las auras de objetos, personas y lugares.",
+     "room": "Aula 3, Biblioplex",
+     "prof": "Profesor Nils · ayudante: Orvlo",
+     "blocks": [
+      {
+       "day": 2,
+       "start": 540,
+       "end": 630
+      },
+      {
+       "day": 4,
+       "start": 540,
+       "end": 630
+      }
+     ]
+    },
+    {
+     "id": "GEN103",
+     "code": "GEN 103",
+     "name": "Hablar el Mismo Idioma: Notación Mágica",
+     "college": "",
+     "required": true,
+     "level2": false,
+     "desc": "Los símbolos y notaciones que usan los magos al escribir hechizos, para leer textos de cualquier tradición.",
+     "room": "Sala de Lectura Oeste, Biblioplex",
+     "prof": "Profesor Brenneth Blackstone · ayudante: Xyla Langnig",
+     "blocks": [
+      {
+       "day": 2,
+       "start": 660,
+       "end": 750
+      },
+      {
+       "day": 5,
+       "start": 660,
+       "end": 750
+      }
+     ]
+    },
+    {
+     "id": "GEN110",
+     "code": "GEN 110",
+     "name": "Llama del Conocimiento: Lecciones de los Fundadores",
+     "college": "Estudios Generales",
+     "required": false,
+     "level2": false,
+     "desc": "La historia de Strixhaven y las lecciones que dejaron los cinco dragones fundadores.",
+     "room": "Salón de los Fundadores, Biblioplex",
+     "prof": "Profesor Hofri Ghostforge · ayudante: Lianna Flametongue",
+     "blocks": [
+      {
+       "day": 1,
+       "start": 840,
+       "end": 930
+      }
+     ]
+    },
+    {
+     "id": "GEN115",
+     "code": "GEN 115",
+     "name": "Libros que Muerden: Ecología de la Biblioplex",
+     "college": "Estudios Generales",
+     "required": false,
+     "level2": false,
+     "desc": "Qué tomos están vivos, cuáles mienten y cómo salir de la biblioteca sin perder un dedo.",
+     "room": "Sección Restringida, Biblioplex",
+     "prof": "Profesor Fain · ayudante: Quill-Nine",
+     "blocks": [
+      {
+       "day": 3,
+       "start": 660,
+       "end": 750
+      }
+     ]
+    },
+    {
+     "id": "GEN120",
+     "code": "GEN 120",
+     "name": "Cuidado y Alimentación de Mascotas de Colegio",
+     "college": "Estudios Generales",
+     "required": false,
+     "level2": false,
+     "desc": "Cada estudiante cuida una mascota menor durante el semestre. Si la descuida, la mascota se escapa.",
+     "room": "Establos de mascotas, junto al Estadio",
+     "prof": "Profesora Willowdusk · ayudante: Pip Thornwhistle",
+     "blocks": [
+      {
+       "day": 4,
+       "start": 660,
+       "end": 750
+      }
+     ]
+    },
+    {
+     "id": "GEN125",
+     "code": "GEN 125",
+     "name": "Bajo Llave: Proteger lo que está tras Puertas Cerradas",
+     "college": "Estudios Generales",
+     "required": false,
+     "level2": false,
+     "desc": "Cómo sellar, esconder y proteger objetos valiosos con magia.",
+     "room": "Aula del sótano, Biblioplex",
+     "prof": "Profesor Fain",
+     "blocks": [
+      {
+       "day": 5,
+       "start": 840,
+       "end": 930
+      }
+     ]
+    },
+    {
+     "id": "LOR101",
+     "code": "LOR 101",
+     "name": "Introducción a la Arqueomancia",
+     "college": "Lorehold",
+     "required": false,
+     "level2": false,
+     "desc": "Qué es Lorehold: métodos de registro y tácticas de exploración. Clase magistral para todo el Año 0.",
+     "room": "Auditorio de Lorehold",
+     "prof": "Decanos Augusta Tullus y Plargg",
+     "blocks": [
+      {
+       "day": 1,
+       "start": 960,
+       "end": 1050
+      }
+     ]
+    },
+    {
+     "id": "LOR105",
+     "code": "LOR 105",
+     "name": "Cartografía de lo que Ya No Existe",
+     "college": "Lorehold",
+     "required": false,
+     "level2": false,
+     "desc": "Dibujar mapas de Arcavios tal como era hace siglos, con ayuda de los espíritus que lo recuerdan.",
+     "room": "Sala de Mapas, campus de Lorehold",
+     "prof": "Profesor Osgir, el Reconstructor · ayudante: Ambrosia Vell",
+     "blocks": [
+      {
+       "day": 1,
+       "start": 660,
+       "end": 750
+      }
+     ]
+    },
+    {
+     "id": "LOR110",
+     "code": "LOR 110",
+     "name": "Retrospectiva: Artefactos Arcanos Históricos",
+     "college": "Lorehold",
+     "required": false,
+     "level2": false,
+     "desc": "Examinar e identificar artefactos antiguos. La clase se interrumpe cada vez que llega un hallazgo nuevo.",
+     "room": "Despacho de Osgir, campus de Lorehold",
+     "prof": "Profesor Osgir, el Reconstructor",
+     "blocks": [
+      {
+       "day": 3,
+       "start": 660,
+       "end": 750
+      }
+     ]
+    },
+    {
+     "id": "LOR115",
+     "code": "LOR 115",
+     "name": "Lo Viejo Vuelve a Ser Nuevo: Preservación Arqueológica",
+     "college": "Lorehold",
+     "required": false,
+     "level2": false,
+     "desc": "Construir y reparar ayudantes mecánicos a partir de piezas antiguas.",
+     "room": "Sala de Restauración, campus de Lorehold",
+     "prof": "Profesora Losheel",
+     "blocks": [
+      {
+       "day": 3,
+       "start": 840,
+       "end": 930
+      }
+     ]
+    },
+    {
+     "id": "LOR120",
+     "code": "LOR 120",
+     "name": "Caer en la Ruina: Explorar Sitios Históricos",
+     "college": "Lorehold",
+     "required": false,
+     "level2": true,
+     "desc": "Entrar en ruinas y, sobre todo, saber cuándo salir corriendo.",
+     "room": "Ruinas de prácticas, afueras del campus",
+     "prof": "Decano Plargg · ayudante: Marrick Deepfinder",
+     "blocks": [
+      {
+       "day": 4,
+       "start": 840,
+       "end": 930
+      }
+     ]
+    },
+    {
+     "id": "LOR125",
+     "code": "LOR 125",
+     "name": "¡Apúntalo!: Registro Histórico Completo",
+     "college": "Lorehold",
+     "required": false,
+     "level2": false,
+     "desc": "Llevar un diario detallado cada día. La historia la decide quien la lee.",
+     "room": "Archivo de Lorehold",
+     "prof": "Decana Augusta Tullus · ayudante: Riri Brighteye",
+     "blocks": [
+      {
+       "day": 4,
+       "start": 960,
+       "end": 1050
+      }
+     ]
+    },
+    {
+     "id": "PRI101",
+     "code": "PRI 101",
+     "name": "Historia de la Magia y el Arte",
+     "college": "Prismari",
+     "required": false,
+     "level2": false,
+     "desc": "Qué es Prismari, a través de obras maestras y exposiciones caóticas. Clase magistral para todo el Año 0.",
+     "room": "Galería principal de Opus Walk",
+     "prof": "Decanos Uvilda y Nassari",
+     "blocks": [
+      {
+       "day": 2,
+       "start": 960,
+       "end": 1050
+      }
+     ]
+    },
+    {
+     "id": "PRI110",
+     "code": "PRI 110",
+     "name": "Jugar con Fuego: Fuego en Actuaciones Apasionadas",
+     "college": "Prismari",
+     "required": false,
+     "level2": true,
+     "desc": "Canalizar el fuego en danza y música. Se trabaja en parejas y el examen es una actuación.",
+     "room": "Estudio de danza, campus de Prismari",
+     "prof": "Nassari, del decanato de la Expresión · ayudante: Ignaria «Iggy» Kahafi",
+     "blocks": [
+      {
+       "day": 2,
+       "start": 840,
+       "end": 930
+      }
+     ]
+    },
+    {
+     "id": "PRI115",
+     "code": "PRI 115",
+     "name": "Ojo de la Tormenta: Fundamentos del Arte Tempestuoso",
+     "college": "Prismari",
+     "required": false,
+     "level2": false,
+     "desc": "Convertir movimiento y sonido en ráfagas de viento.",
+     "room": "Terraza junto a Furygale",
+     "prof": "Profesor Zaffai · ayudante: Rock «Earsplitter»",
+     "blocks": [
+      {
+       "day": 5,
+       "start": 840,
+       "end": 930
+      }
+     ]
+    },
+    {
+     "id": "PRI120",
+     "code": "PRI 120",
+     "name": "Colores al Vuelo: Introducción a la Opusmancia",
+     "college": "Prismari",
+     "required": false,
+     "level2": false,
+     "desc": "Canalizar emociones en orbes de colores y lanzarlos al cielo nocturno.",
+     "room": "Azotea de Opus Walk",
+     "prof": "Profesora Veyran",
+     "blocks": [
+      {
+       "day": 4,
+       "start": 1200,
+       "end": 1290
+      }
+     ]
+    },
+    {
+     "id": "PRI125",
+     "code": "PRI 125",
+     "name": "El Arte de la Guerra: Combate y Danza",
+     "college": "Prismari",
+     "required": false,
+     "level2": false,
+     "desc": "Moverse con eficacia y esquivar al rival. Casi todo el trabajo es en grupo.",
+     "room": "Gimnasio de Prismari",
+     "prof": "Instructor Arkin Minexes",
+     "blocks": [
+      {
+       "day": 3,
+       "start": 840,
+       "end": 930
+      }
+     ]
+    },
+    {
+     "id": "PRI130",
+     "code": "PRI 130",
+     "name": "Escultura Elemental en Vivo",
+     "college": "Prismari",
+     "required": false,
+     "level2": false,
+     "desc": "Moldear agua, tierra y llama en obras que duran lo que dura la emoción que las creó.",
+     "room": "Taller abierto de Opus Walk",
+     "prof": "Decana Uvilda Mistcoiler · ayudante: Kael Brasa",
+     "blocks": [
+      {
+       "day": 5,
+       "start": 960,
+       "end": 1050
+      }
+     ]
+    },
+    {
+     "id": "QUA101",
+     "code": "QUA 101",
+     "name": "Magia Computacional Inicial",
+     "college": "Quandrix",
+     "required": false,
+     "level2": false,
+     "desc": "Qué es Quandrix: teorías imposibles y ecuaciones que mejoran la magia. Clase magistral para todo el Año 0.",
+     "room": "Gran Sala del Arithmodrome",
+     "prof": "Decanos Kianne e Imbraham",
+     "blocks": [
+      {
+       "day": 3,
+       "start": 960,
+       "end": 1050
+      }
+     ]
+    },
+    {
+     "id": "QUA110",
+     "code": "QUA 110",
+     "name": "Aves de un Mismo Plumaje: Patrones Naturales",
+     "college": "Quandrix",
+     "required": false,
+     "level2": false,
+     "desc": "Encontrar las matemáticas en la naturaleza, como la proporción áurea.",
+     "room": "Jardín del Arithmodrome",
+     "prof": "Profesor Ruxa",
+     "blocks": [
+      {
+       "day": 4,
+       "start": 660,
+       "end": 750
+      }
+     ]
+    },
+    {
+     "id": "QUA115",
+     "code": "QUA 115",
+     "name": "Repetición, Repetición, Repetición: Formas y Fractales",
+     "college": "Quandrix",
+     "required": false,
+     "level2": false,
+     "desc": "Conjurar teoremas vivientes y usar fractales para mover cosas a través del espacio.",
+     "room": "Torus Hall, aula 2",
+     "prof": "Profesora Deekah",
+     "blocks": [
+      {
+       "day": 1,
+       "start": 960,
+       "end": 1050
+      }
+     ]
+    },
+    {
+     "id": "QUA120",
+     "code": "QUA 120",
+     "name": "Dolores de Crecimiento: Números Grandes, Heridas Grandes",
+     "college": "Quandrix",
+     "required": false,
+     "level2": true,
+     "desc": "Teoría de la abstracción y la gravedad. Una clase densa y difícil de seguir.",
+     "room": "Torus Hall, aula 5",
+     "prof": "Decano Imbraham · ayudante: Renald Rothton",
+     "blocks": [
+      {
+       "day": 2,
+       "start": 960,
+       "end": 1050
+      }
+     ]
+    },
+    {
+     "id": "QUA125",
+     "code": "QUA 125",
+     "name": "No Odies, Cultiva: Aumento para Principiantes",
+     "college": "Quandrix",
+     "required": false,
+     "level2": false,
+     "desc": "Agrandarse y encogerse a uno mismo y a otros, con ejercicios físicos.",
+     "room": "Patio de prácticas del Arithmodrome",
+     "prof": "Profesor Ruxa",
+     "blocks": [
+      {
+       "day": 5,
+       "start": 540,
+       "end": 630
+      }
+     ]
+    },
+    {
+     "id": "QUA130",
+     "code": "QUA 130",
+     "name": "Probabilidad Aplicada al Mage Tower",
+     "college": "Quandrix",
+     "required": false,
+     "level2": false,
+     "desc": "Estadística del deporte del campus: dónde colocarse y cuándo arriesgar.",
+     "room": "Gradas del Estadio",
+     "prof": "Profesores Adrix y Nev · ayudante: Thessaly Nim",
+     "blocks": [
+      {
+       "day": 1,
+       "start": 1200,
+       "end": 1290
+      }
+     ]
+    },
+    {
+     "id": "SIL101",
+     "code": "SIL 101",
+     "name": "Inkomancia Inicial",
+     "college": "Silverquill",
+     "required": false,
+     "level2": false,
+     "desc": "Qué es Silverquill: el poder de la palabra escrita y hablada. Clase magistral para todo el Año 0.",
+     "room": "Auditorio de Silverquill",
+     "prof": "Decanos Shaile y Embrose",
+     "blocks": [
+      {
+       "day": 4,
+       "start": 960,
+       "end": 1050
+      }
+     ]
+    },
+    {
+     "id": "SIL105",
+     "code": "SIL 105",
+     "name": "Etiqueta del Duelo Mágico",
+     "college": "Silverquill",
+     "required": false,
+     "level2": false,
+     "desc": "Saludos, reglas de honor y cómo insultar al rival sin que te descalifiquen.",
+     "room": "Sala de Duelos, campus de Silverquill",
+     "prof": "Profesor Nils · ayudante: Serafine Dusklight",
+     "blocks": [
+      {
+       "day": 5,
+       "start": 540,
+       "end": 630
+      }
+     ]
+    },
+    {
+     "id": "SIL110",
+     "code": "SIL 110",
+     "name": "Poesía Slam: Insultos Mágicos Devastadores",
+     "college": "Silverquill",
+     "required": false,
+     "level2": false,
+     "desc": "Elegir las palabras más hirientes. El examen es un duelo verbal contra la profesora.",
+     "room": "Sala de Debate, Effigy Row",
+     "prof": "Profesora Breena",
+     "blocks": [
+      {
+       "day": 1,
+       "start": 840,
+       "end": 930
+      }
+     ]
+    },
+    {
+     "id": "SIL115",
+     "code": "SIL 115",
+     "name": "Palabras Cortantes: Convertir Palabras en Armas",
+     "college": "Silverquill",
+     "required": false,
+     "level2": true,
+     "desc": "Materializar la sombra como arma. Uno de los cursos más exigentes del año.",
+     "room": "Sala de Esgrima, campus de Silverquill",
+     "prof": "Decano Embrose",
+     "blocks": [
+      {
+       "day": 4,
+       "start": 840,
+       "end": 930
+      }
+     ]
+    },
+    {
+     "id": "SIL120",
+     "code": "SIL 120",
+     "name": "Una Palabra Amable: La Magia de los Cumplidos",
+     "college": "Silverquill",
+     "required": false,
+     "level2": false,
+     "desc": "Usar las palabras para curar y animar. Exámenes orales.",
+     "room": "Aula de Retórica, campus de Silverquill",
+     "prof": "Profesora Mavinda Sharpbeak · ayudante: Smart Mouth",
+     "blocks": [
+      {
+       "day": 1,
+       "start": 660,
+       "end": 750
+      }
+     ]
+    },
+    {
+     "id": "SIL125",
+     "code": "SIL 125",
+     "name": "Don de Palabra: Técnicas de Oratoria",
+     "college": "Silverquill",
+     "required": false,
+     "level2": false,
+     "desc": "Técnicas de discurso. El examen es dar un discurso usando lo aprendido.",
+     "room": "Anfiteatro de Effigy Row",
+     "prof": "Decana Shaile Talonrook",
+     "blocks": [
+      {
+       "day": 3,
+       "start": 840,
+       "end": 930
+      }
+     ]
+    },
+    {
+     "id": "SIL130",
+     "code": "SIL 130",
+     "name": "Tinta que Recuerda: Caligrafía Secreta",
+     "college": "Silverquill",
+     "required": false,
+     "level2": false,
+     "desc": "Escribir mensajes que solo lee su destinatario y cartas que se borran solas.",
+     "room": "Scriptorium, campus de Silverquill",
+     "prof": "Profesor Brenneth Blackstone · ayudante: Ilario Venn",
+     "blocks": [
+      {
+       "day": 2,
+       "start": 1200,
+       "end": 1290
+      }
+     ]
+    },
+    {
+     "id": "WIT101",
+     "code": "WIT 101",
+     "name": "Arcano-botánica para Principiantes",
+     "college": "Witherbloom",
+     "required": false,
+     "level2": false,
+     "desc": "Qué es Witherbloom: respetar la naturaleza y aprovechar su energía vital. Clase magistral para todo el Año 0.",
+     "room": "Invernadero del Cultivarium",
+     "prof": "Decanos Lisette y Valentin",
+     "blocks": [
+      {
+       "day": 5,
+       "start": 960,
+       "end": 1050
+      }
+     ]
+    },
+    {
+     "id": "WIT110",
+     "code": "WIT 110",
+     "name": "C.U.R.A.: Calmar, Hablar, Evaluar, Sanar",
+     "college": "Witherbloom",
+     "required": false,
+     "level2": false,
+     "desc": "Curar heridas y ayudar al herido a sobrellevar el susto.",
+     "room": "Enfermería de Witherbloom",
+     "prof": "Decana Lisette",
+     "blocks": [
+      {
+       "day": 3,
+       "start": 960,
+       "end": 1050
+      }
+     ]
+    },
+    {
+     "id": "WIT115",
+     "code": "WIT 115",
+     "name": "Empantanarse: Principios de Invocación de Espíritus",
+     "college": "Witherbloom",
+     "required": false,
+     "level2": false,
+     "desc": "Invocar espíritus de criaturas, empezando por ratones y avanzando a bestias mayores.",
+     "room": "Orillas de Sedgemoor",
+     "prof": "Profesor Tivash · ayudante: Kojil el Domador",
+     "blocks": [
+      {
+       "day": 2,
+       "start": 840,
+       "end": 930
+      }
+     ]
+    },
+    {
+     "id": "WIT120",
+     "code": "WIT 120",
+     "name": "Una Espina Clavada: Componentes Mal Identificados",
+     "college": "Witherbloom",
+     "required": false,
+     "level2": false,
+     "desc": "Distinguir ingredientes inofensivos de los peligrosos. El examen es identificar muestras.",
+     "room": "Patrulla por el bosque con la profesora",
+     "prof": "Profesora Willowdusk",
+     "blocks": [
+      {
+       "day": 5,
+       "start": 540,
+       "end": 630
+      }
+     ]
+    },
+    {
+     "id": "WIT125",
+     "code": "WIT 125",
+     "name": "Arrancar la Mala Hierba: Introducción a la Magia de Plaga",
+     "college": "Witherbloom",
+     "required": false,
+     "level2": true,
+     "desc": "Drenar vida y marchitar la naturaleza. El decano intenta que abandones la clase.",
+     "room": "Laboratorio junto a la Ciénaga del Castigo",
+     "prof": "Decano Valentin · ayudante: Venoc Plaguescale",
+     "blocks": [
+      {
+       "day": 4,
+       "start": 840,
+       "end": 930
+      }
+     ]
+    },
+    {
+     "id": "WIT130",
+     "code": "WIT 130",
+     "name": "Pociones de Medianoche: Brebajes para Época de Exámenes",
+     "college": "Witherbloom",
+     "required": false,
+     "level2": false,
+     "desc": "Tónicos para no dormir, para recordar y para olvidar, cada uno con su efecto secundario.",
+     "room": "Laboratorio de pociones del Cultivarium",
+     "prof": "Decano Valentin · ayudante: Morwen Agrimonia",
+     "blocks": [
+      {
+       "day": 3,
+       "start": 1200,
+       "end": 1290
+      }
+     ]
+    }
+   ],
+   "clubs": [
+    {
+     "id": "c0",
+     "name": "Gremio Dramático de los Comediantes",
+     "category": "Arte y escena",
+     "when": "Jueves y viernes · 15:00–18:00 · funciones el domingo",
+     "where": "Rose Stage, campus de Silverquill; si está ocupado, Anfiteatro de la Biblioplex",
+     "sponsor": "Dramitia, Reina del Escenario · directora de Artes Escénicas",
+     "skills": [
+      "Arcana",
+      "Deception"
+     ],
+     "desc": "Montan obras con mucha tramoya, versiones nuevas de clásicos y números de magia y música.",
+     "president": "Thistle Glen Elendra (Quandrix · 3.º)",
+     "vice": "Clover Trébol (Quandrix · 3.º)",
+     "yearEvent": "Una obra por semestre, con una función al aire libre en el Rose Stage.",
+     "blocks": [
+      {
+       "day": 6,
+       "start": 900,
+       "end": 1080
+      },
+      {
+       "day": 7,
+       "start": 900,
+       "end": 1080
+      }
+     ],
+     "events": [
+      {
+       "day": 10,
+       "text": "Funciones"
+      }
+     ]
+    },
+    {
+     "id": "c1",
+     "name": "Asociación de la Banda de Espectáculos",
+     "category": "Arte y escena",
+     "when": "Viernes · 15:00–18:00 · conciertos los sábados y domingos",
+     "where": "Explanada de Opus Walk, campus de Prismari",
+     "sponsor": "Zaffai, Director del Trueno · profesor de la Expresión (Prismari)",
+     "skills": [
+      "Performance",
+      "Sleight of Hand"
+     ],
+     "desc": "Zanfonas, gaitas, flautas y tambores. Ensayan entre semana y dan conciertos muy animados.",
+     "president": "Dagnal Brawnanvil (Lorehold · 3.º)",
+     "vice": "Rakk Ardiente (Quandrix · 2.º)",
+     "yearEvent": "De uno a tres conciertos al año; tocan en los bailes de Zoei y en los partidos grandes.",
+     "blocks": [
+      {
+       "day": 7,
+       "start": 900,
+       "end": 1080
+      }
+     ],
+     "events": [
+      {
+       "day": 9,
+       "text": "Conciertos"
+      },
+      {
+       "day": 10,
+       "text": "Conciertos"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "name": "Distinguida Sociedad de Bellas Artes",
+     "category": "Arte y escena",
+     "when": "Jueves · 15:00–18:00",
+     "where": "Galería de Arte de Alumnos, Biblioplex",
+     "sponsor": "Ignaria «Iggy» Kahafi · profesora de la Expresión (Prismari)",
+     "skills": [
+      "Performance",
+      "Sleight of Hand"
+     ],
+     "desc": "Pintores, escultores, grabadores y mosaiquistas que crean y comentan las últimas técnicas.",
+     "president": "Marisol Quenby (Prismari · 3.º)",
+     "vice": "Glimmergel Burbujas (Prismari · 3.º)",
+     "yearEvent": "Cada semestre, cada miembro presenta una obra a crítica de los demás.",
+     "blocks": [
+      {
+       "day": 6,
+       "start": 900,
+       "end": 1080
+      }
+     ],
+     "events": []
+    },
+    {
+     "id": "c3",
+     "name": "Club Intramuros de Danza Acuática",
+     "category": "Arte y escena",
+     "when": "Viernes · 10:00–12:00 · espectáculos el domingo",
+     "where": "Estanque de los Fractales, campus de Quandrix",
+     "sponsor": "Adrix y Nev, Gemelos Lanzadores · profesores de Quandrix",
+     "skills": [
+      "Athletics",
+      "Performance"
+     ],
+     "desc": "Nadadores que coreografían bailes en el agua con las canciones de moda.",
+     "president": "Aurora Dawnward (Prismari · 3.º)",
+     "vice": "Matías Ellery (Prismari · 3.º)",
+     "yearEvent": "Espectáculo público a final de curso.",
+     "blocks": [
+      {
+       "day": 7,
+       "start": 600,
+       "end": 720
+      }
+     ],
+     "events": [
+      {
+       "day": 10,
+       "text": "Espectáculos"
+      }
+     ]
+    },
+    {
+     "id": "c4",
+     "name": "Club Intramuros de Silkball",
+     "category": "Deporte",
+     "when": "Jueves y dracones · 15:00–17:30 · partidos el sábado por la mañana",
+     "where": "Campos Intramuros",
+     "sponsor": "Shtomp · gerente del Estadio y de los Campos Intramuros",
+     "skills": [
+      "Athletics",
+      "Intimidation"
+     ],
+     "desc": "Un deporte duro que se juega en campos embarrados con pelotas de seda de araña.",
+     "president": "Javenesh Stoutclaw (Lorehold · 2.º)",
+     "vice": "Melwythorne (Witherbloom · 1.º)",
+     "yearEvent": "Liga interna con partido cada sábado.",
+     "blocks": [
+      {
+       "day": 6,
+       "start": 900,
+       "end": 1050
+      },
+      {
+       "day": 8,
+       "start": 900,
+       "end": 1050
+      }
+     ],
+     "events": [
+      {
+       "day": 9,
+       "text": "Partidos (mañana)"
+      }
+     ]
+    },
+    {
+     "id": "c5",
+     "name": "Club Intramuros de Gimnasia",
+     "category": "Deporte",
+     "when": "Jueves y viernes · 10:00–12:00 · competiciones el domingo",
+     "where": "Gimnasio de Prismari",
+     "sponsor": "Zeph · profesor de la Perfección (Prismari)",
+     "skills": [
+      "Acrobatics",
+      "Performance"
+     ],
+     "desc": "Gimnastas que pulen ejercicios de suelo espectaculares y compiten entre sí.",
+     "president": "Bianca Ibarra (Silverquill · 3.º)",
+     "vice": "Maia Ibarra (Lorehold · 3.º)",
+     "yearEvent": "Competición de suelo una vez por semestre.",
+     "blocks": [
+      {
+       "day": 6,
+       "start": 600,
+       "end": 720
+      },
+      {
+       "day": 7,
+       "start": 600,
+       "end": 720
+      }
+     ],
+     "events": [
+      {
+       "day": 10,
+       "text": "Competiciones"
+      }
+     ]
+    },
+    {
+     "id": "c6",
+     "name": "Sociedad de Levantadores de Hierro",
+     "category": "Deporte",
+     "when": "Jueves, viernes y dracones · 9:00–10:30",
+     "where": "Sala de pesas bajo las gradas del Estadio",
+     "sponsor": "Rock «Earsplitter» · profesor de la Expresión (Prismari)",
+     "skills": [
+      "Athletics",
+      "Medicine"
+     ],
+     "desc": "Culturistas que se ayudan a ganar músculo y amistades aún más fuertes.",
+     "president": "Vaeril Galanodel (Quandrix · 3.º)",
+     "vice": "Eldeth Brawnanvil (Witherbloom · 3.º)",
+     "yearEvent": "Gran competición anual con premios en metálico.",
+     "blocks": [
+      {
+       "day": 6,
+       "start": 540,
+       "end": 630
+      },
+      {
+       "day": 7,
+       "start": 540,
+       "end": 630
+      },
+      {
+       "day": 8,
+       "start": 540,
+       "end": 630
+      }
+     ],
+     "events": []
+    },
+    {
+     "id": "c7",
+     "name": "Animadores de la Torre de Magos",
+     "category": "Deporte",
+     "when": "Viernes · 15:00–17:00 · todos los partidos de Mage Tower (sábado y domingo)",
+     "where": "Estadio de Strixhaven",
+     "sponsor": "Arkin Minexes · instructor de la Expresión (Prismari)",
+     "skills": [
+      "Perception",
+      "Persuasion"
+     ],
+     "desc": "Gritos coordinados, uniformes y espíritu de escuela para animar a los equipos oficiales de Mage Tower.",
+     "president": "Pieza de Mournland (Witherbloom · 3.º)",
+     "vice": "Estía Solsticio (Lorehold · 2.º)",
+     "yearEvent": "Animan cada partido; el gran día es la Batalla de Strixhaven.",
+     "blocks": [
+      {
+       "day": 7,
+       "start": 900,
+       "end": 1020
+      }
+     ],
+     "events": [
+      {
+       "day": 9,
+       "text": "Partidos de Mage Tower"
+      },
+      {
+       "day": 10,
+       "text": "Partidos de Mage Tower"
+      }
+     ]
+    },
+    {
+     "id": "c8",
+     "name": "Sociedad de Lenguas Muertas",
+     "category": "Saber y juegos",
+     "when": "Martes · 18:00–19:30",
+     "where": "Sala de Lectura Oeste, Biblioplex",
+     "sponsor": "Xyla Langnig · profesora del Orden (Lorehold)",
+     "skills": [
+      "Athletics",
+      "History"
+     ],
+     "desc": "Aprenden solos lenguas antiguas y casi extintas con los tomos de la Biblioplex y traducen sus obras favoritas.",
+     "president": "Dak Shra'kt (Lorehold · 3.º)",
+     "vice": "Driope Pezuñaligera (Silverquill · 3.º)",
+     "yearEvent": "Presentación de traducciones al final del curso.",
+     "blocks": [
+      {
+       "day": 2,
+       "start": 1080,
+       "end": 1170
+      }
+     ],
+     "events": []
+    },
+    {
+     "id": "c9",
+     "name": "Sociedad Histórica de la Guardia Dragón",
+     "category": "Saber y juegos",
+     "when": "Lunes · 18:00–19:30, con té y pastas",
+     "where": "Archivo de Lorehold",
+     "sponsor": "Riri Brighteye · profesora del Orden (Lorehold)",
+     "skills": [
+      "Arcana",
+      "History"
+     ],
+     "desc": "Historiadores de todas las épocas que se reúnen a debatir e investigar sus temas favoritos.",
+     "president": "Amara Duskhollow (Lorehold · 3.º)",
+     "vice": "Bhedum «Rampart» Sooviij (Lorehold · 1.º)",
+     "yearEvent": "Una conferencia extra de Riri cada semestre, que aquí sí esperan con ganas.",
+     "blocks": [
+      {
+       "day": 1,
+       "start": 1080,
+       "end": 1170
+      }
+     ],
+     "events": []
+    },
+    {
+     "id": "c10",
+     "name": "Club de Ajedrez Dragón",
+     "category": "Saber y juegos",
+     "when": "Astres 18:00–19:30 · noche del dracones desde las 21:00 hasta la madrugada",
+     "where": "Centro de Actividades de Alumnos, Biblioplex; la noche del dracones, en la Taberna Bow's End",
+     "sponsor": "Renald Rothton · profesor de Quandrix",
+     "skills": [
+      "Deception",
+      "Investigation"
+     ],
+     "desc": "Expertos en ajedrez dragón que analizan estrategias, compiten y prueban variantes caseras de las reglas. Renald no ha perdido nunca.",
+     "president": "Víctor Oakes (Silverquill · 3.º)",
+     "vice": "Dalia Jessup (Lorehold · 3.º)",
+     "yearEvent": "Torneo de primavera. Los de 2.º y 3.º juegan además partidas la noche del dracones, víspera de los días libres, en la Taberna Bow's End, hasta la madrugada.",
+     "blocks": [
+      {
+       "day": 4,
+       "start": 1080,
+       "end": 1170
+      },
+      {
+       "day": 8,
+       "start": 1260,
+       "end": 1560
+      }
+     ],
+     "events": []
+    },
+    {
+     "id": "c11",
+     "name": "Gremio de Rol en Vivo",
+     "category": "Saber y juegos",
+     "when": "Miércoles 18:00–19:30 · partidas en el Commons el domingo",
+     "where": "Archway Commons y la zona de estudio oeste de la Biblioplex",
+     "sponsor": "Rixy · profesora de la Teoría (Quandrix); se disfraza en cada partida",
+     "skills": [
+      "Animal Handling",
+      "Performance"
+     ],
+     "desc": "Mezclan estrategia y teatro, a menudo con mascotas, para representar historias fantásticas con reglas propias.",
+     "president": "Skamos Penumbra (Prismari · 3.º)",
+     "vice": "Bryseis Canción (Lorehold · 3.º)",
+     "yearEvent": "Partidas abiertas en el Commons para cualquiera que se apunte, como «Contempladores contra Behires».",
+     "blocks": [
+      {
+       "day": 5,
+       "start": 1080,
+       "end": 1170
+      }
+     ],
+     "events": [
+      {
+       "day": 10,
+       "text": "Partidas en el Commons"
+      }
+     ]
+    },
+    {
+     "id": "c12",
+     "name": "Strixhaven Star",
+     "category": "Fe, prensa y negocio",
+     "when": "Astres 18:00–19:30 · cierre de edición el último dracones del mes",
+     "where": "Redacción en Effigy Row, campus de Silverquill",
+     "sponsor": "Breena, la Demagoga · profesora de la Sombra (Silverquill), editora",
+     "skills": [
+      "Investigation",
+      "Insight"
+     ],
+     "desc": "Buscadores de la verdad y escritores que cuentan las noticias del campus, entrevistan a gente importante y sacan el periódico mensual.",
+     "president": "Lucan Lightbringer (Silverquill · 3.º)",
+     "vice": "Baggi Grojsh (Witherbloom · 3.º)",
+     "yearEvent": "Un número al mes, repartido por todo el campus.",
+     "blocks": [
+      {
+       "day": 4,
+       "start": 1080,
+       "end": 1170
+      }
+     ],
+     "events": [
+      {
+       "day": 8,
+       "text": "Cierre de edición (último del mes)"
+      }
+     ]
+    },
+    {
+     "id": "c13",
+     "name": "Futuros Emprendedores de Strixhaven",
+     "category": "Fe, prensa y negocio",
+     "when": "Lunes · 18:00–19:30",
+     "where": "Trastienda del Café Firejolt",
+     "sponsor": "Marrick Deepfinder · profesor del Caos (Lorehold)",
+     "skills": [
+      "Insight",
+      "Persuasion"
+     ],
+     "desc": "Discuten teorías de negocio y montan pequeñas empresas que venden a otros alumnos. Lo que ganan paga las actividades del club.",
+     "president": "Kelvex Qelvar (Silverquill · 3.º)",
+     "vice": "Livia Ellery (Quandrix · 3.º)",
+     "yearEvent": "Puesto de venta en la Batalla de Strixhaven.",
+     "blocks": [
+      {
+       "day": 1,
+       "start": 1080,
+       "end": 1170
+      }
+     ],
+     "events": []
+    },
+    {
+     "id": "c14",
+     "name": "Club de Horticultura Fantástica",
+     "category": "Fe, prensa y negocio",
+     "when": "Viernes · 9:00–12:00 · excursiones por portal el sábado",
+     "where": "Jardín de Libros, Biblioplex, y una parcela en Sedgemoor",
+     "sponsor": "Verooja · profesor del Crecimiento (Witherbloom)",
+     "skills": [
+      "Nature",
+      "Survival"
+     ],
+     "desc": "Mezclan magia y jardinería para crear variedades nuevas de plantas, muchas cultivadas en el campus.",
+     "president": "Urzmaktok Grojsh (Witherbloom · 2.º)",
+     "vice": "Dina (Witherbloom · 1.º)",
+     "yearEvent": "Excursiones por portal a otras regiones de Arcavios.",
+     "blocks": [
+      {
+       "day": 7,
+       "start": 540,
+       "end": 720
+      }
+     ],
+     "events": [
+      {
+       "day": 9,
+       "text": "Excursiones por portal"
+      }
+     ]
+    },
+    {
+     "id": "c15",
+     "name": "Magos Estudiantes de la Fe",
+     "category": "Fe, prensa y negocio",
+     "when": "Miércoles · 18:00–19:30",
+     "where": "Sala de Meditación, Biblioplex",
+     "sponsor": "Helioz Sunmane · profesor de la Radiancia (Silverquill)",
+     "skills": [
+      "Insight",
+      "Religion"
+     ],
+     "desc": "Alumnos de muchas fes que comparten oraciones y debates de teología y celebran las fiestas sagradas de los demás.",
+     "president": "Ivesse Ixar (Quandrix · 3.º)",
+     "vice": "Rafael Montero (Witherbloom · 3.º)",
+     "yearEvent": "Celebraciones de festividades a lo largo del año.",
+     "blocks": [
+      {
+       "day": 5,
+       "start": 1080,
+       "end": 1170
+      }
+     ],
+     "events": []
+    },
+    {
+     "id": "c16",
+     "name": "Comité de Organización de Eventos",
+     "category": "Otros clubes",
+     "when": "Lunes · 18:00, despacho de Vida Estudiantil",
+     "where": "",
+     "sponsor": "Zoei · administradora de Vida Estudiantil",
+     "skills": [
+      "Intimidation",
+      "Performance",
+      "Persuasion"
+     ],
+     "desc": "Organizan bailes, fiestas y concursos de talentos, y convencen a otros clubes de que colaboren. Son quienes montan la Semana de Bienvenida.",
+     "president": "Celestine Duskhollow (Silverquill · 3.º)",
+     "vice": "Brindle Bramblecoat (Witherbloom · 3.º)",
+     "yearEvent": "",
+     "blocks": [
+      {
+       "day": 1,
+       "start": 1080,
+       "end": 1170
+      }
+     ],
+     "events": []
+    },
+    {
+     "id": "c17",
+     "name": "Entusiastas de Artefactos Antiguos",
+     "category": "Otros clubes",
+     "when": "Jueves · 15:00, taller de Osgir",
+     "where": "",
+     "sponsor": "Osgir, el Reconstructor · profesor del Orden (Lorehold)",
+     "skills": [
+      "Arcana",
+      "History",
+      "Insight"
+     ],
+     "desc": "Estudian piezas de la colección de Osgir. Él guarda sus réplicas de hallazgos nuevos para enseñarlas en el club.",
+     "president": "Boddynock Murnig (Lorehold · 3.º)",
+     "vice": "Brask Cinderfall (Lorehold · 3.º)",
+     "yearEvent": "",
+     "blocks": [
+      {
+       "day": 6,
+       "start": 900,
+       "end": 1020
+      }
+     ],
+     "events": []
+    },
+    {
+     "id": "c18",
+     "name": "Liga de Aventureros",
+     "category": "Otros clubes",
+     "when": "Arcanes 18:00, Aula 3 de la Biblioplex · salidas de los grupos los sábados y domingos",
+     "where": "",
+     "sponsor": "Verelda Lang · profesora del Crecimiento (Witherbloom)",
+     "skills": [
+      "Nature",
+      "Perception",
+      "Survival"
+     ],
+     "desc": "Aventureros novatos que estudian monstruos clásicos y trampas. Una vez al año, Verelda los lleva a una mazmorra de verdad.",
+     "president": "Noctua Sharpwing (Quandrix · 3.º)",
+     "vice": "Gorra Polvorrojo (Lorehold · 3.º)",
+     "yearEvent": "",
+     "blocks": [
+      {
+       "day": 3,
+       "start": 1080,
+       "end": 1170
+      }
+     ],
+     "events": [
+      {
+       "day": 9,
+       "text": "Salidas de los grupos"
+      },
+      {
+       "day": 10,
+       "text": "Salidas de los grupos"
+      }
+     ]
+    },
+    {
+     "id": "c19",
+     "name": "Club de Zoología de Arcavios",
+     "category": "Otros clubes",
+     "when": "Viernes · 9:00, orillas de Sedgemoor",
+     "where": "",
+     "sponsor": "Kojil el Domador · profesor del Crecimiento (Witherbloom)",
+     "skills": [
+      "Animal Handling",
+      "Nature",
+      "Survival"
+     ],
+     "desc": "Aprenden a cuidar animales de Arcavios. Con Kojil delante, hasta los depredadores se calman.",
+     "president": "Caleb Wren (Quandrix · 3.º)",
+     "vice": "Nerian Brightwood (Quandrix · 3.º)",
+     "yearEvent": "",
+     "blocks": [
+      {
+       "day": 7,
+       "start": 540,
+       "end": 660
+      }
+     ],
+     "events": []
+    },
+    {
+     "id": "c20",
+     "name": "Patrulla del Pantano",
+     "category": "Otros clubes",
+     "when": "Sábado al amanecer, Sedgemoor y la Ciénaga del Castigo",
+     "where": "",
+     "sponsor": "Willowdusk, Vidente de Esencias · profesora de Witherbloom",
+     "skills": [
+      "Nature",
+      "Perception",
+      "Survival"
+     ],
+     "desc": "Acompañan a Willowdusk en sus rondas y aprenden a identificar plantas y huellas.",
+     "president": "Nube Viajera del Clan Sol (Witherbloom · 3.º)",
+     "vice": "Abril Castell (Witherbloom · 2.º)",
+     "yearEvent": "",
+     "blocks": [
+      {
+       "day": 9,
+       "start": 360,
+       "end": 510
+      }
+     ],
+     "events": []
+    },
+    {
+     "id": "c21",
+     "name": "Club de Ingeniería Mecánica",
+     "category": "Otros clubes",
+     "when": "Viernes · 15:00, Sala de Restauración de Lorehold",
+     "where": "",
+     "sponsor": "Losheel, Erudita Mecánica · profesora del Caos (Lorehold)",
+     "skills": [
+      "History",
+      "Insight",
+      "Investigation"
+     ],
+     "desc": "Estudian autómatas, casi siempre con uno de los de Losheel. A final de curso presentan uno propio.",
+     "president": "Campana Plumanegra (Quandrix · 2.º)",
+     "vice": "Aethrin Tessane (Quandrix · 1.º)",
+     "yearEvent": "",
+     "blocks": [
+      {
+       "day": 7,
+       "start": 900,
+       "end": 1020
+      }
+     ],
+     "events": []
+    },
+    {
+     "id": "c22",
+     "name": "Asociación de Lanzadores Competitivos",
+     "category": "Otros clubes",
+     "when": "Jueves · 15:00, campo de tiro tras el Estadio · competiciones el domingo",
+     "where": "",
+     "sponsor": "Liv Brandford · profesora de la Sombra (Silverquill)",
+     "skills": [
+      "Arcana",
+      "spell attacks",
+      "spellcasting ability"
+     ],
+     "desc": "Entrenan puntería mágica contra blancos lejanos y a cubierto. Competición cada semestre, con premio en oro o una varita del mago de guerra.",
+     "president": "Thak Tylk (Prismari · 3.º)",
+     "vice": "Kael Sunderwyn (Prismari · 2.º)",
+     "yearEvent": "",
+     "blocks": [
+      {
+       "day": 6,
+       "start": 900,
+       "end": 1020
+      }
+     ],
+     "events": [
+      {
+       "day": 10,
+       "text": "Competiciones"
+      }
+     ]
+    },
+    {
+     "id": "c23",
+     "name": "Culinarios Unidos",
+     "category": "Otros clubes",
+     "when": "Dracones · 16:00, cocinas del comedor · cena benéfica un domingo",
+     "where": "",
+     "sponsor": "Gyome, Chef Maestro · chef de Witherbloom",
+     "skills": [
+      "Constitution saving throws",
+      "Perception",
+      "Survival"
+     ],
+     "desc": "Recetas nuevas e ingredientes raros. Una vez al año, cena benéfica: el equipo perdedor friega.",
+     "president": "Muddle Mudbutton (Witherbloom · 3.º)",
+     "vice": "Florian Brotealba (Witherbloom · 3.º)",
+     "yearEvent": "",
+     "blocks": [
+      {
+       "day": 8,
+       "start": 960,
+       "end": 1080
+      }
+     ],
+     "events": [
+      {
+       "day": 10,
+       "text": "Cena benéfica (un domingo)"
+      }
+     ]
+    },
+    {
+     "id": "c24",
+     "name": "Grupo de Conjuraciones Monas",
+     "category": "Otros clubes",
+     "when": "Cuando se quiera, azotea de Opus Walk",
+     "where": "",
+     "sponsor": "Veyran, Voz de la Dualidad · profesora de la Perfección (Prismari)",
+     "skills": [
+      "Animal Handling",
+      "Arcana",
+      "Constitution saving throws"
+     ],
+     "desc": "Veyran invoca elementales pequeños y adorables y los alumnos juegan con ellos. Sin compromiso.",
+     "president": "Khetu Alacielo (Quandrix · 3.º)",
+     "vice": "Marta Lockhart (Witherbloom · 3.º)",
+     "yearEvent": "",
+     "blocks": [],
+     "events": []
+    },
+    {
+     "id": "c25",
+     "name": "Cuerpo de Formación de la Guardia Dragón",
+     "category": "Otros clubes",
+     "when": "Jueves y dracones · 7:00–9:00, explanada de los Fundadores",
+     "where": "",
+     "sponsor": "Lianna Flametongue · instructora de la Guardia Dragón (Lorehold)",
+     "skills": [
+      "Athletics",
+      "melee and spell attacks"
+     ],
+     "desc": "Entrenamiento para futuros reclutas de la Guardia Dragón. Algún fin de semana visitan a un dragón fundador.",
+     "president": "Huron Mazewalker (Lorehold · 2.º)",
+     "vice": "Juniper Orejalarga (Lorehold · 2.º)",
+     "yearEvent": "",
+     "blocks": [
+      {
+       "day": 6,
+       "start": 420,
+       "end": 540
+      },
+      {
+       "day": 8,
+       "start": 420,
+       "end": 540
+      }
+     ],
+     "events": []
+    },
+    {
+     "id": "c26",
+     "name": "Sociedad de Poetas Encantadores",
+     "category": "Otros clubes",
+     "when": "Arcanes · 18:00, Scriptorium de Silverquill",
+     "where": "",
+     "sponsor": "Sace Solindiel · profesora de la Radiancia (Silverquill)",
+     "skills": [
+      "Performance",
+      "Persuasion",
+      "Wisdom saving throws"
+     ],
+     "desc": "Estudian y recitan poesía que hechiza al público. Recitales cada semestre, muy concurridos por Silverquill.",
+     "president": "Orrin Ghirapur (Silverquill · 3.º)",
+     "vice": "Nemeia Brasa (Silverquill · 3.º)",
+     "yearEvent": "",
+     "blocks": [
+      {
+       "day": 3,
+       "start": 1080,
+       "end": 1170
+      }
+     ],
+     "events": []
+    },
+    {
+     "id": "c27",
+     "name": "Entusiastas de la Entomología",
+     "category": "Otros clubes",
+     "when": "Miércoles · 18:00, invernadero del Cultivarium",
+     "where": "",
+     "sponsor": "Clem Greenthumb · profesora de Quandrix",
+     "skills": [
+      "Animal Handling",
+      "Insight",
+      "Nature"
+     ],
+     "desc": "Observan insectos que Clem agranda para estudiarlos de cerca.",
+     "president": "Fennel Brightwing (Witherbloom · 3.º)",
+     "vice": "Nivar Gélida (Witherbloom · 3.º)",
+     "yearEvent": "",
+     "blocks": [
+      {
+       "day": 5,
+       "start": 1080,
+       "end": 1170
+      }
+     ],
+     "events": []
+    },
+    {
+     "id": "c28",
+     "name": "Futuros Arquitectos de Arcavios",
+     "category": "Otros clubes",
+     "when": "Martes · 18:00, Torus Hall",
+     "where": "",
+     "sponsor": "Bildra Forheim · profesora de Quandrix",
+     "skills": [
+      "Arcana",
+      "Insight",
+      "Perception"
+     ],
+     "desc": "Debaten estilos de construcción y viajan algún fin de semana a ver edificios de Arcavios.",
+     "president": "Bryseis Vela (Prismari · 3.º)",
+     "vice": "Evren Silverleaf (Quandrix · 3.º)",
+     "yearEvent": "",
+     "blocks": [
+      {
+       "day": 2,
+       "start": 1080,
+       "end": 1170
+      }
+     ],
+     "events": []
+    },
+    {
+     "id": "c29",
+     "name": "Consorcio de Investigación Independiente",
+     "category": "Otros clubes",
+     "when": "Sin reuniones fijas",
+     "where": "",
+     "sponsor": "Venoc Plaguescale · profesor de la Decadencia (Witherbloom)",
+     "skills": [
+      "Arcana",
+      "Deception",
+      "spellcasting ability"
+     ],
+     "desc": "Cada miembro investiga por su cuenta, con el profesor Venoc como patrocinador. No hay reuniones fijas.",
+     "president": "Leth Varo (Quandrix · 2.º)",
+     "vice": "Amber Ungart (Quandrix · 2.º)",
+     "yearEvent": "",
+     "blocks": [],
+     "events": []
+    },
+    {
+     "id": "c30",
+     "name": "Club Intramuros de Moldeado de Agua",
+     "category": "Otros clubes",
+     "when": "Viernes · 15:00, fuentes de Quandrix",
+     "where": "",
+     "sponsor": "Ahkwa · profesora de la Perfección (Prismari)",
+     "skills": [
+      "Arcana",
+      "Performance",
+      "spellcasting ability"
+     ],
+     "desc": "Aquí no baila el alumno sino el agua. Actuación informal una vez al año.",
+     "president": "Rieta Brasa (Prismari · 2.º)",
+     "vice": "Bardin Loderr (Prismari · 2.º)",
+     "yearEvent": "",
+     "blocks": [
+      {
+       "day": 7,
+       "start": 900,
+       "end": 1020
+      }
+     ],
+     "events": []
+    },
+    {
+     "id": "c31",
+     "name": "Club de Culturismo",
+     "category": "Otros clubes",
+     "when": "Jueves y dracones · 10:30–12:30, sala de pesas bajo las gradas del Estadio",
+     "where": "",
+     "sponsor": "Nils, Guardián de la Disciplina · profesor de la Radiancia (Silverquill)",
+     "skills": [
+      "Athletics",
+      "Medicine",
+      "Constitution saving throws"
+     ],
+     "desc": "Culturismo de exhibición: rutinas, dieta y posado. Comparten sala con los Levantadores de Hierro, que van a por la marca; aquí van a por la forma. El profesor Nils exige disciplina de cuartel.",
+     "president": "Kavrun Tuskwise (Lorehold · 2.º)",
+     "vice": "Beatriz Kestrel (Silverquill · 2.º)",
+     "yearEvent": "",
+     "blocks": [
+      {
+       "day": 6,
+       "start": 630,
+       "end": 750
+      },
+      {
+       "day": 8,
+       "start": 630,
+       "end": 750
+      }
+     ],
+     "events": []
+    },
+    {
+     "id": "c32",
+     "name": "Liga de Corredores Extraordinarios",
+     "category": "Otros clubes",
+     "when": "Jueves y viernes 8:00 en la pista del Estadio · carreras el sábado, salida en Archway Commons",
+     "where": "",
+     "sponsor": "Jazack Quickfoot · profesor de Quandrix",
+     "skills": [
+      "Athletics",
+      "Constitution saving throws",
+      "Medicine"
+     ],
+     "desc": "El club de atletismo del campus: velocidad, fondo y saltos en la pista del Estadio, y rutas por el campus el sábado. Carrera anual por categorías.",
+     "president": "Julián Everly (Prismari · 3.º)",
+     "vice": "Navril Ixar (Silverquill · 2.º)",
+     "yearEvent": "",
+     "blocks": [
+      {
+       "day": 6,
+       "start": 480,
+       "end": 540
+      },
+      {
+       "day": 7,
+       "start": 480,
+       "end": 540
+      }
+     ],
+     "events": [
+      {
+       "day": 9,
+       "text": "Carreras"
+      }
+     ]
+    },
+    {
+     "id": "c33",
+     "name": "Orden de la Espada",
+     "category": "Otros clubes",
+     "when": "Viernes y dracones · 10:00–12:00, Sala de Esgrima de Silverquill · torneo un domingo",
+     "where": "",
+     "sponsor": "Tervis Sharpwing · profesor de combate (Lorehold)",
+     "skills": [
+      "Athletics",
+      "Dexterity saving throws",
+      "melee attacks"
+     ],
+     "desc": "Combate con armas marciales: formas y combates de práctica. Torneo anual.",
+     "president": "Ignan Skyward (Lorehold · 3.º)",
+     "vice": "Ankara Naktamun (Lorehold · 2.º)",
+     "yearEvent": "",
+     "blocks": [
+      {
+       "day": 7,
+       "start": 600,
+       "end": 720
+      },
+      {
+       "day": 8,
+       "start": 600,
+       "end": 720
+      }
+     ],
+     "events": [
+      {
+       "day": 10,
+       "text": "Torneo (un domingo)"
+      }
+     ]
+    },
+    {
+     "id": "c34",
+     "name": "Asamblea de Canteros",
+     "category": "Otros clubes",
+     "when": "Jueves · 9:00, patio de estatuas de Lorehold",
+     "where": "",
+     "sponsor": "Hofri Ghostforge · profesor del Orden (Lorehold)",
+     "skills": [
+      "History",
+      "Mason's Tools",
+      "Performance"
+     ],
+     "desc": "Esculpen piedra, casi todos de Lorehold y Prismari. Exposición anual.",
+     "president": "Gorra Polvorrojo (Lorehold · 3.º)",
+     "vice": "Bastian Marlowe (Prismari · 3.º)",
+     "yearEvent": "",
+     "blocks": [
+      {
+       "day": 6,
+       "start": 540,
+       "end": 660
+      }
+     ],
+     "events": []
+    },
+    {
+     "id": "c35",
+     "name": "Asociación de Alquimistas",
+     "category": "Otros clubes",
+     "when": "Viernes · 15:00, laboratorio de Asana",
+     "where": "",
+     "sponsor": "Asana Vargundil · profesora del Crecimiento (Witherbloom)",
+     "skills": [
+      "Arcana",
+      "Medicine",
+      "Nature"
+     ],
+     "desc": "Mezclan ingredientes y apuntan reacciones. A los mejores Asana les ofrece trabajo en su clínica.",
+     "president": "Bryony Wexley (Witherbloom · 3.º)",
+     "vice": "Gideon Northcott (Witherbloom · 3.º)",
+     "yearEvent": "",
+     "blocks": [
+      {
+       "day": 7,
+       "start": 900,
+       "end": 1020
+      }
+     ],
+     "events": []
+    },
+    {
+     "id": "c36",
+     "name": "Club de Debate",
+     "category": "Otros clubes",
+     "when": "Arcanes · 18:00, Sala de Debate de Effigy Row",
+     "where": "",
+     "sponsor": "Luc Brandford · profesor de la Sombra (Silverquill)",
+     "skills": [
+      "Intimidation",
+      "Performance",
+      "Persuasion"
+     ],
+     "desc": "Investigan temas asignados y, a final de semestre, debaten en público.",
+     "president": "Selena Selesnya (Silverquill · 3.º)",
+     "vice": "Tobías Penrose (Silverquill · 3.º)",
+     "yearEvent": "",
+     "blocks": [
+      {
+       "day": 3,
+       "start": 1080,
+       "end": 1170
+      }
+     ],
+     "events": []
+    },
+    {
+     "id": "c37",
+     "name": "Alianza Matemática",
+     "category": "Otros clubes",
+     "when": "Martes · 18:00, Torus Hall",
+     "where": "",
+     "sponsor": "Deekah, Teórica Fractal · profesora de Quandrix",
+     "skills": [
+      "Arcana",
+      "Insight",
+      "Intelligence checks"
+     ],
+     "desc": "Ecuaciones que tardan semanas en resolverse. Concurso anual de velocidad.",
+     "president": "Ysolde Brightwater (Quandrix · 3.º)",
+     "vice": "Wendel Kinscaer (Quandrix · 3.º)",
+     "yearEvent": "",
+     "blocks": [
+      {
+       "day": 2,
+       "start": 1080,
+       "end": 1170
+      }
+     ],
+     "events": []
+    },
+    {
+     "id": "c38",
+     "name": "Club de Preguntas",
+     "category": "Otros clubes",
+     "when": "Astres · 18:00, Aula 3 de la Biblioplex",
+     "where": "",
+     "sponsor": "Orvlo · profesor de Estudios Generales",
+     "skills": [
+      "Arcana",
+      "History",
+      "Insight"
+     ],
+     "desc": "Curiosidades sobre Strixhaven y las escuelas de magia. Concurso por equipos una vez al año.",
+     "president": "Sekhet Oreskos (Quandrix · 3.º)",
+     "vice": "Vohrin Stonemind (Quandrix · 3.º)",
+     "yearEvent": "",
+     "blocks": [
+      {
+       "day": 4,
+       "start": 1080,
+       "end": 1170
+      }
+     ],
+     "events": []
+    },
+    {
+     "id": "c39",
+     "name": "Club de Oratoria",
+     "category": "Otros clubes",
+     "when": "Lunes · 18:00, Aula de Retórica de Silverquill",
+     "where": "",
+     "sponsor": "Smart Mouth · profesor de la Radiancia (Silverquill)",
+     "skills": [
+      "Performance",
+      "Persuasion",
+      "Charisma checks"
+     ],
+     "desc": "Técnicas de discurso con el profesor kenku, que siempre tiene la palabra justa. Concurso anual.",
+     "president": "Imelda Ravensworth (Silverquill · 3.º)",
+     "vice": "Luna Everhart (Silverquill · 3.º)",
+     "yearEvent": "",
+     "blocks": [
+      {
+       "day": 1,
+       "start": 1080,
+       "end": 1170
+      }
+     ],
+     "events": []
+    },
+    {
+     "id": "c40",
+     "name": "Club de Lucha",
+     "category": "Otros clubes",
+     "when": "Dracones · 15:00, patio de prácticas del Arithmodrome · competición un domingo",
+     "where": "",
+     "sponsor": "Ruxa, Profesor Paciente · profesor de Quandrix",
+     "skills": [
+      "Acrobatics",
+      "Athletics",
+      "Insight"
+     ],
+     "desc": "Llaves y escapes sin magia. Competición anual de luchador y de escapista.",
+     "president": "Ithra Luzastral (Silverquill · 3.º)",
+     "vice": "Naivara Ilphelkiir (Lorehold · 3.º)",
+     "yearEvent": "",
+     "blocks": [
+      {
+       "day": 8,
+       "start": 900,
+       "end": 1020
+      }
+     ],
+     "events": [
+      {
+       "day": 10,
+       "text": "Competición (un domingo)"
+      }
+     ]
+    }
+   ],
+   "teams": [
+    {
+     "id": "t0",
+     "name": "Mage Tower · Lorehold",
+     "college": "Lorehold",
+     "when": "Jueves y dracones · 9:00–12:00, Estadio",
+     "coach": "Tervis Sharpwing · profesor de combate (Lorehold)",
+     "mascot": "un espíritu de guerrero atado a un yelmo",
+     "captain": "Vramma Ivoryn (Lorehold · 3.º)",
+     "vice": "Verdeia Brotealba (Lorehold · 3.º)",
+     "desc": "Juegan lento y con muro. Vramma lleva tres años sin perder un artefacto en su mitad del campo.",
+     "blocks": [
+      {
+       "day": 6,
+       "start": 540,
+       "end": 720
+      },
+      {
+       "day": 8,
+       "start": 540,
+       "end": 720
+      }
+     ],
+     "events": [
+      {
+       "day": 9,
+       "text": "Jornada de liga (algunos sábados)"
+      }
+     ]
+    },
+    {
+     "id": "t1",
+     "name": "Mage Tower · Prismari",
+     "college": "Prismari",
+     "when": "Jueves y dracones · 15:00–18:00, Estadio",
+     "coach": "Kael Brasa · profesor de Prismari",
+     "mascot": "un elemental de fuego del tamaño de un gato",
+     "captain": "Brakk Hornbreaker (Prismari · 3.º)",
+     "vice": "Silvane Ombrin (Prismari · 3.º)",
+     "desc": "El equipo más espectacular y el que más faltas comete. Brakk embiste primero y pregunta después.",
+     "blocks": [
+      {
+       "day": 6,
+       "start": 900,
+       "end": 1080
+      },
+      {
+       "day": 8,
+       "start": 900,
+       "end": 1080
+      }
+     ],
+     "events": [
+      {
+       "day": 9,
+       "text": "Jornada de liga (algunos sábados)"
+      }
+     ]
+    },
+    {
+     "id": "t2",
+     "name": "Mage Tower · Quandrix",
+     "college": "Quandrix",
+     "when": "Viernes 9:00–12:00 y jueves 18:00–20:30, Estadio",
+     "coach": "Thessaly Nim · profesora de Quandrix (ayudante en Probabilidad Aplicada al Mage Tower)",
+     "mascot": "un fractal vivo que se divide cuando lo atrapan",
+     "captain": "Lucan Dawnward (Quandrix · 3.º)",
+     "vice": "Hootan Duskwing (Quandrix · 2.º)",
+     "desc": "Juegan con jugadas ensayadas y estadísticas. Si el partido se sale del guion, se bloquean.",
+     "blocks": [
+      {
+       "day": 7,
+       "start": 540,
+       "end": 720
+      },
+      {
+       "day": 6,
+       "start": 1080,
+       "end": 1230
+      }
+     ],
+     "events": [
+      {
+       "day": 9,
+       "text": "Jornada de liga (algunos sábados)"
+      }
+     ]
+    },
+    {
+     "id": "t3",
+     "name": "Mage Tower · Silverquill",
+     "college": "Silverquill",
+     "when": "Viernes 15:00–18:00 y dracones 18:00–20:30, Estadio",
+     "coach": "Serafine Dusklight · profesora de Silverquill (ayudante en Etiqueta del Duelo Mágico)",
+     "mascot": "un cuervo de tinta",
+     "captain": "Torvald Mazewalker (Silverquill · 3.º)",
+     "vice": "Thurk Reedtooth (Silverquill · 3.º)",
+     "desc": "Ganan tanto con insultos mágicos como con jugadas. Torvald es el capitán más limpio de la liga; Thurk, el más sucio.",
+     "blocks": [
+      {
+       "day": 7,
+       "start": 900,
+       "end": 1080
+      },
+      {
+       "day": 8,
+       "start": 1080,
+       "end": 1230
+      }
+     ],
+     "events": [
+      {
+       "day": 9,
+       "text": "Jornada de liga (algunos sábados)"
+      }
+     ]
+    },
+    {
+     "id": "t4",
+     "name": "Mage Tower · Witherbloom",
+     "college": "Witherbloom",
+     "when": "Viernes 18:00–20:30 y dracones al amanecer, entre la niebla, Estadio",
+     "coach": "Kojil el Domador · profesor del Crecimiento (Witherbloom)",
+     "mascot": "un sapo del pantano que escupe ácido",
+     "captain": "Elowen Xiloscient (Witherbloom · 3.º)",
+     "vice": "Pim Alasdeseda (Witherbloom · 3.º)",
+     "desc": "Desgastan al rival: drenan vida, embarran el campo y aguantan hasta el final. Elowen no soporta perder.",
+     "blocks": [
+      {
+       "day": 7,
+       "start": 1080,
+       "end": 1230
+      },
+      {
+       "day": 8,
+       "start": 360,
+       "end": 510
+      }
+     ],
+     "events": [
+      {
+       "day": 9,
+       "text": "Jornada de liga (algunos sábados)"
+      }
+     ]
+    }
+   ],
+   "jobs": [
+    {
+     "id": "j0",
+     "name": "Biblioplex",
+     "desc": "La gran biblioteca. Trabajo tranquilo entre libros que a veces muerden.",
+     "positions": [
+      "Dependiente de libros",
+      "Reponedor",
+      "Camarero del café",
+      "Limpieza",
+      "Jardinero",
+      "Dependiente de la tienda"
+     ],
+     "boss": "Isabough, bibliotecaria jefa",
+     "when": "Tardes de 18:00 a 19:30 en días de clase, jueves a dracones de 15:00 a 19:00, o sábado por la mañana",
+     "shifts": [
+      {
+       "id": "j0_0_1",
+       "label": "Tarde",
+       "day": 1,
+       "start": 1080,
+       "end": 1170
+      },
+      {
+       "id": "j0_0_2",
+       "label": "Tarde",
+       "day": 2,
+       "start": 1080,
+       "end": 1170
+      },
+      {
+       "id": "j0_0_3",
+       "label": "Tarde",
+       "day": 3,
+       "start": 1080,
+       "end": 1170
+      },
+      {
+       "id": "j0_0_4",
+       "label": "Tarde",
+       "day": 4,
+       "start": 1080,
+       "end": 1170
+      },
+      {
+       "id": "j0_0_5",
+       "label": "Tarde",
+       "day": 5,
+       "start": 1080,
+       "end": 1170
+      },
+      {
+       "id": "j0_1_6",
+       "label": "Tarde larga",
+       "day": 6,
+       "start": 900,
+       "end": 1140
+      },
+      {
+       "id": "j0_1_7",
+       "label": "Tarde larga",
+       "day": 7,
+       "start": 900,
+       "end": 1140
+      },
+      {
+       "id": "j0_1_8",
+       "label": "Tarde larga",
+       "day": 8,
+       "start": 900,
+       "end": 1140
+      },
+      {
+       "id": "j0_2_9",
+       "label": "Mañana",
+       "day": 9,
+       "start": 540,
+       "end": 750
+      }
+     ]
+    },
+    {
+     "id": "j1",
+     "name": "Taberna Bow's End",
+     "desc": "Música en directo, comida grasienta y duelos en el solar de atrás. Es el bar de los alumnos mayores.",
+     "positions": [
+      "Subgerente",
+      "Limpieza",
+      "Cocinero",
+      "Recepción",
+      "Camarero"
+     ],
+     "boss": "Tulk «the Bulk» Tusktooth, orco amable pero estricto",
+     "when": "Noches de 19:00 a 23:00 de jueves a domingo (nunca la noche de un día de clase)",
+     "shifts": [
+      {
+       "id": "j1_0_6",
+       "label": "Noche",
+       "day": 6,
+       "start": 1140,
+       "end": 1380
+      },
+      {
+       "id": "j1_0_7",
+       "label": "Noche",
+       "day": 7,
+       "start": 1140,
+       "end": 1380
+      },
+      {
+       "id": "j1_0_8",
+       "label": "Noche",
+       "day": 8,
+       "start": 1140,
+       "end": 1380
+      },
+      {
+       "id": "j1_0_9",
+       "label": "Noche",
+       "day": 9,
+       "start": 1140,
+       "end": 1380
+      },
+      {
+       "id": "j1_0_10",
+       "label": "Noche",
+       "day": 10,
+       "start": 1140,
+       "end": 1380
+      }
+     ]
+    },
+    {
+     "id": "j2",
+     "name": "Terrenos del campus",
+     "desc": "Mantener el campus limpio, algo difícil con cinco colegios lanzando hechizos.",
+     "positions": [
+      "Borrador de grafitis",
+      "Cortacésped",
+      "Recogedor de basura",
+      "Barrendero",
+      "Reparador de estatuas",
+      "Basurero"
+     ],
+     "boss": "Cleaner, el autómata de mantenimiento, y la treant Yedora",
+     "when": "Mañanas de 6:00 a 8:00, antes de clase",
+     "shifts": [
+      {
+       "id": "j2_0_1",
+       "label": "Mañana temprano",
+       "day": 1,
+       "start": 360,
+       "end": 480
+      },
+      {
+       "id": "j2_0_2",
+       "label": "Mañana temprano",
+       "day": 2,
+       "start": 360,
+       "end": 480
+      },
+      {
+       "id": "j2_0_3",
+       "label": "Mañana temprano",
+       "day": 3,
+       "start": 360,
+       "end": 480
+      },
+      {
+       "id": "j2_0_4",
+       "label": "Mañana temprano",
+       "day": 4,
+       "start": 360,
+       "end": 480
+      },
+      {
+       "id": "j2_0_5",
+       "label": "Mañana temprano",
+       "day": 5,
+       "start": 360,
+       "end": 480
+      }
+     ]
+    },
+    {
+     "id": "j3",
+     "name": "Laboratorios mágicos",
+     "desc": "Ayudar en los laboratorios donde los investigadores hacen sus experimentos.",
+     "positions": [
+      "Limpieza",
+      "Preparador de especímenes",
+      "Compañero de laboratorio voluntario"
+     ],
+     "boss": "Melvi Le Donto, administradora de Laboratorios",
+     "when": "Tardes de 18:00 a 19:30 en días de clase; jueves a dracones, de 14:00 a 18:00",
+     "shifts": [
+      {
+       "id": "j3_0_1",
+       "label": "Tarde",
+       "day": 1,
+       "start": 1080,
+       "end": 1170
+      },
+      {
+       "id": "j3_0_2",
+       "label": "Tarde",
+       "day": 2,
+       "start": 1080,
+       "end": 1170
+      },
+      {
+       "id": "j3_0_3",
+       "label": "Tarde",
+       "day": 3,
+       "start": 1080,
+       "end": 1170
+      },
+      {
+       "id": "j3_0_4",
+       "label": "Tarde",
+       "day": 4,
+       "start": 1080,
+       "end": 1170
+      },
+      {
+       "id": "j3_0_5",
+       "label": "Tarde",
+       "day": 5,
+       "start": 1080,
+       "end": 1170
+      },
+      {
+       "id": "j3_1_6",
+       "label": "Tarde larga",
+       "day": 6,
+       "start": 840,
+       "end": 1080
+      },
+      {
+       "id": "j3_1_7",
+       "label": "Tarde larga",
+       "day": 7,
+       "start": 840,
+       "end": 1080
+      },
+      {
+       "id": "j3_1_8",
+       "label": "Tarde larga",
+       "day": 8,
+       "start": 840,
+       "end": 1080
+      }
+     ]
+    },
+    {
+     "id": "j4",
+     "name": "Residencias",
+     "desc": "Las cinco residencias de los colegios. Se trata con todo el mundo y uno se entera de todo.",
+     "positions": [
+      "Limpieza",
+      "Ayudante de eventos",
+      "Recepción",
+      "Monitor de residencia"
+     ],
+     "boss": "Zoei, administradora de Vida Estudiantil",
+     "when": "Noches y guardias de sábado y domingo",
+     "shifts": [
+      {
+       "id": "j4_0_1",
+       "label": "Noche",
+       "day": 1,
+       "start": 1290,
+       "end": 1440
+      },
+      {
+       "id": "j4_0_2",
+       "label": "Noche",
+       "day": 2,
+       "start": 1290,
+       "end": 1440
+      },
+      {
+       "id": "j4_0_3",
+       "label": "Noche",
+       "day": 3,
+       "start": 1290,
+       "end": 1440
+      },
+      {
+       "id": "j4_0_4",
+       "label": "Noche",
+       "day": 4,
+       "start": 1290,
+       "end": 1440
+      },
+      {
+       "id": "j4_0_5",
+       "label": "Noche",
+       "day": 5,
+       "start": 1290,
+       "end": 1440
+      },
+      {
+       "id": "j4_0_6",
+       "label": "Noche",
+       "day": 6,
+       "start": 1290,
+       "end": 1440
+      },
+      {
+       "id": "j4_0_7",
+       "label": "Noche",
+       "day": 7,
+       "start": 1290,
+       "end": 1440
+      },
+      {
+       "id": "j4_0_8",
+       "label": "Noche",
+       "day": 8,
+       "start": 1290,
+       "end": 1440
+      },
+      {
+       "id": "j4_0_9",
+       "label": "Noche",
+       "day": 9,
+       "start": 1290,
+       "end": 1440
+      },
+      {
+       "id": "j4_0_10",
+       "label": "Noche",
+       "day": 10,
+       "start": 1290,
+       "end": 1440
+      },
+      {
+       "id": "j4_1_9",
+       "label": "Guardia",
+       "day": 9,
+       "start": null,
+       "end": null
+      },
+      {
+       "id": "j4_1_10",
+       "label": "Guardia",
+       "day": 10,
+       "start": null,
+       "end": null
+      }
+     ]
+    },
+    {
+     "id": "j5",
+     "name": "Café Firejolt",
+     "desc": "Junto a Archway Commons. El sitio de los del año 0, donde se estudia a base de cafeína.",
+     "positions": [
+      "Barista",
+      "Cajero",
+      "Limpieza",
+      "Camarero"
+     ],
+     "boss": "Ellina, elfa maga, prepara el Firejolt con su magia de fuego",
+     "when": "Mañanas de 7:00 a 8:30 o tardes de 18:00 a 19:30; jueves a dracones, también por la noche",
+     "shifts": [
+      {
+       "id": "j5_0_1",
+       "label": "Mañana",
+       "day": 1,
+       "start": 420,
+       "end": 510
+      },
+      {
+       "id": "j5_0_2",
+       "label": "Mañana",
+       "day": 2,
+       "start": 420,
+       "end": 510
+      },
+      {
+       "id": "j5_0_3",
+       "label": "Mañana",
+       "day": 3,
+       "start": 420,
+       "end": 510
+      },
+      {
+       "id": "j5_0_4",
+       "label": "Mañana",
+       "day": 4,
+       "start": 420,
+       "end": 510
+      },
+      {
+       "id": "j5_0_5",
+       "label": "Mañana",
+       "day": 5,
+       "start": 420,
+       "end": 510
+      },
+      {
+       "id": "j5_0_6",
+       "label": "Mañana",
+       "day": 6,
+       "start": 420,
+       "end": 510
+      },
+      {
+       "id": "j5_0_7",
+       "label": "Mañana",
+       "day": 7,
+       "start": 420,
+       "end": 510
+      },
+      {
+       "id": "j5_0_8",
+       "label": "Mañana",
+       "day": 8,
+       "start": 420,
+       "end": 510
+      },
+      {
+       "id": "j5_0_9",
+       "label": "Mañana",
+       "day": 9,
+       "start": 420,
+       "end": 510
+      },
+      {
+       "id": "j5_0_10",
+       "label": "Mañana",
+       "day": 10,
+       "start": 420,
+       "end": 510
+      },
+      {
+       "id": "j5_1_1",
+       "label": "Tarde",
+       "day": 1,
+       "start": 1080,
+       "end": 1170
+      },
+      {
+       "id": "j5_1_2",
+       "label": "Tarde",
+       "day": 2,
+       "start": 1080,
+       "end": 1170
+      },
+      {
+       "id": "j5_1_3",
+       "label": "Tarde",
+       "day": 3,
+       "start": 1080,
+       "end": 1170
+      },
+      {
+       "id": "j5_1_4",
+       "label": "Tarde",
+       "day": 4,
+       "start": 1080,
+       "end": 1170
+      },
+      {
+       "id": "j5_1_5",
+       "label": "Tarde",
+       "day": 5,
+       "start": 1080,
+       "end": 1170
+      },
+      {
+       "id": "j5_1_6",
+       "label": "Tarde",
+       "day": 6,
+       "start": 1080,
+       "end": 1170
+      },
+      {
+       "id": "j5_1_7",
+       "label": "Tarde",
+       "day": 7,
+       "start": 1080,
+       "end": 1170
+      },
+      {
+       "id": "j5_1_8",
+       "label": "Tarde",
+       "day": 8,
+       "start": 1080,
+       "end": 1170
+      },
+      {
+       "id": "j5_1_9",
+       "label": "Tarde",
+       "day": 9,
+       "start": 1080,
+       "end": 1170
+      },
+      {
+       "id": "j5_1_10",
+       "label": "Tarde",
+       "day": 10,
+       "start": 1080,
+       "end": 1170
+      },
+      {
+       "id": "j5_2_6",
+       "label": "Noche",
+       "day": 6,
+       "start": 1200,
+       "end": 1380
+      },
+      {
+       "id": "j5_2_7",
+       "label": "Noche",
+       "day": 7,
+       "start": 1200,
+       "end": 1380
+      },
+      {
+       "id": "j5_2_8",
+       "label": "Noche",
+       "day": 8,
+       "start": 1200,
+       "end": 1380
+      }
+     ]
+    },
+    {
+     "id": "j6",
+     "name": "Campos Intramuros",
+     "desc": "Donde se juega el silkball y otros deportes menores.",
+     "positions": [
+      "Limpieza",
+      "Control de público",
+      "Ayudante de material",
+      "Jardinero",
+      "Árbitro"
+     ],
+     "boss": "Shtomp, que exige que le llamen «entrenador»",
+     "when": "Tardes de entrenamiento y partidos del sábado",
+     "shifts": [
+      {
+       "id": "j6_0_6",
+       "label": "Entrenamiento",
+       "day": 6,
+       "start": 900,
+       "end": 1050
+      },
+      {
+       "id": "j6_0_8",
+       "label": "Entrenamiento",
+       "day": 8,
+       "start": 900,
+       "end": 1050
+      },
+      {
+       "id": "j6_1_9",
+       "label": "Partidos",
+       "day": 9,
+       "start": 540,
+       "end": 750
+      }
+     ]
+    },
+    {
+     "id": "j7",
+     "name": "Sociedad de Artes Escénicas",
+     "desc": "Teatro, conciertos y espectáculos, sobre todo en el Rose Stage.",
+     "positions": [
+      "Limpieza",
+      "Ayudante general",
+      "Encargado de refrescos",
+      "Tramoyista",
+      "Taquillero",
+      "Acomodador"
+     ],
+     "boss": "Dramitia, directora de Artes Escénicas",
+     "when": "Noches de función y ensayos generales",
+     "shifts": [
+      {
+       "id": "j7_0_6",
+       "label": "Ensayo general",
+       "day": 6,
+       "start": null,
+       "end": null
+      },
+      {
+       "id": "j7_0_7",
+       "label": "Ensayo general",
+       "day": 7,
+       "start": null,
+       "end": null
+      },
+      {
+       "id": "j7_1_10",
+       "label": "Noche de función",
+       "day": 10,
+       "start": null,
+       "end": null
+      }
+     ]
+    },
+    {
+     "id": "j8",
+     "name": "Estadio de Strixhaven",
+     "desc": "Miles de personas ven aquí los partidos de Mage Tower.",
+     "positions": [
+      "Limpieza",
+      "Ayudante de animación",
+      "Ayudante de material",
+      "Jardinero",
+      "Encargado de refrescos",
+      "Taquillero",
+      "Acomodador"
+     ],
+     "boss": "Shtomp, gerente del Estadio",
+     "when": "Días de partido (sábado y domingo) y montajes del jueves al dracones",
+     "shifts": [
+      {
+       "id": "j8_0_6",
+       "label": "Montaje",
+       "day": 6,
+       "start": null,
+       "end": null
+      },
+      {
+       "id": "j8_0_7",
+       "label": "Montaje",
+       "day": 7,
+       "start": null,
+       "end": null
+      },
+      {
+       "id": "j8_0_8",
+       "label": "Montaje",
+       "day": 8,
+       "start": null,
+       "end": null
+      },
+      {
+       "id": "j8_1_9",
+       "label": "Día de partido",
+       "day": 9,
+       "start": null,
+       "end": null
+      },
+      {
+       "id": "j8_1_10",
+       "label": "Día de partido",
+       "day": 10,
+       "start": null,
+       "end": null
+      }
+     ]
+    },
+    {
+     "id": "j9",
+     "name": "Sedgemoor y el bayou",
+     "desc": "Cuidar el pantano de Witherbloom: limpiar los caminos de tablones, vigilar las plantas peligrosas y recoger componentes para los laboratorios. Se trabaja en cuadrilla, nunca a solas.",
+     "positions": [
+      "Cuidador del bayou",
+      "Recolector de componentes",
+      "Guía de los caminos de tablones"
+     ],
+     "boss": "Profesora Willowdusk; Morrow Pike es el jefe de cuadrilla",
+     "when": "Al amanecer (antes de las 8:30) o al atardecer (18:00–19:30), y los sábados por la mañana",
+     "shifts": [
+      {
+       "id": "j9_0_1",
+       "label": "Amanecer",
+       "day": 1,
+       "start": 360,
+       "end": 510
+      },
+      {
+       "id": "j9_0_2",
+       "label": "Amanecer",
+       "day": 2,
+       "start": 360,
+       "end": 510
+      },
+      {
+       "id": "j9_0_3",
+       "label": "Amanecer",
+       "day": 3,
+       "start": 360,
+       "end": 510
+      },
+      {
+       "id": "j9_0_4",
+       "label": "Amanecer",
+       "day": 4,
+       "start": 360,
+       "end": 510
+      },
+      {
+       "id": "j9_0_5",
+       "label": "Amanecer",
+       "day": 5,
+       "start": 360,
+       "end": 510
+      },
+      {
+       "id": "j9_0_6",
+       "label": "Amanecer",
+       "day": 6,
+       "start": 360,
+       "end": 510
+      },
+      {
+       "id": "j9_0_7",
+       "label": "Amanecer",
+       "day": 7,
+       "start": 360,
+       "end": 510
+      },
+      {
+       "id": "j9_0_8",
+       "label": "Amanecer",
+       "day": 8,
+       "start": 360,
+       "end": 510
+      },
+      {
+       "id": "j9_0_9",
+       "label": "Amanecer",
+       "day": 9,
+       "start": 360,
+       "end": 510
+      },
+      {
+       "id": "j9_0_10",
+       "label": "Amanecer",
+       "day": 10,
+       "start": 360,
+       "end": 510
+      },
+      {
+       "id": "j9_1_1",
+       "label": "Atardecer",
+       "day": 1,
+       "start": 1080,
+       "end": 1170
+      },
+      {
+       "id": "j9_1_2",
+       "label": "Atardecer",
+       "day": 2,
+       "start": 1080,
+       "end": 1170
+      },
+      {
+       "id": "j9_1_3",
+       "label": "Atardecer",
+       "day": 3,
+       "start": 1080,
+       "end": 1170
+      },
+      {
+       "id": "j9_1_4",
+       "label": "Atardecer",
+       "day": 4,
+       "start": 1080,
+       "end": 1170
+      },
+      {
+       "id": "j9_1_5",
+       "label": "Atardecer",
+       "day": 5,
+       "start": 1080,
+       "end": 1170
+      },
+      {
+       "id": "j9_1_6",
+       "label": "Atardecer",
+       "day": 6,
+       "start": 1080,
+       "end": 1170
+      },
+      {
+       "id": "j9_1_7",
+       "label": "Atardecer",
+       "day": 7,
+       "start": 1080,
+       "end": 1170
+      },
+      {
+       "id": "j9_1_8",
+       "label": "Atardecer",
+       "day": 8,
+       "start": 1080,
+       "end": 1170
+      },
+      {
+       "id": "j9_1_9",
+       "label": "Atardecer",
+       "day": 9,
+       "start": 1080,
+       "end": 1170
+      },
+      {
+       "id": "j9_1_10",
+       "label": "Atardecer",
+       "day": 10,
+       "start": 1080,
+       "end": 1170
+      },
+      {
+       "id": "j9_2_9",
+       "label": "Mañana",
+       "day": 9,
+       "start": 540,
+       "end": 750
+      }
+     ]
+    }
+   ],
+   "guide": [
+    {
+     "title": "Fechas del primer semestre",
+     "text": "Arcanes 13 de septiembre, 16:00: último momento para entregar las optativas (mostrador B4 de la Biblioplex).\nAstres 14 de septiembre: empiezan las clases.\nLas tres primeras semanas son de prueba: puedes asistir, cambiar o dejar optativas.\nDracones 8 de octubre: cierre de altas y bajas, al terminar la tercera semana. Desde ahí el horario queda fijo y dejar una clase cuenta como suspenso.\nEl semestre va del 14 de septiembre al 30 de noviembre (8 semanas). Cada semestre vuelves a elegir optativas."
+    },
+    {
+     "title": "Optativas y colegio",
+     "text": "Al final del año declaras tu colegio. Ninguna optativa es requisito, pero ayudan a decidir. Cada colegio tiene una clase magistral (código 101). Si dudas, la profesora Mavinda Sharpbeak, orientadora del Año 0, atiende en la Oficina de Registro.\nLas optativas de Nivel 2.º año se dan con los alumnos de 2.º y solo tienen 4 plazas para el Año 0. No hay límite de cuántas llevar, pero el DM no lo recomienda: son pesadas."
+    },
+    {
+     "title": "Checks de clase y exámenes",
+     "text": "Las clases tienen checks de 2d6, igual que los exámenes.\nDC de una clase normal: 3. DC de una optativa de Nivel 2.º año: 7 (al inicio).\nCuanto más estudias y mejor te va en clase, más dados ganas: 1d4, 1d6 y más (anótalos en Mis clases y checks).\nAlgunos cursos dan media proficiency en una skill si te va bien (anótala en Mis clases y checks)."
+    },
+    {
+     "title": "Clubes",
+     "text": "Cada club da un Student Die (d4) para sumar a una prueba con una de sus habilidades: se tira después del d20, antes de saber el resultado, y se recupera con un Long Rest.\nEn cada club y cada trabajo ganas un Relationship Point (bueno o malo, tú eliges) con alguien de ahí.\nPuedes dejar un club cuando quieras, pero pierdes lo que te da.\nQuien suspende un examen y va a tutorías pierde sus clubes y su trabajo hasta aprobar un examen.\nDías 1 a 5: reuniones cortas a las 18:00. Días 6 a 8: entrenamientos largos, talleres y laboratorios. Días 9 y 10: partidos, torneos, conciertos, funciones, fiestas y salidas."
+    },
+    {
+     "title": "Mage Tower",
+     "text": "Cada colegio tiene su equipo y estar en él cuenta como club. Juegan cinco por bando. Los de Año 0 solo entran como suplentes; las pruebas se anuncian en la Semana de Bienvenida. Solo puedes estar en un equipo.\nMage Tower es el único deporte con beca completa. Los demás deportes dan media beca: 2 gp por semana.\nNo da Student Die: da un mini boon o «favor» que define el DM."
+    },
+    {
+     "title": "Trabajos",
+     "text": "Los anuncios se cuelgan en el tablón del despacho de Zoei durante la Semana de Bienvenida. Todo trabajo paga 5 gp al empezar cada semana, sea cual sea el puesto; quien lo deja cobra hasta el final de esa semana. Se puede cambiar de trabajo a mitad de curso, pero solo se puede tener uno. En el primer semestre (8 semanas) son 40 gp."
+    },
+    {
+     "title": "Consejo Estudiantil",
+     "text": "Un representante por colegio, elegido por sus compañeros. Representa al alumnado ante profesores y decanos, reparte el presupuesto de los clubes, aprueba clubes nuevos y organiza con Zoei los grandes eventos. Cada colegio tiene un voto; la presidenta desempata. Los de Año 0 llevan sus quejas a la monitora de su residencia.\nAsesora: Zoei (sin voto). Reuniones: día 1 de cada mes, 18:00, Sala del Consejo Estudiantil, planta baja de la Biblioplex.\nLuna Everhart (Silverquill · 3.º): presidenta, representante de Silverquill.\nQuintorius «Quint» Kand (Lorehold · 1.º): representante de Lorehold.\nLeth Varo (Quandrix · 2.º): representante de Quandrix.\nMarisol Quenby (Prismari · 3.º): representante de Prismari.\nBryony Wexley (Witherbloom · 3.º): representante de Witherbloom.\nImelda Ravensworth (Silverquill · 3.º): secretaria, sin voto."
+    },
+    {
+     "title": "Grupos de aventureros",
+     "text": "Registrados en la Liga de Aventureros (profesora Verelda Lang). Salir con uno cuenta como estar en la Liga; si buscas grupo, pregunta en la reunión del arcanes.\nLa Guardia del Ocaso (veteranos, Lorehold): bajaron al nivel más hondo de Pillardrop y volvieron con el espíritu de un general antiguo que les da órdenes. Líder Gorra Polvorrojo (3.º), segundo Ignan Skyward (3.º).\nLa Tinta Roja (veteranos, Silverquill, Witherbloom y Prismari): aceptan encargos discretos de profesores y firman con tinta roja. Líder Nemeia Brasa (Silverquill · 3.º), segundo Baggi Grojsh (Witherbloom · 3.º).\nEl Teorema Errante (veteranos, Quandrix): el grupo de más nivel; cartografiaron una grieta fractal bajo el Arithmodrome. Líder Noctua Sharpwing (3.º), segundo Kelvar Novijen (3.º).\nChispa y Pluma (nuevos, mixto): aceptan cualquier encargo por 10 gp. Líder Tuerca Delta-Once (Lorehold · 2.º), segundo Garra Pelogris (Quandrix · 2.º).\nLos del Pantano (nuevos, Witherbloom): pasaron una noche en la Ciénaga del Castigo subidos a un árbol. Líder Gorra Pezuñahierro (1.º), segundo Tamsen Silverleaf (1.º).\nSin Colegio Todavía (nuevos, Año 0): se conocieron perdidos en la orientación. Líder Lobo Pelogris, segunda Mara Ashgrove."
+    }
+   ]
+  },
+  "updatedAt": "2026-11-27T18:00:00.000Z",
+  "sourceUrl": "https://raw.githubusercontent.com/Cuts01/strixhaven-campaign/main/campaign.json"
+ }
+}

@@ -1,0 +1,824 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "type": "object",
+ "properties": {
+  "format": {
+   "type": "string",
+   "const": "dndsheet-campaign"
+  },
+  "version": {
+   "type": "integer",
+   "minimum": -9007199254740991,
+   "maximum": 9007199254740991
+  },
+  "campaign": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "name": {
+     "default": "",
+     "type": "string",
+     "maxLength": 120
+    },
+    "dm": {
+     "default": "",
+     "type": "string",
+     "maxLength": 120
+    },
+    "notes": {
+     "default": "",
+     "description": "Detalles y house rules",
+     "type": "string",
+     "maxLength": 8000
+    },
+    "strixhaven": {
+     "default": false,
+     "type": "boolean"
+    },
+    "calendar": {
+     "default": {
+      "dayNames": [
+       "Día 1",
+       "Día 2",
+       "Día 3",
+       "Día 4",
+       "Día 5",
+       "Día 6",
+       "Día 7",
+       "Día 8",
+       "Día 9",
+       "Día 10"
+      ],
+      "term": "",
+      "start": null,
+      "monthDays": 30,
+      "monthNames": [],
+      "week": 1,
+      "day": 1
+     },
+     "type": "object",
+     "properties": {
+      "dayNames": {
+       "default": [
+        "Día 1",
+        "Día 2",
+        "Día 3",
+        "Día 4",
+        "Día 5",
+        "Día 6",
+        "Día 7",
+        "Día 8",
+        "Día 9",
+        "Día 10"
+       ],
+       "minItems": 10,
+       "maxItems": 10,
+       "type": "array",
+       "items": {
+        "type": "string",
+        "maxLength": 40
+       }
+      },
+      "term": {
+       "default": "",
+       "description": "Ej. Year 1, Fall term",
+       "type": "string",
+       "maxLength": 80
+      },
+      "start": {
+       "default": null,
+       "anyOf": [
+        {
+         "type": "object",
+         "properties": {
+          "day": {
+           "type": "integer",
+           "minimum": 1,
+           "maximum": 60
+          },
+          "month": {
+           "type": "integer",
+           "minimum": 1,
+           "maximum": 20
+          },
+          "year": {
+           "default": 0,
+           "type": "integer",
+           "minimum": -9007199254740991,
+           "maximum": 9007199254740991
+          }
+         },
+         "required": [
+          "day",
+          "month"
+         ]
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "monthDays": {
+       "default": 30,
+       "type": "integer",
+       "minimum": 10,
+       "maximum": 60
+      },
+      "monthNames": {
+       "default": [
+        "enero",
+        "febrero",
+        "marzo",
+        "abril",
+        "mayo",
+        "junio",
+        "julio",
+        "agosto",
+        "septiembre",
+        "octubre",
+        "noviembre",
+        "diciembre"
+       ],
+       "type": "array",
+       "items": {
+        "type": "string",
+        "maxLength": 30
+       }
+      },
+      "week": {
+       "default": 1,
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 9007199254740991
+      },
+      "day": {
+       "default": 1,
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 10
+      }
+     }
+    },
+    "events": {
+     "default": [],
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "week": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9007199254740991
+       },
+       "day": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 10
+       },
+       "title": {
+        "default": "",
+        "type": "string",
+        "maxLength": 200
+       },
+       "notes": {
+        "default": "",
+        "type": "string",
+        "maxLength": 2000
+       }
+      },
+      "required": [
+       "id",
+       "week",
+       "day"
+      ]
+     }
+    },
+    "catalog": {
+     "default": null,
+     "anyOf": [
+      {
+       "type": "object",
+       "properties": {
+        "dayTypes": {
+         "default": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+         ],
+         "minItems": 10,
+         "maxItems": 10,
+         "type": "array",
+         "items": {
+          "type": "string",
+          "maxLength": 30
+         }
+        },
+        "rules": {
+         "default": {
+          "minElectives": 1,
+          "maxElectives": 3,
+          "maxLevel2": 1,
+          "maxClubs": 2,
+          "maxJobs": 1,
+          "teamCountsAsClub": true,
+          "jobUsesClubSlot": false,
+          "scholarshipReplacesJob": true,
+          "teamGivesDie": false,
+          "teamScholarship": "",
+          "otherScholarship": "",
+          "teamPerk": "",
+          "classDC": 0,
+          "level2DC": 0,
+          "checkDice": "",
+          "studyDice": [
+           "d4",
+           "d6",
+           "d8"
+          ],
+          "pay": ""
+         },
+         "type": "object",
+         "properties": {
+          "minElectives": {
+           "default": 1,
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 9007199254740991
+          },
+          "maxElectives": {
+           "default": 3,
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 9007199254740991
+          },
+          "maxLevel2": {
+           "default": 1,
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 9007199254740991
+          },
+          "maxClubs": {
+           "default": 2,
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 9007199254740991
+          },
+          "maxJobs": {
+           "default": 1,
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 9007199254740991
+          },
+          "teamCountsAsClub": {
+           "default": true,
+           "type": "boolean"
+          },
+          "jobUsesClubSlot": {
+           "default": false,
+           "description": "Regla del libro: dos clubes, o un club y un trabajo",
+           "type": "boolean"
+          },
+          "scholarshipReplacesJob": {
+           "default": true,
+           "type": "boolean"
+          },
+          "teamGivesDie": {
+           "default": false,
+           "description": "El equipo de Mage Tower da Student Die",
+           "type": "boolean"
+          },
+          "teamScholarship": {
+           "default": "",
+           "description": "Beca del equipo de Mage Tower, ej. Beca completa",
+           "type": "string",
+           "maxLength": 120
+          },
+          "otherScholarship": {
+           "default": "",
+           "description": "Beca de otros deportes, ej. Media beca: 2 gp por semana",
+           "type": "string",
+           "maxLength": 120
+          },
+          "teamPerk": {
+           "default": "",
+           "description": "Lo que da el equipo en lugar del dado (ej. un favor)",
+           "type": "string",
+           "maxLength": 300
+          },
+          "classDC": {
+           "default": 0,
+           "description": "DC de los checks de clase (2d6); 0: sin checks",
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 9007199254740991
+          },
+          "level2DC": {
+           "default": 0,
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 9007199254740991
+          },
+          "checkDice": {
+           "default": "",
+           "description": "Dados del check de clase, ej. 2d6",
+           "type": "string",
+           "maxLength": 40
+          },
+          "studyDice": {
+           "default": [
+            "d4",
+            "d6",
+            "d8"
+           ],
+           "description": "Dados que se ganan estudiando",
+           "type": "array",
+           "items": {
+            "type": "string",
+            "maxLength": 10
+           }
+          },
+          "pay": {
+           "default": "",
+           "type": "string",
+           "maxLength": 80
+          }
+         }
+        },
+        "courses": {
+         "default": [],
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "type": "string"
+           },
+           "code": {
+            "default": "",
+            "type": "string",
+            "maxLength": 20
+           },
+           "name": {
+            "default": "",
+            "type": "string",
+            "maxLength": 200
+           },
+           "college": {
+            "default": "",
+            "type": "string",
+            "maxLength": 60
+           },
+           "required": {
+            "default": false,
+            "type": "boolean"
+           },
+           "level2": {
+            "default": false,
+            "description": "Nivel 2.º año: cuenta para el límite maxLevel2",
+            "type": "boolean"
+           },
+           "desc": {
+            "default": "",
+            "type": "string",
+            "maxLength": 2000
+           },
+           "room": {
+            "default": "",
+            "type": "string",
+            "maxLength": 200
+           },
+           "prof": {
+            "default": "",
+            "type": "string",
+            "maxLength": 200
+           },
+           "blocks": {
+            "default": [],
+            "type": "array",
+            "items": {
+             "type": "object",
+             "properties": {
+              "day": {
+               "type": "integer",
+               "minimum": 1,
+               "maximum": 10
+              },
+              "start": {
+               "type": "integer",
+               "minimum": 0,
+               "maximum": 9007199254740991
+              },
+              "end": {
+               "type": "integer",
+               "minimum": 0,
+               "maximum": 9007199254740991
+              }
+             },
+             "required": [
+              "day",
+              "start",
+              "end"
+             ]
+            }
+           }
+          },
+          "required": [
+           "id"
+          ]
+         }
+        },
+        "clubs": {
+         "default": [],
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "type": "string"
+           },
+           "name": {
+            "default": "",
+            "type": "string",
+            "maxLength": 200
+           },
+           "category": {
+            "default": "",
+            "type": "string",
+            "maxLength": 80
+           },
+           "when": {
+            "default": "",
+            "type": "string",
+            "maxLength": 300
+           },
+           "where": {
+            "default": "",
+            "type": "string",
+            "maxLength": 300
+           },
+           "sponsor": {
+            "default": "",
+            "type": "string",
+            "maxLength": 300
+           },
+           "skills": {
+            "default": [],
+            "description": "Habilidades del Student Die",
+            "type": "array",
+            "items": {
+             "type": "string",
+             "maxLength": 80
+            }
+           },
+           "desc": {
+            "default": "",
+            "type": "string",
+            "maxLength": 2000
+           },
+           "president": {
+            "default": "",
+            "type": "string",
+            "maxLength": 200
+           },
+           "vice": {
+            "default": "",
+            "type": "string",
+            "maxLength": 200
+           },
+           "yearEvent": {
+            "default": "",
+            "type": "string",
+            "maxLength": 500
+           },
+           "blocks": {
+            "default": [],
+            "type": "array",
+            "items": {
+             "type": "object",
+             "properties": {
+              "day": {
+               "type": "integer",
+               "minimum": 1,
+               "maximum": 10
+              },
+              "start": {
+               "type": "integer",
+               "minimum": 0,
+               "maximum": 9007199254740991
+              },
+              "end": {
+               "type": "integer",
+               "minimum": 0,
+               "maximum": 9007199254740991
+              }
+             },
+             "required": [
+              "day",
+              "start",
+              "end"
+             ]
+            }
+           },
+           "events": {
+            "default": [],
+            "type": "array",
+            "items": {
+             "type": "object",
+             "properties": {
+              "day": {
+               "type": "integer",
+               "minimum": 1,
+               "maximum": 10
+              },
+              "text": {
+               "default": "",
+               "type": "string",
+               "maxLength": 200
+              }
+             },
+             "required": [
+              "day"
+             ]
+            }
+           }
+          },
+          "required": [
+           "id"
+          ]
+         }
+        },
+        "teams": {
+         "default": [],
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "type": "string"
+           },
+           "name": {
+            "default": "",
+            "type": "string",
+            "maxLength": 200
+           },
+           "college": {
+            "default": "",
+            "type": "string",
+            "maxLength": 60
+           },
+           "when": {
+            "default": "",
+            "type": "string",
+            "maxLength": 300
+           },
+           "coach": {
+            "default": "",
+            "type": "string",
+            "maxLength": 300
+           },
+           "mascot": {
+            "default": "",
+            "type": "string",
+            "maxLength": 200
+           },
+           "captain": {
+            "default": "",
+            "type": "string",
+            "maxLength": 200
+           },
+           "vice": {
+            "default": "",
+            "type": "string",
+            "maxLength": 200
+           },
+           "desc": {
+            "default": "",
+            "type": "string",
+            "maxLength": 2000
+           },
+           "blocks": {
+            "default": [],
+            "type": "array",
+            "items": {
+             "type": "object",
+             "properties": {
+              "day": {
+               "type": "integer",
+               "minimum": 1,
+               "maximum": 10
+              },
+              "start": {
+               "type": "integer",
+               "minimum": 0,
+               "maximum": 9007199254740991
+              },
+              "end": {
+               "type": "integer",
+               "minimum": 0,
+               "maximum": 9007199254740991
+              }
+             },
+             "required": [
+              "day",
+              "start",
+              "end"
+             ]
+            }
+           },
+           "events": {
+            "default": [],
+            "type": "array",
+            "items": {
+             "type": "object",
+             "properties": {
+              "day": {
+               "type": "integer",
+               "minimum": 1,
+               "maximum": 10
+              },
+              "text": {
+               "default": "",
+               "type": "string",
+               "maxLength": 200
+              }
+             },
+             "required": [
+              "day"
+             ]
+            }
+           }
+          },
+          "required": [
+           "id"
+          ]
+         }
+        },
+        "jobs": {
+         "default": [],
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "type": "string"
+           },
+           "name": {
+            "default": "",
+            "type": "string",
+            "maxLength": 200
+           },
+           "desc": {
+            "default": "",
+            "type": "string",
+            "maxLength": 2000
+           },
+           "positions": {
+            "default": [],
+            "type": "array",
+            "items": {
+             "type": "string",
+             "maxLength": 120
+            }
+           },
+           "boss": {
+            "default": "",
+            "type": "string",
+            "maxLength": 300
+           },
+           "when": {
+            "default": "",
+            "type": "string",
+            "maxLength": 300
+           },
+           "shifts": {
+            "default": [],
+            "type": "array",
+            "items": {
+             "type": "object",
+             "properties": {
+              "id": {
+               "type": "string"
+              },
+              "label": {
+               "default": "",
+               "type": "string",
+               "maxLength": 80
+              },
+              "day": {
+               "type": "integer",
+               "minimum": 1,
+               "maximum": 10
+              },
+              "start": {
+               "default": null,
+               "description": "null: hora a convenir",
+               "anyOf": [
+                {
+                 "type": "integer",
+                 "minimum": 0,
+                 "maximum": 9007199254740991
+                },
+                {
+                 "type": "null"
+                }
+               ]
+              },
+              "end": {
+               "default": null,
+               "anyOf": [
+                {
+                 "type": "integer",
+                 "minimum": 0,
+                 "maximum": 9007199254740991
+                },
+                {
+                 "type": "null"
+                }
+               ]
+              }
+             },
+             "required": [
+              "id",
+              "day"
+             ]
+            }
+           }
+          },
+          "required": [
+           "id"
+          ]
+         }
+        },
+        "guide": {
+         "default": [],
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "title": {
+            "default": "",
+            "type": "string",
+            "maxLength": 120
+           },
+           "text": {
+            "default": "",
+            "type": "string",
+            "maxLength": 6000
+           },
+           "image": {
+            "default": "",
+            "description": "Ruta en el repo (images/mapa.png) o URL",
+            "type": "string",
+            "maxLength": 500
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "sourceUrl": {
+     "default": "",
+     "type": "string",
+     "maxLength": 500
+    },
+    "sourceVersion": {
+     "default": "",
+     "type": "string"
+    },
+    "lastSync": {
+     "default": "",
+     "type": "string"
+    },
+    "updatedAt": {
+     "default": "",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  }
+ },
+ "required": [
+  "format",
+  "version",
+  "campaign"
+ ]
+}
