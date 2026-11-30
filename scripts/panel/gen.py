@@ -12,6 +12,7 @@ e = html.escape
 FECHA = "30 de noviembre de 2026"
 NEWS = [
     ("30 nov.", "Calendario: ya salen las fiestas y los feriados de Heavenfell (Altacosecha, Día de la Carta, Pleno Invierno…). En Orrithia, solo las fechas que conoce todo el mundo."),
+    ("30 nov.", "Nueva hoja de Evaluación (en Horario): pruebas menores con 2d6, Puntos de Preparación y examen final con d20, con tu hoja de seguimiento."),
     ("30 nov.", "Los cursos y los clubes duran todo el año: se eligen una vez, en septiembre. El trabajo se puede dejar cuando quieras."),
     ("30 nov.", "Relaciones: al escribir un nombre salen sugerencias para elegir rápido."),
     ("30 nov.", "El portal pasa a ser un panel: todo se ve aquí mismo, por pestañas. Nueva pestaña de Relaciones."),
@@ -24,6 +25,7 @@ FRAMES = {
     "catalogo": ("cursos/catalogo-de-cursos.html", "auto"),
     "inscripcion": ("cursos/inscripcion-ano-0.html", "auto"),
     "planificador": ("planificador/planificador-decenal.html", "auto"),
+    "evaluacion": ("evaluacion/evaluacion.html", "auto"),
     "decena": ("calendario-decenal/calendario-decenal.html", "auto"),
     "orrithia": ("calendario-de-orrithia/eventos-conocidos.html", "auto"),
     "lideres": ("lideres-de-clubes/lideres-de-clubes.html", "auto"),
