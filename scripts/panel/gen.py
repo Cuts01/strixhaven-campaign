@@ -20,6 +20,7 @@ FRAMES = {
     "inscripcion": ("cursos/inscripcion-ano-0.html", "auto"),
     "planificador": ("planificador/planificador-decenal.html", "auto"),
     "evaluacion": ("evaluacion/evaluacion.html", "auto"),
+    "seguimiento": ("seguimiento/hoja-de-seguimiento.html", "auto"),
     "temario": ("temario/temario.html", "auto"),
     "decena": ("calendario-decenal/calendario-decenal.html", "auto"),
     "orrithia": ("calendario-de-orrithia/eventos-conocidos.html", "auto"),
