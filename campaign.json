@@ -3944,6 +3944,10 @@
    "news": [
     {
      "date": "1 dic.",
+     "text": "Hoja de seguimiento (Panel del Alumno, Horario > Seguimiento): cada curso que agregas ahora muestra sus tareas de cada decena (qué tipo de trabajo y qué día), junto a tus resultados, PP y bonos."
+    },
+    {
+     "date": "1 dic.",
      "text": "Exámenes finales: el dado extra con el que llegas al final de un curso también cuenta. Con 1d4 ganas +1 extra, con 1d6 un reroll y con 1d6 + 1d4 ambos. Se suma al +1 por cada 3 PP."
     },
     {
