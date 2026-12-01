@@ -22,6 +22,7 @@ FRAMES = {
     "evaluacion": ("evaluacion/evaluacion.html", "auto"),
     "seguimiento": ("seguimiento/hoja-de-seguimiento.html", "auto"),
     "temario": ("temario/temario.html", "auto"),
+    "tareas": ("tareas/tareas-de-cada-decena.html", "auto"),
     "decena": ("calendario-decenal/calendario-decenal.html", "auto"),
     "orrithia": ("calendario-de-orrithia/eventos-conocidos.html", "auto"),
     "lideres": ("lideres-de-clubes/lideres-de-clubes.html", "auto"),

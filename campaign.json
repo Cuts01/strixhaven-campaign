@@ -3889,6 +3889,12 @@
      "group": "horario"
     },
     {
+     "title": "Tareas de cada decena",
+     "desc": "Qué entregas o haces en cada curso cada decena (práctica, tarea, cuestionario, laboratorio o proyecto) y qué día, más los parciales y finales.",
+     "path": "documentos/tareas/tareas-de-cada-decena.html",
+     "group": "horario"
+    },
+    {
      "title": "Catálogo de cursos",
      "desc": "Todos los cursos de Strixhaven.",
      "path": "documentos/cursos/catalogo-de-cursos.html",
@@ -3938,6 +3944,10 @@
     }
    ],
    "news": [
+    {
+     "date": "1 dic.",
+     "text": "Nuevo en Campaña > Horario: «Tareas de cada decena», con lo que toca entregar o hacer en cada curso cada decena y qué día."
+    },
     {
      "date": "1 dic.",
      "text": "Mapas: el mapa de Strixhaven ya solo dice dónde queda cada colegio. Lo que hay en cada campus está en Mapas > Campus de los colegios."
