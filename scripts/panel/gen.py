@@ -9,7 +9,7 @@ OUT = pathlib.Path(sys.argv[3])
 HERE = pathlib.Path(__file__).parent
 e = html.escape
 
-FECHA = "30 de noviembre de 2026"
+FECHA = "1 de diciembre de 2026"
 # Novedades: viven en campaign.json (catalog.news) para que la app y el panel muestren lo mismo.
 NEWS = [(n["date"], n["text"]) for n in CAMP["catalog"].get("news", [])]
 
@@ -99,7 +99,7 @@ def fecha_ev(x):
     if x["id"].startswith("ev-fiesta-"):
         return "tras el " + fecha(x["week"], x["day"]).split(" ", 1)[1]
     return fecha(x["week"], x["day"])
-ev_html = '<li><time>cada dracones</time><span>Laboratorios y entrega de la decena: una prueba menor por curso (los viernes y dracones hay laboratorios)</span></li>' + "".join(f'<li><time>{e(fecha_ev(x))}</time><span>{e(x["title"])}</span></li>' for x in evs)
+ev_html = '<li><time>cada dracones</time><span>Laboratorios y entrega de la decena: una prueba menor por curso (los viernes y dracones hay laboratorios; antes de un descanso, en la última clase)</span></li>' + "".join(f'<li><time>{e(fecha_ev(x))}</time><span>{e(x["title"])}</span></li>' for x in evs)
 guide_html = "".join(
     f'<details class="acc"{" open" if i == 0 else ""}><summary>{e(g["title"])}</summary><div class="acc-b">{paras(g["text"])}</div></details>'
     for i, g in enumerate(CAMP["catalog"]["guide"]))
