@@ -39,7 +39,8 @@ for (const x of [...(cat.courses ?? []), ...(cat.clubs ?? []), ...(cat.teams ?? 
 for (const [what, path] of [
   ...(cat.maps ?? []).map((m) => [`mapa "${m.title}"`, m.image]),
   ...(cat.guide ?? []).map((g) => [`guía "${g.title}"`, g.image]),
-  ...(cat.docs ?? []).map((d) => [`documento "${d.title}"`, d.path])
+  ...(cat.docs ?? []).map((d) => [`documento "${d.title}"`, d.path]),
+  ['panel', cat.panel]
 ])
   if (path && !/^https?:/.test(path) && !existsSync(path)) fail(`${what}: no existe el archivo ${path}`);
 if (c.id !== 'strixhaven-4565-ano0') fail(`campaign.id cambió a "${c.id}": las apps de los jugadores no lo reconocerían`);

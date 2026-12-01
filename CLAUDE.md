@@ -104,6 +104,10 @@ Cada horario es un bloque `{ "day": 1-10, "start": minutos, "end": minutos }`, y
 
 `{ "title", "desc", "path" }`: documentos para alumnos que la app muestra en Info como links. `path` es la ruta en el repo (`documentos/.../x.html` o un `.pdf`). La app los abre desde GitHub Pages (`https://cuts01.github.io/strixhaven-campaign/<path>`), así que **cada documento nuevo de `documentos/` que deban ver los jugadores va también aquí**. Si quitas o mueves un documento, actualiza su `path`.
 
+### `catalog.panel`
+
+Ruta del Panel del Alumno (`documentos/panel-del-alumno/panel-del-alumno.html`). La app lo muestra dentro, en la pestaña **Campaña > Panel**, bajándolo del repo; por eso el panel tiene que seguir siendo **una sola página que lo lleva todo dentro** (imágenes en data URI, documentos en `srcdoc`), como lo arma `scripts/panel/gen.py`. Cada vez que regeneres el panel y lo subas a `main`, les llega a los jugadores. No lo pongas también en `docs`.
+
 ### `catalog.dayTypes`
 
 10 textos, uno por día: "Clases", "Sin clase" o "Libre".

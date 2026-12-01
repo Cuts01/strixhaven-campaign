@@ -3872,11 +3872,6 @@
    ],
    "docs": [
     {
-     "title": "Panel del Alumno",
-     "desc": "Empieza aquí: todos los documentos en una página con pestañas, más un registro de tus relaciones.",
-     "path": "documentos/panel-del-alumno/panel-del-alumno.html"
-    },
-    {
      "title": "Calendario decenal",
      "desc": "La decena de 10 días, el calendario del curso 4565–4566 y qué días hay clase, cuáles no y cuáles son libres.",
      "path": "documentos/calendario-decenal/calendario-decenal.html"
@@ -3931,7 +3926,8 @@
      "desc": "La gente que vas conociendo. El DM lo va llenando poco a poco.",
      "path": "documentos/npcs-conocidos/npcs-conocidos.html"
     }
-   ]
+   ],
+   "panel": "documentos/panel-del-alumno/panel-del-alumno.html"
   },
   "updatedAt": "2026-11-27T18:00:00.000Z",
   "sourceUrl": "https://raw.githubusercontent.com/Cuts01/strixhaven-campaign/main/campaign.json"

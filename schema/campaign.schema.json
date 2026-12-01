@@ -879,6 +879,12 @@
           }
          }
         },
+        "panel": {
+         "default": "",
+         "description": "Ruta en el repo del HTML del panel (documentos/panel-del-alumno/panel-del-alumno.html)",
+         "type": "string",
+         "maxLength": 500
+        },
         "docs": {
          "default": [],
          "type": "array",
