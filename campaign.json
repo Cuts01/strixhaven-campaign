@@ -528,11 +528,13 @@
     "collegeDC": 5,
     "level2DC": 7,
     "checkDice": "2d6",
-    "studyDice": [
-     "d4",
-     "d6",
-     "d8"
-    ],
+    "prepPoints": true,
+    "ppStep": 3,
+    "ppMax": 3,
+    "finalDC": 12,
+    "collegeFinalDC": 15,
+    "level2FinalDC": 17,
+    "studyDice": [],
     "teamGivesDie": false,
     "teamPerk": "En vez de Student Die da un mini boon o «favor» que define el DM.",
     "teamScholarship": "Mage Tower es el único deporte con beca completa",
@@ -3872,62 +3874,98 @@
    ],
    "docs": [
     {
-     "title": "Calendario decenal",
-     "desc": "La decena de 10 días, el calendario del curso 4565–4566 y qué días hay clase, cuáles no y cuáles son libres.",
-     "path": "documentos/calendario-decenal/calendario-decenal.html"
-    },
-    {
-     "title": "Calendario de Orrithia",
-     "desc": "Fiestas, ferias y eventos conocidos de Orrithia a lo largo del año.",
-     "path": "documentos/calendario-de-orrithia/eventos-conocidos.html"
+     "title": "Evaluación",
+     "desc": "Pruebas menores con 2d6, Puntos de Preparación y examen final con d20, más una hoja de seguimiento.",
+     "path": "documentos/evaluacion/evaluacion.html",
+     "group": "horario"
     },
     {
      "title": "Catálogo de cursos",
      "desc": "Todos los cursos de Strixhaven.",
-     "path": "documentos/cursos/catalogo-de-cursos.html"
+     "path": "documentos/cursos/catalogo-de-cursos.html",
+     "group": "horario"
     },
     {
      "title": "Inscripción de cursos del Año 0",
      "desc": "La hoja de inscripción del Año 0.",
-     "path": "documentos/cursos/inscripcion-ano-0.html"
+     "path": "documentos/cursos/inscripcion-ano-0.html",
+     "group": "horario"
     },
     {
-     "title": "Evaluación",
-     "desc": "Pruebas menores con 2d6, Puntos de Preparación y examen final con d20, más una hoja de seguimiento.",
-     "path": "documentos/evaluacion/evaluacion.html"
+     "title": "Calendario decenal",
+     "desc": "La decena de 10 días, el calendario del curso 4565–4566 y qué días hay clase, cuáles no y cuáles son libres.",
+     "path": "documentos/calendario-decenal/calendario-decenal.html",
+     "group": "calendario"
     },
     {
-     "title": "Planificador decenal",
-     "desc": "Para apuntar clases, clubes, trabajo y estudio (A4 apaisado).",
-     "path": "documentos/planificador/planificador-decenal.html"
+     "title": "Calendario de Orrithia",
+     "desc": "Fiestas, ferias y eventos conocidos de Orrithia a lo largo del año.",
+     "path": "documentos/calendario-de-orrithia/eventos-conocidos.html",
+     "group": "calendario"
     },
     {
      "title": "Líderes de clubes",
      "desc": "Qué hace cada club y equipo de Mage Tower, con su capitán y cocapitán.",
-     "path": "documentos/lideres-de-clubes/lideres-de-clubes.html"
+     "path": "documentos/lideres-de-clubes/lideres-de-clubes.html",
+     "group": "clubes"
     },
     {
      "title": "Becas deportivas",
      "desc": "Quién las da, cuánto y qué piden.",
-     "path": "documentos/becas/becas-deportivas.html"
-    },
-    {
-     "title": "Mapa del campus",
-     "desc": "Campus central y mapa general de Strixhaven, con los lugares numerados.",
-     "path": "documentos/mapas/mapa-del-campus.html"
-    },
-    {
-     "title": "Mapas de los colegios",
-     "desc": "Los campus de los cinco colegios: qué hay en cada lugar, dónde se da cada clase del Año 0 y el decanato.",
-     "path": "documentos/mapas-de-colegios/mapas-de-colegios.html"
+     "path": "documentos/becas/becas-deportivas.html",
+     "group": "clubes"
     },
     {
      "title": "NPCs conocidos",
      "desc": "La gente que vas conociendo. El DM lo va llenando poco a poco.",
-     "path": "documentos/npcs-conocidos/npcs-conocidos.html"
+     "path": "documentos/npcs-conocidos/npcs-conocidos.html",
+     "group": "gente"
+    },
+    {
+     "title": "Los campus de los colegios",
+     "desc": "Cómo se llega, quién lleva cada colegio y qué clases del Año 0 se dan en cada campus.",
+     "path": "documentos/mapas-de-colegios/mapas-de-colegios.html",
+     "group": "mapas"
     }
    ],
-   "panel": "documentos/panel-del-alumno/panel-del-alumno.html"
+   "news": [
+    {
+     "date": "30 nov.",
+     "text": "Evaluación: cada curso tiene dos skills principales (con proficiency, 3d6 y te quedas los 2 mejores) y alguna de apoyo (con proficiency, +1)."
+    },
+    {
+     "date": "30 nov.",
+     "text": "Nuevos Mapas de los Colegios (en Mapas): los cinco campus lugar por lugar, con dónde se da cada clase del Año 0 y quién lleva cada colegio. Dos clases de Silverquill y el Strixhaven Star pasan al campus de Silverquill."
+    },
+    {
+     "date": "30 nov.",
+     "text": "Tu horario y tu calendario ya marcan los laboratorios, la entrega de cada dracones y los parciales y finales de los dos semestres."
+    },
+    {
+     "date": "30 nov.",
+     "text": "Calendario: ya salen las fiestas y los feriados de Heavenfell (Altacosecha, Día de la Carta, Pleno Invierno…). En Orrithia, solo las fechas que conoce todo el mundo."
+    },
+    {
+     "date": "30 nov.",
+     "text": "Nueva hoja de Evaluación (en Horario): pruebas menores con 2d6, Puntos de Preparación y examen final con d20, con tu hoja de seguimiento."
+    },
+    {
+     "date": "30 nov.",
+     "text": "Los cursos y los clubes duran todo el año: se eligen una vez, en septiembre. El trabajo se puede dejar cuando quieras."
+    },
+    {
+     "date": "30 nov.",
+     "text": "Relaciones: al escribir un nombre salen sugerencias para elegir rápido."
+    },
+    {
+     "date": "30 nov.",
+     "text": "El portal pasa a ser un panel: todo se ve aquí mismo, por pestañas. Nueva pestaña de Relaciones."
+    },
+    {
+     "date": "29 nov.",
+     "text": "Nuevas hojas: Líderes de Clubes y NPC's Conocidos."
+    }
+   ]
   },
   "updatedAt": "2026-11-27T18:00:00.000Z",
   "sourceUrl": "https://raw.githubusercontent.com/Cuts01/strixhaven-campaign/main/campaign.json"

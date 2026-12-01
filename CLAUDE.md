@@ -60,7 +60,10 @@ Cada horario es un bloque `{ "day": 1-10, "start": minutos, "end": minutos }`, y
 | `scholarshipReplacesJob` | Si la beca impide tener trabajo. |
 | `teamGivesDie`, `teamPerk` | Si Mage Tower da Student Die y qué da en su lugar. |
 | `teamScholarship`, `otherScholarship` | Textos de las becas. |
-| `classDC`, `collegeDC`, `level2DC`, `checkDice`, `studyDice` | Checks de clase: DC de Estudios Generales (3), DC de las optativas de colegio (5), DC de Nivel 2.º año (7), dados del check ("2d6") y dados de estudio (["d4","d6","d8"]). |
+| `classDC`, `collegeDC`, `level2DC`, `checkDice` | Pruebas menores: DC de Estudios Generales (3), de las optativas de colegio (5) y de Nivel 2.º año (7), y dados ("2d6"). |
+| `prepPoints`, `ppStep`, `ppMax` | Puntos de Preparación: si están activos (`true`), cada éxito da 1 PP y cada `ppStep` (3) PP suman +1 al final, hasta `ppMax` (+3). La app trae un registro de PP por curso. |
+| `finalDC`, `collegeFinalDC`, `level2FinalDC` | DC de los exámenes finales (12, 15 y 17). |
+| `studyDice` | Dados de estudio del sistema anterior. Vacío (`[]`) porque ahora se usan PP. |
 | `pay` | Texto del pago de los trabajos. |
 
 ### `catalog.courses[]`
@@ -100,13 +103,24 @@ Cada horario es un bloque `{ "day": 1-10, "start": minutos, "end": minutos }`, y
 - `places`: un lugar por número o letra del mapa (`key` es "1", "A" o "·" para los que no tienen número).
 - Si cambian los mapas de `documentos/mapas-de-colegios/` o `documentos/mapas/`, vuelve a sacar las imágenes con números y las listas con `scripts/mapas/render_maps.py` (instrucciones dentro del script) y actualiza `maps`.
 
+### `catalog.news[]`
+
+`{ "date", "text" }`: novedades para los jugadores, **la más reciente primero**. Salen en Campaña > Inicio y en el inicio del Panel del Alumno (`scripts/panel/gen.py` las lee de aquí). Cuando cambies algo que los jugadores deban notar, agrega una novedad arriba.
+
 ### `catalog.docs[]`
 
-`{ "title", "desc", "path" }`: documentos para alumnos que la app muestra en Info como links. `path` es la ruta en el repo (`documentos/.../x.html` o un `.pdf`). La app los abre desde GitHub Pages (`https://cuts01.github.io/strixhaven-campaign/<path>`), así que **cada documento nuevo de `documentos/` que deban ver los jugadores va también aquí**. Si quitas o mueves un documento, actualiza su `path`.
+`{ "title", "desc", "path", "group" }`: documentos para alumnos que **la app muestra dentro, con su propio estilo**, como tarjetas desplegables. `path` es la ruta del `.html` en el repo. `group` es la pestaña de Campaña donde sale: `inicio`, `horario`, `calendario`, `clubes`, `gente` (Relaciones) o `mapas`.
 
-### `catalog.panel`
+La app lee el HTML y se queda con el contenido: títulos, párrafos, listas, tablas, listas de definición (`dl`), tarjetas (`article`) e imágenes (`img` con ruta relativa al documento). Descarta estilos, scripts, `svg`, formularios, la cabecera con el `h1` y el pie. Para que un documento se vea bien en la app:
 
-Ruta del Panel del Alumno (`documentos/panel-del-alumno/panel-del-alumno.html`). La app lo muestra dentro, en la pestaña **Campaña > Panel**, bajándolo del repo; por eso el panel tiene que seguir siendo **una sola página que lo lleva todo dentro** (imágenes en data URI, documentos en `srcdoc`), como lo arma `scripts/panel/gen.py`. Cada vez que regeneres el panel y lo subas a `main`, les llega a los jugadores. No lo pongas también en `docs`.
+- Escribe el contenido en HTML normal, no lo generes con JavaScript.
+- Lo que solo sirve en papel o en la página suelta (hojas para rellenar, firmas, avisos de "desliza el mapa") va con la clase `no-print`, `print-only`, `hint` o dentro de `<section class="form">`, y la app lo quita. Los registros interactivos van con clases que empiecen por `trk-`.
+- Cada documento nuevo de `documentos/` que deban ver los jugadores va también aquí. Si quitas o mueves uno, actualiza su `path`.
+- No van aquí el selector de horario ni el planificador (la app tiene los suyos), ni el Mapa del Campus (sus mapas y lugares ya están en `maps`).
+
+### Panel del Alumno
+
+La app ya no muestra `documentos/panel-del-alumno/panel-del-alumno.html`: tiene sus mismas pestañas (Inicio, Horario, Calendario, Clubes, Relaciones, Mapas) con los datos de este archivo y los documentos de `docs`. El panel sigue sirviendo para abrirlo suelto en el navegador; regenéralo como dice la sección de `documentos/`.
 
 ### `catalog.dayTypes`
 

@@ -10,7 +10,7 @@ Datos y documentos de la campaña para los jugadores. Todo lo que hay aquí es *
 
 https://cuts01.github.io/DnDSheet/?campaign=https://github.com/Cuts01/strixhaven-campaign
 
-La app agrega la campaña, la conecta a tu PJ y abre la pestaña **Campaña** (Calendario, Horario, Info con mapas y documentos, y Ajustes). Si todavía no tienes PJ, créalo y queda conectado. Cada vez que abres la app con internet, revisa este repo y se actualiza sola. Tu horario, tus eventos y tu día actual no se tocan.
+La app agrega la campaña, la conecta a tu PJ y abre la pestaña **Campaña**, con las mismas secciones que el Panel del Alumno (Inicio, Horario, Calendario, Clubes, Relaciones y Mapas) más Ajustes. Si todavía no tienes PJ, créalo y queda conectado. Cada vez que abres la app con internet, revisa este repo y se actualiza sola. Tu horario, tus eventos y tu día actual no se tocan.
 
 También puedes importar `campaign.json` en **Campaña > Ajustes > Importar campaña**.
 
