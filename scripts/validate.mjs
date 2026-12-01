@@ -1,6 +1,6 @@
 // Revisa que campaign.json siga siendo válido para la app DnDSheet.
 // Uso: node scripts/validate.mjs   (en GitHub Actions corre solo en cada push)
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import Ajv2020 from 'ajv/dist/2020.js';
 
 const fail = (msg) => {
@@ -35,7 +35,14 @@ unique((cat.jobs ?? []).flatMap((j) => j.shifts ?? []), 'shifts');
 unique(c.events, 'events');
 for (const x of [...(cat.courses ?? []), ...(cat.clubs ?? []), ...(cat.teams ?? [])])
   for (const b of x.blocks ?? []) if (b.end <= b.start) fail(`${x.id}: un bloque termina antes de empezar (${b.start}-${b.end})`);
+// Imágenes de mapas y guía, y documentos: tienen que existir en el repo (o ser un link completo).
+for (const [what, path] of [
+  ...(cat.maps ?? []).map((m) => [`mapa "${m.title}"`, m.image]),
+  ...(cat.guide ?? []).map((g) => [`guía "${g.title}"`, g.image]),
+  ...(cat.docs ?? []).map((d) => [`documento "${d.title}"`, d.path])
+])
+  if (path && !/^https?:/.test(path) && !existsSync(path)) fail(`${what}: no existe el archivo ${path}`);
 if (c.id !== 'strixhaven-4565-ano0') fail(`campaign.id cambió a "${c.id}": las apps de los jugadores no lo reconocerían`);
 
 if (!process.exitCode)
-  console.log(`✓ campaign.json válido: ${cat.courses?.length ?? 0} cursos, ${cat.clubs?.length ?? 0} clubes, ${cat.teams?.length ?? 0} equipos, ${cat.jobs?.length ?? 0} trabajos, ${c.events?.length ?? 0} eventos`);
+  console.log(`✓ campaign.json válido: ${cat.courses?.length ?? 0} cursos, ${cat.clubs?.length ?? 0} clubes, ${cat.teams?.length ?? 0} equipos, ${cat.jobs?.length ?? 0} trabajos, ${c.events?.length ?? 0} eventos, ${cat.maps?.length ?? 0} mapas, ${cat.docs?.length ?? 0} documentos`);

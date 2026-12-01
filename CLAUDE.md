@@ -32,6 +32,7 @@ Dentro de `campaign`:
 | `calendar.monthDays` | 30 (los meses tienen 30 días). |
 | `calendar.term` | Texto del período, ej. "Año 0 · primer semestre, otoño de 4565 AR". |
 | `calendar.week`, `calendar.day` | Día "de hoy" inicial. Cada jugador lo mueve en su app; no hace falta tocarlo. |
+| `calendar.bands` | Filas de la cuadrícula "Mi decena" (en pantallas anchas): `{ "label", "hint", "start", "end" }` en minutos. Lo que pasa dentro de una franja sale en ella. Son las mismas del selector de horario (Temprano, Mañana, Comida, Tarde, Clubes, Nocturna, Noche). |
 | `events` | Eventos del calendario: `{ "id", "week", "day", "title", "notes" }`. |
 | `catalog` | Todo lo que se elige: reglas, cursos, clubes, equipos, trabajos y guía. |
 
@@ -59,7 +60,7 @@ Cada horario es un bloque `{ "day": 1-10, "start": minutos, "end": minutos }`, y
 | `scholarshipReplacesJob` | Si la beca impide tener trabajo. |
 | `teamGivesDie`, `teamPerk` | Si Mage Tower da Student Die y qué da en su lugar. |
 | `teamScholarship`, `otherScholarship` | Textos de las becas. |
-| `classDC`, `level2DC`, `checkDice`, `studyDice` | Checks de clase: DC normal (3), DC de Nivel 2.º año (7), dados del check ("2d6") y dados de estudio (["d4","d6","d8"]). |
+| `classDC`, `collegeDC`, `level2DC`, `checkDice`, `studyDice` | Checks de clase: DC de Estudios Generales (3), DC de las optativas de colegio (5), DC de Nivel 2.º año (7), dados del check ("2d6") y dados de estudio (["d4","d6","d8"]). |
 | `pay` | Texto del pago de los trabajos. |
 
 ### `catalog.courses[]`
@@ -91,6 +92,18 @@ Cada horario es un bloque `{ "day": 1-10, "start": minutos, "end": minutos }`, y
 
 `{ "title", "text", "image" }`: secciones de la guía. `text` con `\n` para separar párrafos. `image` es opcional, una ruta dentro del repo como `images/mapa-campus.png` (sube la imagen a `images/`).
 
+### `catalog.maps[]`
+
+`{ "title", "image", "text", "places": [ { "key", "name", "desc" } ] }`: mapas que se ven en la pestaña Info de la app, uno a la vez, con zoom y la lista de lugares al lado.
+
+- `image`: ruta dentro del repo. Usa imágenes que **ya tengan los números o letras dibujados** (la app no dibuja marcadores): `documentos/mapas/Mapa_General.jpg`, `documentos/mapas/Mapa_Campus_Central.jpg` e `images/mapas/<colegio>.jpg`.
+- `places`: un lugar por número o letra del mapa (`key` es "1", "A" o "·" para los que no tienen número).
+- Si cambian los mapas de `documentos/mapas-de-colegios/` o `documentos/mapas/`, vuelve a sacar las imágenes con números y las listas con `scripts/mapas/render_maps.py` (instrucciones dentro del script) y actualiza `maps`.
+
+### `catalog.docs[]`
+
+`{ "title", "desc", "path" }`: documentos para alumnos que la app muestra en Info como links. `path` es la ruta en el repo (`documentos/.../x.html` o un `.pdf`). La app los abre desde GitHub Pages (`https://cuts01.github.io/strixhaven-campaign/<path>`), así que **cada documento nuevo de `documentos/` que deban ver los jugadores va también aquí**. Si quitas o mueves un documento, actualiza su `path`.
+
 ### `catalog.dayTypes`
 
 10 textos, uno por día: "Clases", "Sin clase" o "Libre".
@@ -106,7 +119,7 @@ npm install
 npm run validate
 ```
 
-Tiene que terminar con `✓ campaign.json válido`. GitHub corre la misma revisión en cada push (pestaña **Actions**).
+Tiene que terminar con `✓ campaign.json válido`. También revisa que existan las imágenes de `maps` y `guide` y los archivos de `docs`. GitHub corre la misma revisión en cada push (pestaña **Actions**).
 
 ## Ejemplos
 

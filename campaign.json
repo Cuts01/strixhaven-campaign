@@ -42,6 +42,62 @@
     "octubre",
     "noviembre",
     "diciembre"
+   ],
+   "bands": [
+    {
+     "label": "Temprano",
+     "hint": "6:00–8:30",
+     "start": 360,
+     "end": 525
+    },
+    {
+     "label": "Mañana",
+     "hint": "9:00–10:30",
+     "start": 525,
+     "end": 645
+    },
+    {
+     "label": "Mañana",
+     "hint": "11:00–12:30",
+     "start": 645,
+     "end": 750
+    },
+    {
+     "label": "Comida",
+     "hint": "12:30–14:00",
+     "start": 750,
+     "end": 840
+    },
+    {
+     "label": "Tarde",
+     "hint": "14:00–15:30",
+     "start": 840,
+     "end": 945
+    },
+    {
+     "label": "Tarde",
+     "hint": "16:00–17:30",
+     "start": 945,
+     "end": 1065
+    },
+    {
+     "label": "Clubes",
+     "hint": "18:00–19:30",
+     "start": 1065,
+     "end": 1185
+    },
+    {
+     "label": "Nocturna",
+     "hint": "20:00–21:30",
+     "start": 1185,
+     "end": 1290
+    },
+    {
+     "label": "Noche",
+     "hint": "21:30 en adelante",
+     "start": 1290,
+     "end": 2000
+    }
    ]
   },
   "events": [
@@ -469,6 +525,7 @@
     "scholarshipReplacesJob": true,
     "pay": "5 gp por semana",
     "classDC": 3,
+    "collegeDC": 5,
     "level2DC": 7,
     "checkDice": "2d6",
     "studyDice": [
@@ -3315,6 +3372,564 @@
     {
      "title": "Grupos de aventureros",
      "text": "Registrados en la Liga de Aventureros (profesora Verelda Lang). Salir con uno cuenta como estar en la Liga; si buscas grupo, pregunta en la reunión del arcanes.\nLa Guardia del Ocaso (veteranos, Lorehold): bajaron al nivel más hondo de Pillardrop y volvieron con el espíritu de un general antiguo que les da órdenes. Líder Gorra Polvorrojo (3.º), segundo Ignan Skyward (3.º).\nLa Tinta Roja (veteranos, Silverquill, Witherbloom y Prismari): aceptan encargos discretos de profesores y firman con tinta roja. Líder Nemeia Brasa (Silverquill · 3.º), segundo Baggi Grojsh (Witherbloom · 3.º).\nEl Teorema Errante (veteranos, Quandrix): el grupo de más nivel; cartografiaron una grieta fractal bajo el Arithmodrome. Líder Noctua Sharpwing (3.º), segundo Kelvar Novijen (3.º).\nChispa y Pluma (nuevos, mixto): aceptan cualquier encargo por 10 gp. Líder Tuerca Delta-Once (Lorehold · 2.º), segundo Garra Pelogris (Quandrix · 2.º).\nLos del Pantano (nuevos, Witherbloom): pasaron una noche en la Ciénaga del Castigo subidos a un árbol. Líder Gorra Pezuñahierro (1.º), segundo Tamsen Silverleaf (1.º).\nSin Colegio Todavía (nuevos, Año 0): se conocieron perdidos en la orientación. Líder Lobo Pelogris, segunda Mara Ashgrove."
+    }
+   ],
+   "maps": [
+    {
+     "title": "Strixhaven",
+     "image": "documentos/mapas/Mapa_General.jpg",
+     "text": "Toda la universidad. El óvalo morado es el campus central, donde vivís y estudiáis este año.\nEl norte está arriba: Silverquill al norte, Lorehold al noroeste, Quandrix al noreste, Prismari al suroeste y Witherbloom al sureste. Sigue las Antorchas del Saber para llegar a cualquier colegio.",
+     "places": [
+      {
+       "key": "A",
+       "name": "Campus Central",
+       "desc": "La Biblioplex, Archway Commons, el Café Firejolt, Bow's End, el Estadio y la residencia del Año 0. Ver el mapa 2."
+      },
+      {
+       "key": "B",
+       "name": "Silverquill",
+       "desc": "Al norte, al final del camino recto de antorchas. El Rose Stage y el Dramarium están aquí."
+      },
+      {
+       "key": "C",
+       "name": "Lorehold",
+       "desc": "Al noroeste, en el cañón rojo: ruinas, excavaciones, Pillardrop y Effigy Row."
+      },
+      {
+       "key": "D",
+       "name": "Quandrix",
+       "desc": "Al noreste, en la costa: el Cultivarium y el Arithmodrome."
+      },
+      {
+       "key": "E",
+       "name": "Prismari",
+       "desc": "Al suroeste, sobre el volcán: Opus Walk; Furygale en las afueras."
+      },
+      {
+       "key": "F",
+       "name": "Witherbloom",
+       "desc": "Al sureste, en el árbol y la ciénaga: Widdershins Hall (comedor de Gyome), Sedgemoor y la Ciénaga del Castigo."
+      },
+      {
+       "key": "·",
+       "name": "Antorchas del Saber",
+       "desc": "Las cinco filas de torres-faro que salen de la Biblioplex hacia los cinco colegios (y siguen más de cien millas). Siguiendo una fila de antorchas se llega siempre a un colegio."
+      },
+      {
+       "key": "·",
+       "name": "Lanzaderas",
+       "desc": "Unen el campus central con los cinco colegios cada hora; salen de la estación junto a la Biblioplex (n.º 15 del mapa 2)."
+      }
+     ]
+    },
+    {
+     "title": "Campus central",
+     "image": "documentos/mapas/Mapa_Campus_Central.jpg",
+     "text": "Donde vive y estudia el Año 0. Las flechas de color marcan hacia qué colegio sale cada camino.",
+     "places": [
+      {
+       "key": "1",
+       "name": "La Biblioplex",
+       "desc": "La gran biblioteca, en el centro exacto del campus. Dentro: el Salón de los Oráculos, la Tienda de Alumnos y el Café de la Biblioplex."
+      },
+      {
+       "key": "2",
+       "name": "El Dawnbow",
+       "desc": "El arco estelar que se curva sobre la Biblioplex. En su pie occidental está Bow's End."
+      },
+      {
+       "key": "3",
+       "name": "Archway Commons",
+       "desc": "El parque justo al sur de la Biblioplex, bajo un arco estelar más pequeño. Punto de reunión del Año 0, citas y juegos de clubes."
+      },
+      {
+       "key": "4",
+       "name": "Café Firejolt",
+       "desc": "Al borde de Archway Commons, junto a la Biblioplex. Lo lleva Ellina Tanglewood. Fama de sitio del Año 0."
+      },
+      {
+       "key": "5",
+       "name": "Taberna Bow's End",
+       "desc": "En el pie occidental del Dawnbow. La lleva Tulk «the Bulk» Tusktooth. Bar de los mayores: música en vivo, comida grasienta y Ajedrez Dragón la noche antes de los días libres."
+      },
+      {
+       "key": "6",
+       "name": "Solar de los duelos",
+       "desc": "El solar de detrás de Bow's End, donde algunos arreglan sus diferencias a duelo."
+      },
+      {
+       "key": "7",
+       "name": "Estadio de Strixhaven",
+       "desc": "Cerca de Bow's End. Partidos de Mage Tower para miles de espectadores."
+      },
+      {
+       "key": "8",
+       "name": "Aerojaunt Field",
+       "desc": "Campo abierto del oeste del campus, donde entrenan los equipos y juega el Club de Silkball."
+      },
+      {
+       "key": "9",
+       "name": "Mansión del Capitán Dapplewing",
+       "desc": "Al final de un sendero arbolado del noreste. Despachos de profesores y cenas solo con invitación."
+      },
+      {
+       "key": "10",
+       "name": "Residencia del Año 0",
+       "desc": "Donde dormís todos los alumnos de Estudios Generales (alas este, norte y sur). Cerca de Archway Commons y del Firejolt."
+      },
+      {
+       "key": "11",
+       "name": "Comedor del Campus Central",
+       "desc": "Junto a la residencia del Año 0. Desayuno, comida y cena para el Año 0 y los alumnos que comen en el centro."
+      },
+      {
+       "key": "12",
+       "name": "Aulas y Laboratorios Mágicos",
+       "desc": "Las clases del Año 0 y las de estudios interdisciplinares, al norte de la Biblioplex."
+      },
+      {
+       "key": "13",
+       "name": "Administración",
+       "desc": "Oficinas de la administración: decanos, matrícula y Vida Estudiantil (Zoei)."
+      },
+      {
+       "key": "14",
+       "name": "Enfermería",
+       "desc": "La lleva Asana. En el lado este, apartada del ruido."
+      },
+      {
+       "key": "15",
+       "name": "Estación de Lanzaderas",
+       "desc": "Junto a la Biblioplex. Una lanzadera cada hora a cada colegio; el viaje dura unos 15 minutos."
+      },
+      {
+       "key": "16",
+       "name": "Campos Intramuros",
+       "desc": "Campos de entrenamiento y deporte casual, junto a Aerojaunt Field."
+      }
+     ]
+    },
+    {
+     "title": "Lorehold",
+     "image": "images/mapas/lorehold.jpg",
+     "text": "Al noroeste del campus central, en un cañón rojo de mesetas y colinas, con las ruinas excavadas de un asentamiento antiguo.\nCómo se llega. Sigue la fila de Antorchas del Saber hacia el noroeste; entra por el gran puente de Effigy Row. Lanzadera cada hora desde la Biblioplex.",
+     "places": [
+      {
+       "key": "1",
+       "name": "Pillardrop",
+       "desc": "Mitad abismo, mitad excavación, mitad obra nueva: edificios tallados en los acantilados donde se investiga, se da clase y se vive, unidos por puentes estrechos. Mira dónde pisas: cada promoción cuenta la historia de alguien que dio un mal paso."
+      },
+      {
+       "key": "2",
+       "name": "Effigy Row (Paseo de las Efigies)",
+       "desc": "El corazón del campus: un puente altísimo sobre Pillardrop, lleno de monumentos a profesores, alumnos célebres, héroes y gobernantes de otras épocas. En un pabellón del puente está la Sala de Debate, donde se reúne el Club de Debate."
+      },
+      {
+       "key": "3",
+       "name": "Salón Kollema (Kollema Hall)",
+       "desc": "Galería de varios niveles excavada en la roca al final de Effigy Row. Aquí se dan las grandes lecciones de Lorehold, como la Introducción a la Arqueomancia, y aquí se celebra la Mascarada del Magíster. En el centro, la estatua de Kollema, uno de los primeros profesores."
+      },
+      {
+       "key": "4",
+       "name": "Residencia de Lorehold (Lorehold dormitory)",
+       "desc": "Donde viven los alumnos de 1.º a 3.º de Lorehold, en los edificios de la pared este del abismo."
+      },
+      {
+       "key": "5",
+       "name": "Ala de los Decanos (Lorehold Deans' Wing)",
+       "desc": "La planta baja de este edificio es el Ala de los Decanos: despachos de la decana Augusta Tullus y del decano Plargg, secretaría y archivo del colegio. Terrazas vigiladas por estatuas espíritu."
+      },
+      {
+       "key": "6",
+       "name": "Taller de Osgir (Osgir's workshop)",
+       "desc": "El taller del profesor Osgir, junto a Pillardrop. Es un gigante de piedra y no cabe en casi ningún aula, así que sus clases se dan aquí, haga el tiempo que haga. Si encuentras un objeto antiguo, tráeselo."
+      },
+      {
+       "key": "7",
+       "name": "Patio de Armas (Spirit-combat yard)",
+       "desc": "Un semicírculo de piedras donde se entrena el combate con espíritus."
+      },
+      {
+       "key": "8",
+       "name": "Sala de Restauración (Restoration Hall)",
+       "desc": "Taller lleno de ayudantes mecánicos a medio montar y piezas de excavación numeradas. Aquí se da Preservación Arqueológica y se reúne el Club de Ingeniería Mecánica."
+      },
+      {
+       "key": "9",
+       "name": "Las Excavaciones (Dig site)",
+       "desc": "Fosas abiertas y bloques caídos al pie de los picos, donde se sigue excavando el asentamiento antiguo. Aquí se hacen las prácticas de Caer en la Ruina. No se entra sin profesor."
+      },
+      {
+       "key": "10",
+       "name": "El Arco Caído (Fallen star arch)",
+       "desc": "Un anillo de piedras en la llanura del este, restos de un antiguo arco estelar. Se dice que aquí los espíritus responden mejor que en ningún otro sitio."
+      },
+      {
+       "key": "11",
+       "name": "Puerta del Puente y lanzadera (Shuttle stop)",
+       "desc": "Parada de la lanzadera, una cada hora al campus central, y círculo de teletransporte para profesores y alumnos avanzados."
+      },
+      {
+       "key": "12",
+       "name": "Comedor de Lorehold (Lorehold dining hall)",
+       "desc": "El comedor del colegio: comida sencilla y abundante."
+      },
+      {
+       "key": "13",
+       "name": "Aulas del Cañón (Lorehold classrooms)",
+       "desc": "Aulas del borde norte de Pillardrop, en salas antiguas reformadas. Aquí está la Sala de Mapas."
+      },
+      {
+       "key": "14",
+       "name": "Taller de las Estatuas (Statue workshop)",
+       "desc": "Obeliscos y estatuas a medio tallar: aquí se crean las estatuas que habitarán los espíritus."
+      },
+      {
+       "key": "15",
+       "name": "Pabellón del Profesorado (Faculty hall)",
+       "desc": "Despachos y horas de tutoría del profesorado de Lorehold."
+      }
+     ]
+    },
+    {
+     "title": "Prismari",
+     "image": "images/mapas/prismari.jpg",
+     "text": "Al suroeste del campus central, entre rocas dentadas, agujas y actividad volcánica, a los pies de un volcán.\nCómo se llega. Sigue la fila de Antorchas del Saber hacia el suroeste; entra por el puente del este. Lanzadera cada hora desde la Biblioplex.",
+     "places": [
+      {
+       "key": "1",
+       "name": "Opus Walk (Paseo de las Obras)",
+       "desc": "El camino que serpentea entre los edificios del campus, con cientos de obras de arte mágico expuestas. Algunas llevan siglos ahí; otras duran unos segundos. Aquí están la galería principal y el taller abierto donde se dan Historia de la Magia y el Arte y Escultura Elemental en Vivo."
+      },
+      {
+       "key": "2",
+       "name": "Salón Conjurot (Conjurot Hall)",
+       "desc": "Una torre rodeada de hebras de energía elemental, con un mirador acristalado desde el que se ven kilómetros. Aquí están los despachos de la decana Uvilda Mistcoiler y de Nassari, del decanato de la Expresión."
+      },
+      {
+       "key": "3",
+       "name": "Furygale",
+       "desc": "Hectáreas de obras abandonadas convertidas en tormentas de hielo, viento y fuego y en elementales sueltos. Está acordonado con guardas y carteles: no se pasa. En la terraza de al lado se da Ojo de la Tormenta."
+      },
+      {
+       "key": "4",
+       "name": "Residencia de Prismari (Las Agujas) (Prismari dormitory)",
+       "desc": "Donde viven los alumnos de 1.º a 3.º de Prismari: las agujas azules pegadas a la ladera del volcán. Las paredes se pueden pintar, y se pintan."
+      },
+      {
+       "key": "5",
+       "name": "Explanada de los Conciertos (Opus Walk esplanade)",
+       "desc": "Plaza abierta entre esculturas en espiral. Aquí ensaya la Banda de Espectáculos, y en la azotea de al lado se dan Colores al Vuelo y las reuniones del Grupo de Conjuraciones Monas."
+      },
+      {
+       "key": "6",
+       "name": "Torres del Trueno (Thunder towers)",
+       "desc": "Dos torres a rayas que atraen los rayos lejos de los demás edificios. Aquí ensaya al aire libre la Orquesta de lo Arcano del profesor Zaffai: sus conciertos llenan el cielo de explosiones elementales."
+      },
+      {
+       "key": "7",
+       "name": "Puente de las Antorchas y lanzadera (Shuttle stop)",
+       "desc": "Donde el camino de antorchas cruza la grieta y entra al campus. Parada de la lanzadera, una cada hora al campus central."
+      },
+      {
+       "key": "8",
+       "name": "La Grieta de Lava (Lava rift)",
+       "desc": "La grieta volcánica del sureste, donde se practica la geoescultura. Cuidado con el suelo caliente."
+      },
+      {
+       "key": "9",
+       "name": "Orilla Fría (Cold bank)",
+       "desc": "La orilla del río, lejos del calor del volcán. Aquí se trabaja el hielo y el viento."
+      },
+      {
+       "key": "10",
+       "name": "Pabellón del Viento (estudio de danza y gimnasio) (Wind pavilion)",
+       "desc": "El estudio de danza y gimnasio del colegio, con suelo elástico y paredes abiertas. Aquí se dan Jugar con Fuego y El Arte de la Guerra: Combate y Danza."
+      },
+      {
+       "key": "11",
+       "name": "Los Hornos (Kilns)",
+       "desc": "Talleres de fuego y metal: hornos, forjas y moldes."
+      },
+      {
+       "key": "12",
+       "name": "Comedor de Prismari (Prismari dining hall)",
+       "desc": "El comedor del colegio. Los platos se presentan como obras de arte."
+      },
+      {
+       "key": "13",
+       "name": "Talleres del Volcán (Prismari studios)",
+       "desc": "Aulas-taller en la falda del volcán y despachos del profesorado."
+      }
+     ]
+    },
+    {
+     "title": "Quandrix",
+     "image": "images/mapas/quandrix.jpg",
+     "text": "Al noreste del campus central, en la costa, rodeado de bosque, ríos y arroyos. Caminos geométricos y fuentes que desobedecen a la gravedad.\nCómo se llega. Sigue la fila de Antorchas del Saber hacia el noreste. Lanzadera cada hora desde la Biblioplex.",
+     "places": [
+      {
+       "key": "1",
+       "name": "Salón Torus (Torus Hall)",
+       "desc": "El salón central, al final de una serie de pasarelas y rampas. Por dentro, su arquitectura sigue una cuadrícula que cambia despacio; los profesores avisan de no quedarse mucho rato. Aquí están los despachos de la decana Kianne y del decano Imbraham, las aulas de Formas y Fractales y Dolores de Crecimiento, y las reuniones de la Alianza Matemática y los Futuros Arquitectos."
+      },
+      {
+       "key": "2",
+       "name": "El Aritmódromo (The Arithmodrome)",
+       "desc": "Desde fuera, un cubo de agua de tres metros. Dentro, un espacio sin límites donde no rigen las leyes de la realidad. Aquí se da Magia Computacional Inicial; en su jardín y su patio, Patrones Naturales y Aumento para Principiantes, y entrena el Club de Lucha."
+      },
+      {
+       "key": "3",
+       "name": "El Cultivarium (The Cultivarium)",
+       "desc": "Jardín soleado de plantas en espiral y animales fractales; aquí la magia de crecimiento es más potente. Witherbloom da aquí Arcano-botánica para Principiantes y Pociones de Medianoche, y en el invernadero se reúnen los Entusiastas de la Entomología."
+      },
+      {
+       "key": "4",
+       "name": "Residencia de Quandrix (La Celosía) (Quandrix dormitory)",
+       "desc": "Donde viven los alumnos de 1.º a 3.º de Quandrix: agujas de cristal en las que cada planta es un poco más pequeña que la anterior."
+      },
+      {
+       "key": "5",
+       "name": "Estanque de los Fractales (Fractal pond)",
+       "desc": "Un estanque de agua que se repite a sí misma. Aquí ensaya el Club Intramuros de Danza Acuática."
+      },
+      {
+       "key": "6",
+       "name": "Puerta de las Antorchas y lanzadera (Shuttle stop)",
+       "desc": "Donde termina la fila de antorchas. Parada de la lanzadera, una cada hora al campus central, y aula de teletransporte."
+      },
+      {
+       "key": "7",
+       "name": "Bosque de los Fractales (Fractal woods)",
+       "desc": "Bosque en espiral del oeste. Se recomienda no adentrarse: algo grande y fractal vive dentro."
+      },
+      {
+       "key": "8",
+       "name": "Jardín de las Series (Series gardens)",
+       "desc": "Hileras de setos que salen del Salón Torus, cada una más larga que la anterior. Buen sitio para estudiar al aire libre."
+      },
+      {
+       "key": "9",
+       "name": "Orilla de los Gemelos (Twins' shore)",
+       "desc": "La costa del este, donde se hacen prácticas con agua de mar."
+      },
+      {
+       "key": "10",
+       "name": "Aulas Suspendidas (Quandrix classrooms)",
+       "desc": "Aulas con la gravedad un poco torcida y despachos del profesorado."
+      },
+      {
+       "key": "11",
+       "name": "Comedor de Quandrix (Quandrix dining hall)",
+       "desc": "El comedor del colegio: raciones exactas y mesas hexagonales."
+      },
+      {
+       "key": "12",
+       "name": "Islote Flotante (Floating islet)",
+       "desc": "Un islote que flota sobre la bahía."
+      }
+     ]
+    },
+    {
+     "title": "Silverquill",
+     "image": "images/mapas/silverquill.jpg",
+     "text": "Justo al norte del campus central, como una prolongación suya: el más urbano de los cinco colegios, con edificios elegantes, avenidas y plazas.\nCómo se llega. Sube por la avenida de antorchas desde el campus central hasta la puerta sur. Lanzadera cada hora, aunque mucha gente viene andando.",
+     "places": [
+      {
+       "key": "1",
+       "name": "Salón Grandloft (Grandloft Hall)",
+       "desc": "El edificio principal: haces de luz que caen de las vidrieras, balcones, palcos y tarimas para la oratoria. Los inklings revolotean por el techo y los focos iluminan solos a quien lanza magia poderosa. Aquí se dan Inkomancia Inicial y Don de Palabra, y en una sala lateral está la redacción del Strixhaven Star."
+      },
+      {
+       "key": "2",
+       "name": "El Escenario de la Rosa (The Rose Stage)",
+       "desc": "Escenario circular giratorio con un fondo de rosas de tinta mágica dejadas por el público. Se usa para ensayar, entrenar y celebrar duelos de honor. Aquí actúa el Gremio Dramático de los Comediantes."
+      },
+      {
+       "key": "3",
+       "name": "El Dramarium (The Dramarium)",
+       "desc": "Gimnasio de danza, artes marciales y preparación física, con la Sala Gris (peluquería, maquillaje, cabinas de voz, salas de ensayo y spa) y una cámara de silencio total para meditar."
+      },
+      {
+       "key": "4",
+       "name": "Residencia de Silverquill (Silverquill dormitory)",
+       "desc": "Donde viven los alumnos de 1.º a 3.º de Silverquill, en el largo edificio de cúpulas del este."
+      },
+      {
+       "key": "5",
+       "name": "Palacio de los Decanos (Deans' hall)",
+       "desc": "Los despachos de la decana Shaile Talonrook y del decano Embrose Lu."
+      },
+      {
+       "key": "6",
+       "name": "Aula de Retórica (Rhetoric amphitheatre)",
+       "desc": "El anfiteatro del oeste. Aquí se dan Poesía Slam y Una Palabra Amable y se reúne el Club de Oratoria."
+      },
+      {
+       "key": "7",
+       "name": "Sala de Duelos (Duelling hall)",
+       "desc": "El anfiteatro del este: duelos reglados con árbitro y clases de Etiqueta del Duelo Mágico."
+      },
+      {
+       "key": "8",
+       "name": "Sala de Esgrima (Fencing hall)",
+       "desc": "Sala con suelo de madera y espejos. Aquí se da Palabras Cortantes y entrena la Orden de la Espada."
+      },
+      {
+       "key": "9",
+       "name": "Jardines de Tinta (Ink gardens)",
+       "desc": "Parterres con dibujos de tinta viva que cambian según quién pasea."
+      },
+      {
+       "key": "10",
+       "name": "Puerta Sur y lanzadera (South gate)",
+       "desc": "La puerta del sur, al final de la avenida de antorchas que baja al campus central. Parada de la lanzadera; muchos alumnos vienen andando."
+      },
+      {
+       "key": "11",
+       "name": "Comedor de Silverquill (Silverquill dining hall)",
+       "desc": "El comedor del colegio: mesas largas, mantel y cubiertos de plata."
+      },
+      {
+       "key": "12",
+       "name": "Pabellón del Profesorado (Faculty hall)",
+       "desc": "Despachos del profesorado de Silverquill."
+      },
+      {
+       "key": "13",
+       "name": "Scriptorium",
+       "desc": "Aulas de escritura y caligrafía mágica, y la biblioteca del colegio. Aquí el profesor Brenneth Blackstone da Tinta que Recuerda, de noche."
+      }
+     ]
+    },
+    {
+     "title": "Witherbloom",
+     "image": "images/mapas/witherbloom.jpg",
+     "text": "Al sureste del campus central, en un ancho bayou: cápsulas de madera unidas por pasarelas, árboles enormes y el pantano de Sedgemoor alrededor.\nCómo se llega. Sigue la fila de Antorchas del Saber hacia el sureste. Lanzadera cada hora desde la Biblioplex; no pierdas la última.",
+     "places": [
+      {
+       "key": "1",
+       "name": "Sedgemoor",
+       "desc": "El pantano que rodea el campus: murciélagos, cocodrilos monstruosos, groffs y cosas muertas que se mueven. El mejor sitio para buscar mascotas, hierbas y hongos. Nunca se entra solo. En sus orillas se dan Empantanarse y Componentes Mal Identificados."
+      },
+      {
+       "key": "2",
+       "name": "Salón Widdershins (Widdershins Hall)",
+       "desc": "El centro del campus: cápsulas de madera unidas por pasarelas, con una sala interior acogedora para las clases. Aquí están los despachos de la decana Lisette y del decano Valentin."
+      },
+      {
+       "key": "3",
+       "name": "Wiltroot Hall",
+       "desc": "Un edificio de las afueras, normalmente tranquilo. Allí acaban muchas mascotas que se escapan."
+      },
+      {
+       "key": "4",
+       "name": "La Ciénaga del Castigo (Detention Bog)",
+       "desc": "Marisma apestosa adonde mandan castigados a los alumnos que se portan mal. También se recogen aquí hierbas para ciertas curas y maldiciones."
+      },
+      {
+       "key": "5",
+       "name": "Comedor de Gyome (Gyome's dining hall)",
+       "desc": "Dentro de Widdershins Hall. El chef Gyome, un trol, cocina con ingredientes del pantano y sabores de su tierra; alumnos de todos los colegios cruzan Sedgemoor para comer aquí. Las raciones son enormes."
+      },
+      {
+       "key": "6",
+       "name": "Residencia de Witherbloom (Las Vainas) (Witherbloom dormitory)",
+       "desc": "Donde viven los alumnos de 1.º a 3.º de Witherbloom, en las vainas sobre las pasarelas del sur."
+      },
+      {
+       "key": "7",
+       "name": "Jardín de Verooja (Verooja's garden)",
+       "desc": "Un jardín de plantas raras que se defiende solo de los intrusos. No toques nada."
+      },
+      {
+       "key": "8",
+       "name": "Enfermería de Witherbloom (Witherbloom infirmary)",
+       "desc": "Enfermería y laboratorio de pociones del colegio. Aquí se da C.U.R.A. y se reúne la Asociación de Alquimistas."
+      },
+      {
+       "key": "9",
+       "name": "Laboratorio de la Ciénaga (Bog laboratory)",
+       "desc": "Vainas frías y sin ventanas en los árboles de la Ciénaga. Aquí se da Arrancar la Mala Hierba."
+      },
+      {
+       "key": "10",
+       "name": "Raíces de Willowdusk (Willowdusk's roots)",
+       "desc": "El linde arbolado entre el campus y la Ciénaga del Castigo. La profesora Willowdusk, un ent, suele plantarse aquí."
+      },
+      {
+       "key": "11",
+       "name": "Muelle y lanzadera (Shuttle stop)",
+       "desc": "Donde las pasarelas se juntan con el camino de antorchas. Parada de la lanzadera; perder la última obliga a cruzar Sedgemoor de noche."
+      },
+      {
+       "key": "12",
+       "name": "Pabellón del Profesorado (Faculty pods)",
+       "desc": "Despachos del profesorado de Witherbloom."
+      }
+     ]
+    }
+   ],
+   "docs": [
+    {
+     "title": "Panel del Alumno",
+     "desc": "Empieza aquí: todos los documentos en una página con pestañas, más un registro de tus relaciones.",
+     "path": "documentos/panel-del-alumno/panel-del-alumno.html"
+    },
+    {
+     "title": "Calendario decenal",
+     "desc": "La decena de 10 días, el calendario del curso 4565–4566 y qué días hay clase, cuáles no y cuáles son libres.",
+     "path": "documentos/calendario-decenal/calendario-decenal.html"
+    },
+    {
+     "title": "Calendario de Orrithia",
+     "desc": "Fiestas, ferias y eventos conocidos de Orrithia a lo largo del año.",
+     "path": "documentos/calendario-de-orrithia/eventos-conocidos.html"
+    },
+    {
+     "title": "Catálogo de cursos",
+     "desc": "Todos los cursos de Strixhaven.",
+     "path": "documentos/cursos/catalogo-de-cursos.html"
+    },
+    {
+     "title": "Inscripción de cursos del Año 0",
+     "desc": "La hoja de inscripción del Año 0.",
+     "path": "documentos/cursos/inscripcion-ano-0.html"
+    },
+    {
+     "title": "Evaluación",
+     "desc": "Pruebas menores con 2d6, Puntos de Preparación y examen final con d20, más una hoja de seguimiento.",
+     "path": "documentos/evaluacion/evaluacion.html"
+    },
+    {
+     "title": "Planificador decenal",
+     "desc": "Para apuntar clases, clubes, trabajo y estudio (A4 apaisado).",
+     "path": "documentos/planificador/planificador-decenal.html"
+    },
+    {
+     "title": "Líderes de clubes",
+     "desc": "Qué hace cada club y equipo de Mage Tower, con su capitán y cocapitán.",
+     "path": "documentos/lideres-de-clubes/lideres-de-clubes.html"
+    },
+    {
+     "title": "Becas deportivas",
+     "desc": "Quién las da, cuánto y qué piden.",
+     "path": "documentos/becas/becas-deportivas.html"
+    },
+    {
+     "title": "Mapa del campus",
+     "desc": "Campus central y mapa general de Strixhaven, con los lugares numerados.",
+     "path": "documentos/mapas/mapa-del-campus.html"
+    },
+    {
+     "title": "Mapas de los colegios",
+     "desc": "Los campus de los cinco colegios: qué hay en cada lugar, dónde se da cada clase del Año 0 y el decanato.",
+     "path": "documentos/mapas-de-colegios/mapas-de-colegios.html"
+    },
+    {
+     "title": "NPCs conocidos",
+     "desc": "La gente que vas conociendo. El DM lo va llenando poco a poco.",
+     "path": "documentos/npcs-conocidos/npcs-conocidos.html"
     }
    ]
   },
