@@ -61,6 +61,8 @@ def data_uri(p: pathlib.Path) -> str:
 def load(key, rel):
     p = DOCS_DIR / rel
     s = p.read_text()
+    # La imagen numerada <figure class="appmap"> es solo para la app (el panel ya muestra el mapa con sus números)
+    s = re.sub(r'\s*<figure class="appmap">.*?</figure>', "", s, flags=re.S)
     # imágenes locales -> data URI
     def rep(m):
         attr, val = m.group(1), m.group(2)
