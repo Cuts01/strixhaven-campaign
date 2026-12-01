@@ -25,6 +25,7 @@ En la carpeta [`documentos/`](documentos/). Los `.html` se abren en el navegador
 | [`calendario-de-orrithia/`](documentos/calendario-de-orrithia/) | Fiestas, ferias y eventos conocidos de Orrithia a lo largo del año. |
 | [`cursos/`](documentos/cursos/) | Catálogo de cursos, hoja de inscripción del Año 0 y el selector de horario interactivo. |
 | [`evaluacion/`](documentos/evaluacion/) | Cómo se te evalúa: pruebas menores con 2d6, Puntos de Preparación y examen final con d20, más una hoja de seguimiento que se guarda en tu navegador. |
+| [`temario/`](documentos/temario/) | Temario del Año 0: el tema de cada curso, decena a decena (HTML y PDF). |
 | [`planificador/`](documentos/planificador/) | Planificador decenal para apuntar clases, clubes, trabajo y estudio (A4 apaisado). |
 | [`lideres-de-clubes/`](documentos/lideres-de-clubes/) | Qué hace cada club y equipo de Mage Tower, con su capitán y cocapitán. |
 | [`becas/`](documentos/becas/) | Becas deportivas: quién las da, cuánto y qué piden. |
