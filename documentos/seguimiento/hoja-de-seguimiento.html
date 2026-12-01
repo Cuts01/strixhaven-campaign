@@ -199,7 +199,8 @@ table.pg { border-collapse: collapse; width: 100%; margin: 3px 0 } .pg th { font
     var lab = sem === 1 ? S1 : S2, arr = sem === 1 ? it.s1 : it.s2, par = sem === 1 ? it.p1 : it.p2, cut = sem === 1 ? 8 : 6;
     var n = pp(seq(it, sem)), bonus = Math.min(3, Math.floor(n / 3));
     h.appendChild(el("span", "", sem === 1 ? "Primer semestre" : "Segundo semestre"));
-    h.appendChild(el("b", "", n + " PP")); h.appendChild(el("span", "", "bonus en el final: +" + bonus));
+    h.appendChild(el("b", "", n + " PP")); var xtra = ["", "", " y 1 reroll", " y 1 reroll"][bonus], plus = bonus + (bonus === 1 || bonus === 3 ? 1 : 0);
+    h.appendChild(el("span", "", "bonus en el final: +" + plus + xtra));
     box.appendChild(h);
     var cells = el("div", "cells");
     for (var i = 0; i < arr.length; i++) {
