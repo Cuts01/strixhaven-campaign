@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hoja de seguimiento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Alegreya:ital,wght@0,400;0,600;1,400&family=Alegreya+Sans+SC:wght@500;700&display=swap">
+<style>
+/* Layout: registrar's catalogue sheet — crest header, gold-framed required block, then one banded section per college */
+:root {
+  --paper: #f5f6f8; --sheet: #ffffff; --ink: #1c2233; --muted: #5a6275; --rule: #d6d9e2;
+  --gold: #a07a1f; --gold-soft: #f6efdc; --navy: #1f2a4a;
+  --lor: #b23a2e; --pri: #c4452b; --pri2: #2f5fb3; --qua: #2f8a5b; --qua2: #2a6fa8; --sil: #2a2a2a; --sil2: #c9ccd4; --wit: #2b3a2a; --wit2: #5f8f3c; --gen: #6b5a9a;
+  --display: "Cinzel", "Trajan Pro", Georgia, serif;
+  --body: "Alegreya", Georgia, "Times New Roman", serif;
+  --label: "Alegreya Sans SC", "Gill Sans", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #10131c; --sheet: #171b27; --ink: #e8e9ee; --muted: #a2a8b8; --rule: #2c3245;
+  --gold: #d8b25a; --gold-soft: #2a2416; --navy: #0b1020; --sil: #d9dbe2; --wit: #8fb46a; --gen: #a593d6; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --paper: #10131c; --sheet: #171b27; --ink: #e8e9ee; --muted: #a2a8b8; --rule: #2c3245;
+  --gold: #d8b25a; --gold-soft: #2a2416; --navy: #0b1020; --sil: #d9dbe2; --wit: #8fb46a; --gen: #a593d6; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 32px 48px }
+.sheet { max-width: 920px; margin: 0 auto; background: var(--sheet); border: 1px solid var(--rule); padding: clamp(20px, 5vw, 56px) }
+.crest { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; padding-bottom: 24px; border-bottom: 3px double var(--gold) }
+.crest svg { width: 92px; height: auto }
+.eyebrow { font-family: var(--label); letter-spacing: .14em; font-size: 14px; color: var(--gold); margin: 0 }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(26px, 5vw, 42px); line-height: 1.1; margin: 4px 0 6px; text-wrap: balance; letter-spacing: .02em }
+.subtitle { margin: 0; color: var(--muted); font-style: italic }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 20px 0 0; padding: 0; list-style: none; font-family: var(--label); font-size: 15px; letter-spacing: .04em; color: var(--muted) }
+.meta b { color: var(--ink); font-weight: 700 }
+.notice { margin: 28px 0 0; padding: 16px 20px; border-left: 4px solid var(--navy); background: color-mix(in srgb, var(--navy) 6%, transparent) }
+.notice p { margin: 0 }
+.notice p + p { margin-top: 6px }
+h2 { font-family: var(--display); font-size: 22px; letter-spacing: .06em; margin: 44px 0 4px; text-wrap: balance }
+.section-lead { margin: 0 0 18px; color: var(--muted) }
+.required { border: 2px solid var(--gold); background: var(--gold-soft); padding: 8px 20px 4px; position: relative }
+.stamp { position: absolute; top: -14px; right: 18px; background: var(--gold); color: var(--sheet); font-family: var(--label); font-weight: 700; letter-spacing: .16em; font-size: 13px; padding: 4px 12px }
+.course { display: grid; grid-template-columns: 92px 1fr; gap: 18px; padding: 18px 0; border-bottom: 1px solid var(--rule) }
+.list .course:last-child, .required .course:last-child { border-bottom: 0 }
+.code { font-family: var(--label); font-weight: 700; letter-spacing: .08em; font-size: 15px; color: var(--muted); padding-top: 3px; font-variant-numeric: tabular-nums }
+.req .code { color: var(--gold) }
+.course .body { min-width: 0 }
+h4 { font-family: var(--body); font-weight: 600; font-size: 20px; line-height: 1.25; margin: 0 0 4px; text-wrap: balance }
+.desc { margin: 0 0 10px; max-width: 62ch }
+dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 20px; margin: 0 }
+dl div { min-width: 0 }
+dt { font-family: var(--label); font-size: 13px; letter-spacing: .12em; color: var(--muted) }
+dd { margin: 0; font-size: 15.5px }
+.college { margin-top: 30px; break-inside: auto }
+.col-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding-bottom: 8px; border-bottom: 2px solid var(--accent) }
+.col-head h3 { font-family: var(--display); font-size: 20px; margin: 0; letter-spacing: .05em; color: var(--accent) }
+.col-sub { font-style: italic; color: var(--muted) }
+.swatch { width: 22px; height: 14px; align-self: center; background: linear-gradient(90deg, var(--accent) 50%, var(--accent2) 50%) }
+.c-gen { --accent: var(--gen); --accent2: var(--gold) }
+.c-lor { --accent: var(--lor); --accent2: var(--sil2) }
+.c-pri { --accent: var(--pri); --accent2: var(--pri2) }
+.c-qua { --accent: var(--qua); --accent2: var(--qua2) }
+.c-sil { --accent: var(--sil); --accent2: var(--sil2) }
+.c-wit { --accent: var(--wit); --accent2: var(--wit2) }
+footer { margin-top: 44px; padding-top: 16px; border-top: 3px double var(--gold); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 15px }
+.sig { font-family: var(--display); color: var(--ink) }
+.mates { grid-column: 1 / -1 }
+.lvl { display: inline-block; vertical-align: middle; margin-left: 8px; padding: 1px 8px 0; border: 1px solid var(--accent, var(--gold)); color: var(--accent, var(--gold)); font-family: var(--label); font-size: 12px; font-weight: 700; letter-spacing: .1em; white-space: nowrap }
+@media (max-width: 640px) {
+  .crest { grid-template-columns: 1fr; justify-items: start }
+  .course { grid-template-columns: 1fr; gap: 4px }
+  dl { grid-template-columns: 1fr }
+}
+@media print {
+  body { background: #fff; padding: 0 }
+  .sheet { border: 0; max-width: none }
+  .course { break-inside: avoid }
+  .college > .col-head { break-after: avoid }
+}
+
+.lead2 { max-width: 70ch }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 10px 0 0; padding: 0; list-style: none; font-size: 15px }
+.legend li { display: inline-flex; align-items: center; gap: 6px }
+.trk-add { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 18px 0 12px }
+.trk-add select { font: inherit; font-size: 15px; padding: 6px 8px; border: 1px solid var(--rule); background: var(--sheet); color: var(--ink); min-width: 0; max-width: 100% }
+.btn { appearance: none; border: 1px solid var(--navy); background: var(--navy); color: #fff; font: inherit; font-family: var(--label); font-size: 15px; letter-spacing: .06em; padding: 6px 14px; cursor: pointer }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--rule) }
+.btn:focus-visible, .cell:focus-visible, select:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px }
+.cards { display: grid; gap: 14px }
+.tc { border: 1px solid var(--rule); border-top: 4px solid var(--navy); padding: 14px 16px; display: grid; gap: 12px; min-width: 0; background: var(--sheet) }
+.tc-h { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; justify-content: space-between }
+.tc-h b { font-size: 18px } .tc-h .code { font-family: var(--label); font-weight: 700; letter-spacing: .06em; color: var(--muted) }
+.tc-h .lv { font-family: var(--label); font-size: 14px; color: var(--muted) }
+.sem { display: grid; gap: 6px }
+.sem-h { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; font-family: var(--label); letter-spacing: .05em; font-size: 14px; color: var(--muted) }
+.sem-h b { font-family: var(--display); font-size: 18px; color: var(--ink); letter-spacing: 0 }
+.cells { display: flex; flex-wrap: wrap; gap: 5px }
+.cell { appearance: none; width: 40px; height: 40px; border: 1.5px solid var(--rule); background: var(--sheet); color: var(--ink); cursor: pointer; padding: 0; font: 700 14px var(--label); display: grid; place-items: center; line-height: 1 }
+.cell small { display: block; font: 500 9.5px var(--label); color: var(--muted); letter-spacing: 0 }
+.cell.par { border-style: double; border-width: 3px }
+.cell[data-s="ok"], .cell[data-s="ok4"] { background: color-mix(in srgb, var(--gold) 35%, var(--sheet)); border-color: var(--gold) }
+.cell[data-s="d6"] { background: var(--gold); border-color: var(--gold); color: #fff }
+.cell[data-s="no"], .cell[data-s="nod"] { background: color-mix(in srgb, var(--ink) 10%, var(--sheet)); border-color: var(--ink) }
+.cell[data-s="d1"] { background: var(--ink); color: var(--sheet); border-color: var(--ink) }
+.sw { width: 26px; height: 26px; border: 1.5px solid var(--rule); display: inline-grid; place-items: center; font: 700 12px var(--label) }
+.row { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; font-size: 15.5px }
+.row select { font: inherit; font-size: 15px; padding: 4px 6px; border: 1px solid var(--rule); background: var(--sheet); color: var(--ink) }
+.next { font-weight: 600 }
+.dice { font-family: var(--label); font-weight: 700; letter-spacing: .04em; white-space: nowrap }
+.muted { color: var(--muted) }
+/* papel */
+.print-only { display: none }
+.pcard { border: 1px solid #000; padding: 6px 8px; margin: 0 0 8px; break-inside: avoid }
+.pline { margin: 2px 0; font-size: 12px } .ln { display: inline-block; width: 220px; border-bottom: 1px solid #000; margin-right: 10px } .ln.s { width: 40px }
+table.pg { border-collapse: collapse; width: 100%; margin: 3px 0 } .pg th { font-size: 11px; width: 22px; text-align: left }
+.pg td { text-align: center; padding: 1px; font-size: 8px; vertical-align: bottom } .pg td small { display: block }
+.bx { display: inline-block; width: 15px; height: 15px; border: 1px solid #000 } .pg .fin { font-size: 10px; white-space: nowrap }
+@media print { .no-print { display: none !important } .print-only { display: block } }
+</style>
+</head><body>
+<main class="sheet">
+  <header class="crest">
+    <svg viewBox="0 0 100 110" role="img" aria-label="Escudo de Strixhaven">
+      <path d="M50 4 L92 18 V54 C92 80 72 98 50 106 C28 98 8 80 8 54 V18 Z" fill="var(--navy)" stroke="var(--gold)" stroke-width="3"/>
+      <path d="M50 22 C38 22 30 32 30 44 C30 58 40 66 50 76 C60 66 70 58 70 44 C70 32 62 22 50 22 Z" fill="none" stroke="var(--gold)" stroke-width="2.5"/>
+      <circle cx="42" cy="44" r="6" fill="var(--gold)"/><circle cx="58" cy="44" r="6" fill="var(--gold)"/>
+      <circle cx="42" cy="44" r="2.4" fill="var(--navy)"/><circle cx="58" cy="44" r="2.4" fill="var(--navy)"/>
+      <path d="M47 52 L50 58 L53 52 Z" fill="var(--gold)"/>
+      <path d="M30 30 L22 18 M70 30 L78 18" stroke="var(--gold)" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M24 86 Q50 74 76 86" fill="none" stroke="var(--gold)" stroke-width="2"/>
+    </svg>
+    <div>
+      <p class="eyebrow">Universidad de Strixhaven · Oficina de Registro Académico</p>
+      <h1>Hoja de seguimiento</h1>
+      <p class="subtitle">Tus pruebas, tus Puntos de Preparación y tus Student Dice, curso a curso · 4565–4566 AR</p>
+    </div>
+  </header>
+  <div class="notice">
+    <p class="lead2">Apunta aquí el resultado de cada prueba menor. La hoja cuenta tus PP de cada semestre, te dice el bonus del final y cómo será tu siguiente prueba. Las reglas completas están en la hoja de Evaluación.</p>
+    <ul class="legend">
+      <li><span class="sw">✓</span> éxito (1 PP)</li><li><span class="sw">✓+</span> superas la CD por 4 o más (1 PP y racha)</li>
+      <li><span class="sw">66</span> doble 6 (2 PP)</li><li><span class="sw">✗</span> fallo (atrasado)</li>
+      <li><span class="sw">✗d</span> fallo, pero fuiste a despacho</li><li><span class="sw">11</span> doble 1 (−1 PP)</li>
+    </ul>
+    <p class="muted no-print" style="margin:8px 0 0">Toca una casilla para cambiar el resultado. Las casillas dobles son los parciales, que cuentan como dos pruebas.</p>
+  </div>
+  <div class="no-print">
+    <div class="trk-add"><label for="trk-sel" class="muted">Añadir curso</label><select id="trk-sel"></select><button class="btn" id="trk-add" type="button">Añadir</button></div>
+    <div class="cards" id="trk"></div>
+    <p class="muted" id="trk-warn" hidden>Este navegador no deja guardar: imprime la hoja y apúntalo en papel.</p>
+  </div>
+  <div class="print-only">
+    <div class="pcard"><p class="pline">Curso: <span class="ln"></span> CD pruebas: <span class="ln s"></span> CD final: <span class="ln s"></span></p><table class="pg"><tr><th>S1</th><td><span class="bx"></span><small>18 sep</small></td><td><span class="bx"></span><small>28 sep</small></td><td><span class="bx"></span><small>8 oct</small></td><td><span class="bx"></span><small>18 oct</small></td><td><span class="bx"></span><small>antes del 26 oct</small></td><td><span class="bx"></span><small>8 nov</small></td><td><span class="bx"></span><small>18 nov</small></td><td><span class="bx"></span><small>28 nov</small></td><td class="pc"><span class="bx"></span><span class="bx"></span><small>parcial</small></td><td><span class="bx"></span><small>8 ene</small></td><td><span class="bx"></span><small>18 ene</small></td><td><span class="bx"></span><small>28 ene</small></td><td class="fin">PP <span class="bx"></span> Final <span class="bx"></span></td></tr></table><table class="pg"><tr><th>S2</th><td><span class="bx"></span><small>8 feb</small></td><td><span class="bx"></span><small>antes del 16 feb</small></td><td><span class="bx"></span><small>28 feb</small></td><td><span class="bx"></span><small>8 mar</small></td><td><span class="bx"></span><small>18 mar</small></td><td><span class="bx"></span><small>28 mar</small></td><td class="pc"><span class="bx"></span><span class="bx"></span><small>parcial</small></td><td><span class="bx"></span><small>18 abr</small></td><td><span class="bx"></span><small>28 abr</small></td><td><span class="bx"></span><small>8 may</small></td><td><span class="bx"></span><small>18 may</small></td><td><span class="bx"></span><small>antes del 26 may</small></td><td><span class="bx"></span><small>8 jun</small></td><td><span class="bx"></span><small>18 jun</small></td><td><span class="bx"></span><small>28 jun</small></td><td class="fin">PP <span class="bx"></span> Final <span class="bx"></span></td></tr></table><p class="pline">Student Dice: <span class="ln s"></span> Siguiente prueba: normal / en racha (+1d6) / atrasado (−1)</p></div><div class="pcard"><p class="pline">Curso: <span class="ln"></span> CD pruebas: <span class="ln s"></span> CD final: <span class="ln s"></span></p><table class="pg"><tr><th>S1</th><td><span class="bx"></span><small>18 sep</small></td><td><span class="bx"></span><small>28 sep</small></td><td><span class="bx"></span><small>8 oct</small></td><td><span class="bx"></span><small>18 oct</small></td><td><span class="bx"></span><small>antes del 26 oct</small></td><td><span class="bx"></span><small>8 nov</small></td><td><span class="bx"></span><small>18 nov</small></td><td><span class="bx"></span><small>28 nov</small></td><td class="pc"><span class="bx"></span><span class="bx"></span><small>parcial</small></td><td><span class="bx"></span><small>8 ene</small></td><td><span class="bx"></span><small>18 ene</small></td><td><span class="bx"></span><small>28 ene</small></td><td class="fin">PP <span class="bx"></span> Final <span class="bx"></span></td></tr></table><table class="pg"><tr><th>S2</th><td><span class="bx"></span><small>8 feb</small></td><td><span class="bx"></span><small>antes del 16 feb</small></td><td><span class="bx"></span><small>28 feb</small></td><td><span class="bx"></span><small>8 mar</small></td><td><span class="bx"></span><small>18 mar</small></td><td><span class="bx"></span><small>28 mar</small></td><td class="pc"><span class="bx"></span><span class="bx"></span><small>parcial</small></td><td><span class="bx"></span><small>18 abr</small></td><td><span class="bx"></span><small>28 abr</small></td><td><span class="bx"></span><small>8 may</small></td><td><span class="bx"></span><small>18 may</small></td><td><span class="bx"></span><small>antes del 26 may</small></td><td><span class="bx"></span><small>8 jun</small></td><td><span class="bx"></span><small>18 jun</small></td><td><span class="bx"></span><small>28 jun</small></td><td class="fin">PP <span class="bx"></span> Final <span class="bx"></span></td></tr></table><p class="pline">Student Dice: <span class="ln s"></span> Siguiente prueba: normal / en racha (+1d6) / atrasado (−1)</p></div><div class="pcard"><p class="pline">Curso: <span class="ln"></span> CD pruebas: <span class="ln s"></span> CD final: <span class="ln s"></span></p><table class="pg"><tr><th>S1</th><td><span class="bx"></span><small>18 sep</small></td><td><span class="bx"></span><small>28 sep</small></td><td><span class="bx"></span><small>8 oct</small></td><td><span class="bx"></span><small>18 oct</small></td><td><span class="bx"></span><small>antes del 26 oct</small></td><td><span class="bx"></span><small>8 nov</small></td><td><span class="bx"></span><small>18 nov</small></td><td><span class="bx"></span><small>28 nov</small></td><td class="pc"><span class="bx"></span><span class="bx"></span><small>parcial</small></td><td><span class="bx"></span><small>8 ene</small></td><td><span class="bx"></span><small>18 ene</small></td><td><span class="bx"></span><small>28 ene</small></td><td class="fin">PP <span class="bx"></span> Final <span class="bx"></span></td></tr></table><table class="pg"><tr><th>S2</th><td><span class="bx"></span><small>8 feb</small></td><td><span class="bx"></span><small>antes del 16 feb</small></td><td><span class="bx"></span><small>28 feb</small></td><td><span class="bx"></span><small>8 mar</small></td><td><span class="bx"></span><small>18 mar</small></td><td><span class="bx"></span><small>28 mar</small></td><td class="pc"><span class="bx"></span><span class="bx"></span><small>parcial</small></td><td><span class="bx"></span><small>18 abr</small></td><td><span class="bx"></span><small>28 abr</small></td><td><span class="bx"></span><small>8 may</small></td><td><span class="bx"></span><small>18 may</small></td><td><span class="bx"></span><small>antes del 26 may</small></td><td><span class="bx"></span><small>8 jun</small></td><td><span class="bx"></span><small>18 jun</small></td><td><span class="bx"></span><small>28 jun</small></td><td class="fin">PP <span class="bx"></span> Final <span class="bx"></span></td></tr></table><p class="pline">Student Dice: <span class="ln s"></span> Siguiente prueba: normal / en racha (+1d6) / atrasado (−1)</p></div><div class="pcard"><p class="pline">Curso: <span class="ln"></span> CD pruebas: <span class="ln s"></span> CD final: <span class="ln s"></span></p><table class="pg"><tr><th>S1</th><td><span class="bx"></span><small>18 sep</small></td><td><span class="bx"></span><small>28 sep</small></td><td><span class="bx"></span><small>8 oct</small></td><td><span class="bx"></span><small>18 oct</small></td><td><span class="bx"></span><small>antes del 26 oct</small></td><td><span class="bx"></span><small>8 nov</small></td><td><span class="bx"></span><small>18 nov</small></td><td><span class="bx"></span><small>28 nov</small></td><td class="pc"><span class="bx"></span><span class="bx"></span><small>parcial</small></td><td><span class="bx"></span><small>8 ene</small></td><td><span class="bx"></span><small>18 ene</small></td><td><span class="bx"></span><small>28 ene</small></td><td class="fin">PP <span class="bx"></span> Final <span class="bx"></span></td></tr></table><table class="pg"><tr><th>S2</th><td><span class="bx"></span><small>8 feb</small></td><td><span class="bx"></span><small>antes del 16 feb</small></td><td><span class="bx"></span><small>28 feb</small></td><td><span class="bx"></span><small>8 mar</small></td><td><span class="bx"></span><small>18 mar</small></td><td><span class="bx"></span><small>28 mar</small></td><td class="pc"><span class="bx"></span><span class="bx"></span><small>parcial</small></td><td><span class="bx"></span><small>18 abr</small></td><td><span class="bx"></span><small>28 abr</small></td><td><span class="bx"></span><small>8 may</small></td><td><span class="bx"></span><small>18 may</small></td><td><span class="bx"></span><small>antes del 26 may</small></td><td><span class="bx"></span><small>8 jun</small></td><td><span class="bx"></span><small>18 jun</small></td><td><span class="bx"></span><small>28 jun</small></td><td class="fin">PP <span class="bx"></span> Final <span class="bx"></span></td></tr></table><p class="pline">Student Dice: <span class="ln s"></span> Siguiente prueba: normal / en racha (+1d6) / atrasado (−1)</p></div><div class="pcard"><p class="pline">Curso: <span class="ln"></span> CD pruebas: <span class="ln s"></span> CD final: <span class="ln s"></span></p><table class="pg"><tr><th>S1</th><td><span class="bx"></span><small>18 sep</small></td><td><span class="bx"></span><small>28 sep</small></td><td><span class="bx"></span><small>8 oct</small></td><td><span class="bx"></span><small>18 oct</small></td><td><span class="bx"></span><small>antes del 26 oct</small></td><td><span class="bx"></span><small>8 nov</small></td><td><span class="bx"></span><small>18 nov</small></td><td><span class="bx"></span><small>28 nov</small></td><td class="pc"><span class="bx"></span><span class="bx"></span><small>parcial</small></td><td><span class="bx"></span><small>8 ene</small></td><td><span class="bx"></span><small>18 ene</small></td><td><span class="bx"></span><small>28 ene</small></td><td class="fin">PP <span class="bx"></span> Final <span class="bx"></span></td></tr></table><table class="pg"><tr><th>S2</th><td><span class="bx"></span><small>8 feb</small></td><td><span class="bx"></span><small>antes del 16 feb</small></td><td><span class="bx"></span><small>28 feb</small></td><td><span class="bx"></span><small>8 mar</small></td><td><span class="bx"></span><small>18 mar</small></td><td><span class="bx"></span><small>28 mar</small></td><td class="pc"><span class="bx"></span><span class="bx"></span><small>parcial</small></td><td><span class="bx"></span><small>18 abr</small></td><td><span class="bx"></span><small>28 abr</small></td><td><span class="bx"></span><small>8 may</small></td><td><span class="bx"></span><small>18 may</small></td><td><span class="bx"></span><small>antes del 26 may</small></td><td><span class="bx"></span><small>8 jun</small></td><td><span class="bx"></span><small>18 jun</small></td><td><span class="bx"></span><small>28 jun</small></td><td class="fin">PP <span class="bx"></span> Final <span class="bx"></span></td></tr></table><p class="pline">Student Dice: <span class="ln s"></span> Siguiente prueba: normal / en racha (+1d6) / atrasado (−1)</p></div>
+  </div>
+</main>
+<script>
+(function(){
+  var C = [{"code": "GEN 101", "name": "Fisiologías Mágicas", "lv": ["Año 0", 3, 12]}, {"code": "GEN 102", "name": "Auras Mágicas Básicas", "lv": ["Año 0", 3, 12]}, {"code": "GEN 103", "name": "Hablar el Mismo Idioma: Notación Mágica", "lv": ["Año 0", 3, 12]}, {"code": "GEN 110", "name": "Llama del Conocimiento: Lecciones de los Fundadores", "lv": ["Año 0", 3, 12]}, {"code": "GEN 115", "name": "Libros que Muerden: Ecología de la Biblioplex", "lv": ["Año 0", 3, 12]}, {"code": "GEN 120", "name": "Cuidado y Alimentación de Mascotas de Colegio", "lv": ["Año 0", 3, 12]}, {"code": "GEN 125", "name": "Bajo Llave: Proteger lo que está tras Puertas Cerradas", "lv": ["Año 0", 3, 12]}, {"code": "LOR 101", "name": "Introducción a la Arqueomancia", "lv": ["Año 1", 5, 15]}, {"code": "LOR 105", "name": "Cartografía de lo que Ya No Existe", "lv": ["Año 1", 5, 15]}, {"code": "LOR 110", "name": "Retrospectiva: Artefactos Arcanos Históricos", "lv": ["Año 1", 5, 15]}, {"code": "LOR 115", "name": "Lo Viejo Vuelve a Ser Nuevo: Preservación Arqueológica", "lv": ["Año 1", 5, 15]}, {"code": "LOR 120", "name": "Caer en la Ruina: Explorar Sitios Históricos", "lv": ["Nivel 2.º año", 7, 17]}, {"code": "LOR 125", "name": "¡Apúntalo!: Registro Histórico Completo", "lv": ["Año 1", 5, 15]}, {"code": "PRI 101", "name": "Historia de la Magia y el Arte", "lv": ["Año 1", 5, 15]}, {"code": "PRI 110", "name": "Jugar con Fuego: Fuego en Actuaciones Apasionadas", "lv": ["Nivel 2.º año", 7, 17]}, {"code": "PRI 115", "name": "Ojo de la Tormenta: Fundamentos del Arte Tempestuoso", "lv": ["Año 1", 5, 15]}, {"code": "PRI 120", "name": "Colores al Vuelo: Introducción a la Opusmancia", "lv": ["Año 1", 5, 15]}, {"code": "PRI 125", "name": "El Arte de la Guerra: Combate y Danza", "lv": ["Año 1", 5, 15]}, {"code": "PRI 130", "name": "Escultura Elemental en Vivo", "lv": ["Año 1", 5, 15]}, {"code": "QUA 101", "name": "Magia Computacional Inicial", "lv": ["Año 1", 5, 15]}, {"code": "QUA 110", "name": "Aves de un Mismo Plumaje: Patrones Naturales", "lv": ["Año 1", 5, 15]}, {"code": "QUA 115", "name": "Repetición, Repetición, Repetición: Formas y Fractales", "lv": ["Año 1", 5, 15]}, {"code": "QUA 120", "name": "Dolores de Crecimiento: Números Grandes, Heridas Grandes", "lv": ["Nivel 2.º año", 7, 17]}, {"code": "QUA 125", "name": "No Odies, Cultiva: Aumento para Principiantes", "lv": ["Año 1", 5, 15]}, {"code": "QUA 130", "name": "Probabilidad Aplicada al Mage Tower", "lv": ["Año 1", 5, 15]}, {"code": "SIL 101", "name": "Inkomancia Inicial", "lv": ["Año 1", 5, 15]}, {"code": "SIL 105", "name": "Etiqueta del Duelo Mágico", "lv": ["Año 1", 5, 15]}, {"code": "SIL 110", "name": "Poesía Slam: Insultos Mágicos Devastadores", "lv": ["Año 1", 5, 15]}, {"code": "SIL 115", "name": "Palabras Cortantes: Convertir Palabras en Armas", "lv": ["Nivel 2.º año", 7, 17]}, {"code": "SIL 120", "name": "Una Palabra Amable: La Magia de los Cumplidos", "lv": ["Año 1", 5, 15]}, {"code": "SIL 125", "name": "Don de Palabra: Técnicas de Oratoria", "lv": ["Año 1", 5, 15]}, {"code": "SIL 130", "name": "Tinta que Recuerda: Caligrafía Secreta", "lv": ["Año 1", 5, 15]}, {"code": "WIT 101", "name": "Arcano-botánica para Principiantes", "lv": ["Año 1", 5, 15]}, {"code": "WIT 110", "name": "C.U.R.A.: Calmar, Hablar, Evaluar, Sanar", "lv": ["Año 1", 5, 15]}, {"code": "WIT 115", "name": "Empantanarse: Principios de Invocación de Espíritus", "lv": ["Año 1", 5, 15]}, {"code": "WIT 120", "name": "Una Espina Clavada: Componentes Mal Identificados", "lv": ["Año 1", 5, 15]}, {"code": "WIT 125", "name": "Arrancar la Mala Hierba: Introducción a la Magia de Plaga", "lv": ["Nivel 2.º año", 7, 17]}, {"code": "WIT 130", "name": "Pociones de Medianoche: Brebajes para Época de Exámenes", "lv": ["Año 1", 5, 15]}];
+  var REQ = ["GEN 101", "GEN 102", "GEN 103"];
+  var S1 = ["18 sep", "28 sep", "8 oct", "18 oct", "antes del 26 oct", "8 nov", "18 nov", "28 nov", "8 ene", "18 ene", "28 ene"], S2 = ["8 feb", "antes del 16 feb", "28 feb", "8 mar", "18 mar", "28 mar", "18 abr", "28 abr", "8 may", "18 may", "antes del 26 may", "8 jun", "18 jun", "28 jun"];
+  var ORDER = ["", "ok", "ok4", "d6", "no", "nod", "d1"];
+  var LAB = {"": "", ok: "✓", ok4: "✓+", d6: "66", no: "✗", nod: "✗d", d1: "11"};
+  var PTS = {"": 0, ok: 1, ok4: 1, d6: 2, no: 0, nod: 0, d1: -1};
+  var RES = [["", "—"], ["sus", "Suspenso"], ["apr", "Aprobado (1 Student Die)"], ["sob", "Sobresaliente (2 Student Dice)"]];
+  var KEY = "strix-seguimiento-v1", st = null, ok = true;
+  function blank(code){ return { code: code, s1: Array(S1.length).fill(""), p1: ["", ""], s2: Array(S2.length).fill(""), p2: ["", ""], f1: "", f2: "", used: 0 }; }
+  try { st = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (x) { ok = false; }
+  if (!st || !st.list) {
+    var codes = REQ.slice();
+    try { var old = JSON.parse(localStorage.getItem("strix-evaluacion-v1") || "null"); if (old && old.list) old.list.forEach(function(x){ if (codes.indexOf(x.code) < 0) codes.push(x.code); }); } catch (x) {}
+    st = { list: codes.map(blank) };
+  }
+  function save(){ if (!ok) return; try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (x) { ok = false; document.getElementById("trk-warn").hidden = false; } }
+  if (!ok) document.getElementById("trk-warn").hidden = false;
+  var byCode = {}; C.forEach(function(c){ byCode[c.code] = c; });
+  var sel = document.getElementById("trk-sel"), host = document.getElementById("trk");
+  function el(t, cls, txt){ var x = document.createElement(t); if (cls) x.className = cls; if (txt != null) x.textContent = txt; return x; }
+  function pp(arr){ var n = 0; arr.forEach(function(s){ n += PTS[s] || 0; }); return Math.max(0, n); }
+  function seq(it, sem){ var a = sem === 1 ? it.s1.slice(0, 8).concat(it.p1, it.s1.slice(8)) : it.s2.slice(0, 6).concat(it.p2, it.s2.slice(6)); return a; }
+  function nextTxt(it){
+    var all = seq(it, 1).concat(seq(it, 2)).filter(function(s){ return s; });
+    var last = all[all.length - 1] || "";
+    if (last === "ok4") return "2d6 + 1d6 más (en racha): te quedas con los 2 mejores";
+    if (last === "no" || last === "d1") return "2d6 con −1 (atrasado). Si vas a despacho el jueves, desaparece";
+    return "2d6 normal";
+  }
+  function fillSel(){
+    sel.innerHTML = "";
+    C.forEach(function(c){ if (st.list.some(function(x){ return x.code === c.code; })) return;
+      var o = document.createElement("option"); o.value = c.code; o.textContent = c.code + " · " + c.name; sel.appendChild(o); });
+    document.getElementById("trk-add").disabled = !sel.options.length;
+  }
+  function cellBtn(arr, i, label, par){
+    var b = el("button", "cell" + (par ? " par" : "")); b.type = "button"; b.dataset.s = arr[i];
+    b.innerHTML = ""; b.appendChild(document.createTextNode(LAB[arr[i]] || "")); b.appendChild(el("small", "", label));
+    b.setAttribute("aria-label", label + ": " + (LAB[arr[i]] ? arr[i] : "sin apuntar"));
+    b.onclick = function(){ arr[i] = ORDER[(ORDER.indexOf(arr[i]) + 1) % ORDER.length]; save(); render(); };
+    return b;
+  }
+  function semBlock(it, sem){
+    var box = el("div", "sem"), h = el("div", "sem-h");
+    var lab = sem === 1 ? S1 : S2, arr = sem === 1 ? it.s1 : it.s2, par = sem === 1 ? it.p1 : it.p2, cut = sem === 1 ? 8 : 6;
+    var n = pp(seq(it, sem)), bonus = Math.min(3, Math.floor(n / 3));
+    h.appendChild(el("span", "", sem === 1 ? "Primer semestre" : "Segundo semestre"));
+    h.appendChild(el("b", "", n + " PP")); h.appendChild(el("span", "", "bonus en el final: +" + bonus));
+    box.appendChild(h);
+    var cells = el("div", "cells");
+    for (var i = 0; i < arr.length; i++) {
+      if (i === cut) { cells.appendChild(cellBtn(par, 0, "parcial", true)); cells.appendChild(cellBtn(par, 1, "parcial", true)); }
+      cells.appendChild(cellBtn(arr, i, lab[i].replace("antes del ", "<"), false));
+    }
+    box.appendChild(cells);
+    var r = el("div", "row"), l = el("label", "", sem === 1 ? "Final de enero " : "Final de junio "), s = document.createElement("select");
+    RES.forEach(function(o){ var op = document.createElement("option"); op.value = o[0]; op.textContent = o[1]; if ((sem === 1 ? it.f1 : it.f2) === o[0]) op.selected = true; s.appendChild(op); });
+    s.onchange = function(){ if (sem === 1) it.f1 = s.value; else it.f2 = s.value; save(); render(); };
+    l.appendChild(s); r.appendChild(l); box.appendChild(r);
+    return box;
+  }
+  function render(){
+    host.innerHTML = "";
+    st.list.forEach(function(it, i){
+      var c = byCode[it.code]; if (!c) return;
+      var card = el("section", "tc"), h = el("div", "tc-h");
+      var left = el("div"); left.appendChild(el("span", "code", c.code + " ")); left.appendChild(el("b", "", c.name));
+      h.appendChild(left); h.appendChild(el("span", "lv", c.lv[0] + " · pruebas CD " + c.lv[1] + " · final CD " + c.lv[2]));
+      card.appendChild(h);
+      card.appendChild(semBlock(it, 1)); card.appendChild(semBlock(it, 2));
+      var r = el("div", "row"); r.appendChild(el("span", "", "Siguiente prueba: ")); r.lastChild.appendChild(el("span", "next", nextTxt(it)));
+      card.appendChild(r);
+      var won = {sus: 0, apr: 1, sob: 2, "": 0}, dice = won[it.f1] + won[it.f2];
+      var r2 = el("div", "row"); r2.appendChild(el("span", "", "Student Dice ganados en este curso: " + dice));
+      if (REQ.indexOf(it.code) < 0) { var rm = el("button", "btn ghost", "Quitar curso"); rm.type = "button";
+        rm.onclick = function(){ st.list.splice(i, 1); save(); render(); }; r2.appendChild(rm); }
+      card.appendChild(r2); host.appendChild(card);
+    });
+    fillSel();
+  }
+  document.getElementById("trk-add").onclick = function(){ if (!sel.value) return; st.list.push(blank(sel.value)); save(); render(); };
+  render();
+})();
+</script>
+</body></html>
