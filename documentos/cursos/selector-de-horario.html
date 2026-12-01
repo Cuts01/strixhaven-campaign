@@ -249,7 +249,7 @@ footer { margin-top: 26px; padding-top: 8px; border-top: 3px double var(--gold);
     <label><input type="checkbox" id="hide"> Ocultar lo que choca con mi horario</label>
   </div>
   <section class="panel" id="p-opt" role="tabpanel">
-    <p class="rule-note">Elige de 1 a 3 optativas de cualquier colegio. Como mucho una puede ser de <b>Nivel 2.º año</b>: se da con los alumnos de 2.º y solo tiene 4 plazas para el Año 0. Las tres obligatorias ya están en tu calendario. Altas y bajas hasta el dracones 8 de octubre.</p>
+    <p class="rule-note">Elige de 1 a 3 optativas de cualquier colegio. Las de <b>Nivel 2.º año</b> se dan con los alumnos de 2.º y solo tienen 4 plazas para el Año 0: no hay límite de cuántas llevar, pero no se recomienda más de una. Las tres obligatorias ya están en tu calendario. Altas y bajas hasta el dracones 8 de octubre.</p>
     <div id="l-opt"></div>
   </section>
   <section class="panel" id="p-club" role="tabpanel" hidden>
@@ -513,7 +513,7 @@ footer { margin-top: 26px; padding-top: 8px; border-top: 3px double var(--gold);
     // tallies and warnings
     var nOpt = st.opt.length, nLvl = st.opt.filter(function (i) { return byId[i].lvl; }).length;
     var nClub = st.club.length + (st.team ? 1 : 0), nJob = st.job ? 1 : 0, hasBeca = st.beca || !!st.team;
-    setCount("n-opt", nOpt, 3, nOpt > 3 || nLvl > 1, nOpt >= 1);
+    setCount("n-opt", nOpt, 3, nOpt > 3, nOpt >= 1);
     setCount("n-club", nClub, 3, nClub > 3, false);
     setCount("n-job", nJob, 1, nJob && hasBeca, false);
     var nc = document.getElementById("n-clash"); nc.querySelector("b").textContent = cl.length; nc.className = "count " + (cl.length ? "bad" : "ok");
@@ -531,7 +531,7 @@ footer { margin-top: 26px; padding-top: 8px; border-top: 3px double var(--gold);
       w.push(["", "Choque el " + DNAME[a.d].toLowerCase() + ": " + an + " (" + span(a.s, a.e) + ") y " + bn + " (" + span(b.s, b.e) + ")."]);
     });
     if (nOpt > 3) w.push(["", "Tienes " + nOpt + " optativas. El máximo es 3."]);
-    if (nLvl > 1) w.push(["", "Solo puedes cursar una optativa de Nivel 2.º año en el curso (llevas " + nLvl + ")."]);
+    if (nLvl > 1) w.push(["", "Llevas " + nLvl + " optativas de Nivel 2.º año. Se puede, pero no se recomienda: son pesadas (CD 7)."]);
     if (nClub > 3) w.push(["", "Estás en " + nClub + " clubes" + (st.team ? " contando el equipo de Mage Tower" : "") + ". El máximo es 3."]);
     if (nJob && hasBeca) w.push(["", "Con beca deportiva no tienes trabajo: la beca lo sustituye. Quita el trabajo o la beca."]);
     if (st.job && !st.turns.length) w.push(["info", "Marca los turnos que harás en " + byId[st.job].n + "."]);
