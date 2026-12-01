@@ -3932,12 +3932,16 @@
     },
     {
      "title": "Los campus de los colegios",
-     "desc": "Cómo se llega, quién lleva cada colegio y qué clases del Año 0 se dan en cada campus.",
+     "desc": "Los cinco colegios uno por uno: Lorehold, Prismari, Quandrix, Silverquill y Witherbloom, cada uno con su mapa numerado, sus lugares, cómo se llega, quién lo lleva y qué clases del Año 0 se dan ahí.",
      "path": "documentos/mapas-de-colegios/mapas-de-colegios.html",
      "group": "mapas"
     }
    ],
    "news": [
+    {
+     "date": "1 dic.",
+     "text": "Mapas > Campus de los colegios: ahora salen los cinco colegios, cada uno con su mapa numerado, la lista de lugares, cómo se llega, caras conocidas y las clases del Año 0 de ese campus."
+    },
     {
      "date": "1 dic.",
      "text": "Guía del Año 0: el Consejo Estudiantil ahora solo lista a sus miembros, y la sección de grupos de aventureros ya no está. Lo demás lo descubres en partida."
