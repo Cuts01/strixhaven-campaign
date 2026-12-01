@@ -3944,6 +3944,10 @@
    "news": [
     {
      "date": "1 dic.",
+     "text": "Relaciones (Panel del Alumno): ahora puedes añadir docentes (profesorado, decanato, ayudantes y entrenadores) y personal de apoyo del campus, no solo alumnos. Usa los botones Alumnado, Docentes y Personal de apoyo para ver cada lista."
+    },
+    {
+     "date": "1 dic.",
      "text": "Racha: superar la DC de una prueba menor por 4 o más ya no da un d6 para quedarse con los 2 mejores. Ahora suma un dado extra al total de la siguiente prueba de ese curso, que sube si la racha sigue: 1d4, 1d6, 1d6 + 1d4 y 2d6."
     },
     {

@@ -163,6 +163,31 @@ for t in cat["teams"]:
     staff(t.get("coach"), f"Entrena · {t['name']}")
 for j in cat["jobs"]:
     staff(j.get("boss"), f"Jefatura · {j['name']}")
+# Decanato y profesores que ya salen en «Campus de los colegios» (tabla «El decanato y algún profesor conocido»)
+COL = {"lor": "Lorehold", "pri": "Prismari", "qua": "Quandrix", "sil": "Silverquill", "wit": "Witherbloom"}
+mc = (DOCS_DIR / "mapas-de-colegios/mapas-de-colegios.html").read_text()
+for sec in re.finditer(r'<section class="college[^"]*" id="(\w+)"(.*?)</section>', mc, re.S):
+    t = re.search(r'algún profesor conocido.*?<tbody>(.*?)</tbody>', sec.group(2), re.S)
+    for who, cargo in re.findall(r"<tr><td>(.*?)</td><td>(.*?)</td>", t.group(1) if t else ""):
+        cargo = html.unescape(cargo).split(";")[0].strip()
+        for n in re.split(r"\s+y\s+", html.unescape(who)):
+            add(n.split(",")[0], f"{cargo} · {COL.get(sec.group(1), '')}".strip(" ·"))
+# Personal del campus que nombra el Mapa del Campus («Lo lleva X», «Vida Estudiantil (Zoei)»)
+mp = html.unescape(re.sub(r"<[^>]+>", " ", (DOCS_DIR / "mapas/mapa-del-campus.html").read_text()))
+for m in re.finditer(r"L[oa] lleva ([A-ZÁÉÍÓÚ][^.]{1,40})\.", mp):
+    add(m.group(1), "Personal del campus")
+# Grupo de cada persona, para filtrar en «Mis relaciones»
+TEACH = ("Profesor", "Ayudante", "Patrocina", "Entrena", "Decan")
+STUD = ("Presidencia", "Vicepresidencia", "Capitanía", "Cocapitanía")
+def group(name, roles):
+    if "Personaje jugador" in roles:
+        return "pj"
+    staffish = any(r.startswith(("Jefatura", "Personal")) for r in roles)
+    if staffish and not any(r.startswith(("Profesor", "Ayudante", "Decan")) for r in roles):
+        return "personal"
+    if any(r.startswith(TEACH) for r in roles):
+        return "docente"
+    return "alumno"
 # une «Shaile» con «Shaile Talonrook»: un nombre de una palabra que empieza un nombre más largo
 for short in [n for n in people if " " not in n]:
     longs = [n for n in people if n != short and n.startswith(short + " ")]
@@ -170,7 +195,10 @@ for short in [n for n in people if " " not in n]:
         for r in people.pop(short):
             if r not in people[longs[0]]:
                 people[longs[0]].append(r)
-suggest = [{"name": n, "tag": " / ".join(r[:2]) + (" …" if len(r) > 2 else "")} for n, r in sorted(people.items(), key=lambda x: x[0].lower())]
+def order(r):  # cargos de decanato primero, «Personal del campus» al final
+    return sorted(r, key=lambda x: (not x.startswith("Decan"), x == "Personal del campus"))
+suggest = [{"name": n, "tag": " / ".join(order(r)[:2]) + (" …" if len(r) > 2 else ""), "g": group(n, r)}
+           for n, r in sorted(people.items(), key=lambda x: x[0].lower())]
 
 tpl = (HERE / "tpl.html").read_text()
 page = (tpl.replace("%%FECHA%%", FECHA)
@@ -184,4 +212,5 @@ page = (tpl.replace("%%FECHA%%", FECHA)
         .replace("%%MODES%%", json.dumps(modes))
         .replace("%%DOCS%%", json.dumps(docs, ensure_ascii=False).replace("<", "\\u003c")))
 OUT.write_text(page)
-print(OUT, f"{len(page)/1e6:.1f} MB", "conocidos:", [k["name"] for k in known], "sugerencias:", len(suggest))
+from collections import Counter
+print(OUT, f"{len(page)/1e6:.1f} MB", "conocidos:", [k["name"] for k in known], "sugerencias:", len(suggest), dict(Counter(x["g"] for x in suggest)))
