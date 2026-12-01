@@ -27,6 +27,7 @@ En la carpeta [`documentos/`](documentos/). Los `.html` se abren en el navegador
 | [`evaluacion/`](documentos/evaluacion/) | Cómo se te evalúa: pruebas menores con 2d6, Puntos de Preparación y examen final con d20, más una hoja de seguimiento que se guarda en tu navegador. |
 | [`seguimiento/`](documentos/seguimiento/) | Hoja de seguimiento: apunta cada prueba menor y cuenta tus Puntos de Preparación, el bonus del final y tus Student Dice (se guarda en tu navegador; también se imprime). |
 | [`temario/`](documentos/temario/) | Temario del Año 0: el tema de cada curso, decena a decena (HTML y PDF). |
+| [`tareas/`](documentos/tareas/) | Tareas de cada decena: qué se entrega o se hace en cada curso cada decena y qué día (sin temas). |
 | [`planificador/`](documentos/planificador/) | Planificador decenal para apuntar clases, clubes, trabajo y estudio (A4 apaisado). |
 | [`lideres-de-clubes/`](documentos/lideres-de-clubes/) | Qué hace cada club y equipo de Mage Tower (sin nombres de líderes). |
 | [`becas/`](documentos/becas/) | Becas deportivas: quién las da, cuánto y qué piden. |
