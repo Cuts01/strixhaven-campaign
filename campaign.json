@@ -3376,11 +3376,7 @@
     },
     {
      "title": "Consejo Estudiantil",
-     "text": "Un representante por colegio, elegido por sus compañeros. Representa al alumnado ante profesores y decanos, reparte el presupuesto de los clubes, aprueba clubes nuevos y organiza con Zoei los grandes eventos. Cada colegio tiene un voto; la presidenta desempata. Los de Año 0 llevan sus quejas a la monitora de su residencia.\nAsesora: Zoei (sin voto). Reuniones: día 1 de cada mes, 18:00, Sala del Consejo Estudiantil, planta baja de la Biblioplex.\nLuna Everhart (Silverquill · 3.º): presidenta, representante de Silverquill.\nQuintorius «Quint» Kand (Lorehold · 1.º): representante de Lorehold.\nLeth Varo (Quandrix · 2.º): representante de Quandrix.\nMarisol Quenby (Prismari · 3.º): representante de Prismari.\nBryony Wexley (Witherbloom · 3.º): representante de Witherbloom.\nImelda Ravensworth (Silverquill · 3.º): secretaria, sin voto."
-    },
-    {
-     "title": "Grupos de aventureros",
-     "text": "Registrados en la Liga de Aventureros (profesora Verelda Lang). Salir con uno cuenta como estar en la Liga; si buscas grupo, pregunta en la reunión del arcanes.\nLa Guardia del Ocaso (veteranos, Lorehold): bajaron al nivel más hondo de Pillardrop y volvieron con el espíritu de un general antiguo que les da órdenes. Líder Gorra Polvorrojo (3.º), segundo Ignan Skyward (3.º).\nLa Tinta Roja (veteranos, Silverquill, Witherbloom y Prismari): aceptan encargos discretos de profesores y firman con tinta roja. Líder Nemeia Brasa (Silverquill · 3.º), segundo Baggi Grojsh (Witherbloom · 3.º).\nEl Teorema Errante (veteranos, Quandrix): el grupo de más nivel; cartografiaron una grieta fractal bajo el Arithmodrome. Líder Noctua Sharpwing (3.º), segundo Kelvar Novijen (3.º).\nChispa y Pluma (nuevos, mixto): aceptan cualquier encargo por 10 gp. Líder Tuerca Delta-Once (Lorehold · 2.º), segundo Garra Pelogris (Quandrix · 2.º).\nLos del Pantano (nuevos, Witherbloom): pasaron una noche en la Ciénaga del Castigo subidos a un árbol. Líder Gorra Pezuñahierro (1.º), segundo Tamsen Silverleaf (1.º).\nSin Colegio Todavía (nuevos, Año 0): se conocieron perdidos en la orientación. Líder Lobo Pelogris, segunda Mara Ashgrove."
+     "text": "Miembros: Luna Everhart, Quintorius «Quint» Kand, Leth Varo, Marisol Quenby, Bryony Wexley e Imelda Ravensworth."
     }
    ],
    "maps": [
@@ -3942,6 +3938,10 @@
     }
    ],
    "news": [
+    {
+     "date": "1 dic.",
+     "text": "Guía del Año 0: el Consejo Estudiantil ahora solo lista a sus miembros, y la sección de grupos de aventureros ya no está. Lo demás lo descubres en partida."
+    },
     {
      "date": "1 dic.",
      "text": "Clubes y Mage Tower: ya no se publica quién preside cada club ni quién capitanea cada equipo. Al elegir un club o un equipo en Mi horario (Panel del Alumno) ves quién lo lleva, para saber con quién hablar."
