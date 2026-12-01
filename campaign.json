@@ -2391,9 +2391,9 @@
      "when": "Jueves y dracones · 9:00–12:00, Estadio",
      "coach": "Tervis Sharpwing · profesor de combate (Lorehold)",
      "mascot": "un espíritu de guerrero atado a un yelmo",
-     "captain": "Vramma Ivoryn (Lorehold · 3.º)",
-     "vice": "Verdeia Brotealba (Lorehold · 3.º)",
-     "desc": "Juegan lento y con muro. Vramma lleva tres años sin perder un artefacto en su mitad del campo.",
+     "captain": "",
+     "vice": "",
+     "desc": "Juegan lento y con muro.",
      "blocks": [
       {
        "day": 6,
@@ -2420,9 +2420,9 @@
      "when": "Jueves y dracones · 15:00–18:00, Estadio",
      "coach": "Kael Brasa · profesor de Prismari",
      "mascot": "un elemental de fuego del tamaño de un gato",
-     "captain": "Brakk Hornbreaker (Prismari · 3.º)",
-     "vice": "Silvane Ombrin (Prismari · 3.º)",
-     "desc": "El equipo más espectacular y el que más faltas comete. Brakk embiste primero y pregunta después.",
+     "captain": "",
+     "vice": "",
+     "desc": "El equipo más espectacular y el que más faltas comete.",
      "blocks": [
       {
        "day": 6,
@@ -2449,8 +2449,8 @@
      "when": "Viernes 9:00–12:00 y jueves 18:00–20:30, Estadio",
      "coach": "Thessaly Nim · profesora de Quandrix (ayudante en Probabilidad Aplicada al Mage Tower)",
      "mascot": "un fractal vivo que se divide cuando lo atrapan",
-     "captain": "Lucan Dawnward (Quandrix · 3.º)",
-     "vice": "Hootan Duskwing (Quandrix · 2.º)",
+     "captain": "",
+     "vice": "",
      "desc": "Juegan con jugadas ensayadas y estadísticas. Si el partido se sale del guion, se bloquean.",
      "blocks": [
       {
@@ -2478,9 +2478,9 @@
      "when": "Viernes 15:00–18:00 y dracones 18:00–20:30, Estadio",
      "coach": "Serafine Dusklight · profesora de Silverquill (ayudante en Etiqueta del Duelo Mágico)",
      "mascot": "un cuervo de tinta",
-     "captain": "Torvald Mazewalker (Silverquill · 3.º)",
-     "vice": "Thurk Reedtooth (Silverquill · 3.º)",
-     "desc": "Ganan tanto con insultos mágicos como con jugadas. Torvald es el capitán más limpio de la liga; Thurk, el más sucio.",
+     "captain": "",
+     "vice": "",
+     "desc": "Ganan tanto con insultos mágicos como con jugadas.",
      "blocks": [
       {
        "day": 7,
@@ -2507,9 +2507,9 @@
      "when": "Viernes 18:00–20:30 y dracones al amanecer, entre la niebla, Estadio",
      "coach": "Kojil el Domador · profesor del Crecimiento (Witherbloom)",
      "mascot": "un sapo del pantano que escupe ácido",
-     "captain": "Elowen Xiloscient (Witherbloom · 3.º)",
-     "vice": "Pim Alasdeseda (Witherbloom · 3.º)",
-     "desc": "Desgastan al rival: drenan vida, embarran el campo y aguantan hasta el final. Elowen no soporta perder.",
+     "captain": "",
+     "vice": "",
+     "desc": "Desgastan al rival: drenan vida, embarran el campo y aguantan hasta el final.",
      "blocks": [
       {
        "day": 7,
@@ -3918,7 +3918,7 @@
     },
     {
      "title": "Clubes y Mage Tower",
-     "desc": "Qué hace cada club y cada equipo de Mage Tower, con la capitanía de los equipos.",
+     "desc": "Qué hace cada club y cada equipo de Mage Tower.",
      "path": "documentos/lideres-de-clubes/lideres-de-clubes.html",
      "group": "clubes"
     },
@@ -3944,7 +3944,7 @@
    "news": [
     {
      "date": "1 dic.",
-     "text": "Clubes: ya no se lista quién preside cada club. La presidencia y la vicepresidencia salen solo en los clubes que eliges en Mi horario, para que sepas con quién hablar. Los capitanes de Mage Tower siguen a la vista."
+     "text": "Clubes y Mage Tower: ya no se publica quién preside cada club ni quién capitanea cada equipo. Lo descubres en partida."
     },
     {
      "date": "1 dic.",

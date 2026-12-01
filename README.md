@@ -28,7 +28,7 @@ En la carpeta [`documentos/`](documentos/). Los `.html` se abren en el navegador
 | [`seguimiento/`](documentos/seguimiento/) | Hoja de seguimiento: apunta cada prueba menor y cuenta tus Puntos de Preparación, el bonus del final y tus Student Dice (se guarda en tu navegador; también se imprime). |
 | [`temario/`](documentos/temario/) | Temario del Año 0: el tema de cada curso, decena a decena (HTML y PDF). |
 | [`planificador/`](documentos/planificador/) | Planificador decenal para apuntar clases, clubes, trabajo y estudio (A4 apaisado). |
-| [`lideres-de-clubes/`](documentos/lideres-de-clubes/) | Qué hace cada club y equipo de Mage Tower; solo los equipos de Mage Tower llevan capitán y cocapitán. |
+| [`lideres-de-clubes/`](documentos/lideres-de-clubes/) | Qué hace cada club y equipo de Mage Tower (sin nombres de líderes). |
 | [`becas/`](documentos/becas/) | Becas deportivas: quién las da, cuánto y qué piden. |
 | [`mapas/`](documentos/mapas/) | Mapa del campus central y mapa general de Strixhaven, con los lugares numerados. |
 | [`mapas-de-colegios/`](documentos/mapas-de-colegios/) | Los campus de los cinco colegios con los lugares numerados, qué hay en cada uno, dónde se da cada clase del Año 0 y el decanato. |
