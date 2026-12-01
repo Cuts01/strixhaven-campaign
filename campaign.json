@@ -1261,8 +1261,8 @@
       "Deception"
      ],
      "desc": "Montan obras con mucha tramoya, versiones nuevas de clásicos y números de magia y música.",
-     "president": "Thistle Glen Elendra (Quandrix · 3.º)",
-     "vice": "Clover Trébol (Quandrix · 3.º)",
+     "president": "",
+     "vice": "",
      "yearEvent": "Una obra por semestre, con una función al aire libre en el Rose Stage.",
      "blocks": [
       {
@@ -1295,8 +1295,8 @@
       "Sleight of Hand"
      ],
      "desc": "Zanfonas, gaitas, flautas y tambores. Ensayan entre semana y dan conciertos muy animados.",
-     "president": "Dagnal Brawnanvil (Lorehold · 3.º)",
-     "vice": "Rakk Ardiente (Quandrix · 2.º)",
+     "president": "",
+     "vice": "",
      "yearEvent": "De uno a tres conciertos al año; tocan en los bailes de Zoei y en los partidos grandes.",
      "blocks": [
       {
@@ -1328,8 +1328,8 @@
       "Sleight of Hand"
      ],
      "desc": "Pintores, escultores, grabadores y mosaiquistas que crean y comentan las últimas técnicas.",
-     "president": "Marisol Quenby (Prismari · 3.º)",
-     "vice": "Glimmergel Burbujas (Prismari · 3.º)",
+     "president": "",
+     "vice": "",
      "yearEvent": "Cada semestre, cada miembro presenta una obra a crítica de los demás.",
      "blocks": [
       {
@@ -1352,8 +1352,8 @@
       "Performance"
      ],
      "desc": "Nadadores que coreografían bailes en el agua con las canciones de moda.",
-     "president": "Aurora Dawnward (Prismari · 3.º)",
-     "vice": "Matías Ellery (Prismari · 3.º)",
+     "president": "",
+     "vice": "",
      "yearEvent": "Espectáculo público a final de curso.",
      "blocks": [
       {
@@ -1381,8 +1381,8 @@
       "Intimidation"
      ],
      "desc": "Un deporte duro que se juega en campos embarrados con pelotas de seda de araña.",
-     "president": "Javenesh Stoutclaw (Lorehold · 2.º)",
-     "vice": "Melwythorne (Witherbloom · 1.º)",
+     "president": "",
+     "vice": "",
      "yearEvent": "Liga interna con partido cada sábado.",
      "blocks": [
       {
@@ -1415,8 +1415,8 @@
       "Performance"
      ],
      "desc": "Gimnastas que pulen ejercicios de suelo espectaculares y compiten entre sí.",
-     "president": "Bianca Ibarra (Silverquill · 3.º)",
-     "vice": "Maia Ibarra (Lorehold · 3.º)",
+     "president": "",
+     "vice": "",
      "yearEvent": "Competición de suelo una vez por semestre.",
      "blocks": [
       {
@@ -1449,8 +1449,8 @@
       "Medicine"
      ],
      "desc": "Culturistas que se ayudan a ganar músculo y amistades aún más fuertes.",
-     "president": "Vaeril Galanodel (Quandrix · 3.º)",
-     "vice": "Eldeth Brawnanvil (Witherbloom · 3.º)",
+     "president": "",
+     "vice": "",
      "yearEvent": "Gran competición anual con premios en metálico.",
      "blocks": [
       {
@@ -1483,8 +1483,8 @@
       "Persuasion"
      ],
      "desc": "Gritos coordinados, uniformes y espíritu de escuela para animar a los equipos oficiales de Mage Tower.",
-     "president": "Pieza de Mournland (Witherbloom · 3.º)",
-     "vice": "Estía Solsticio (Lorehold · 2.º)",
+     "president": "",
+     "vice": "",
      "yearEvent": "Animan cada partido; el gran día es la Batalla de Strixhaven.",
      "blocks": [
       {
@@ -1516,8 +1516,8 @@
       "History"
      ],
      "desc": "Aprenden solos lenguas antiguas y casi extintas con los tomos de la Biblioplex y traducen sus obras favoritas.",
-     "president": "Dak Shra'kt (Lorehold · 3.º)",
-     "vice": "Driope Pezuñaligera (Silverquill · 3.º)",
+     "president": "",
+     "vice": "",
      "yearEvent": "Presentación de traducciones al final del curso.",
      "blocks": [
       {
@@ -1540,8 +1540,8 @@
       "History"
      ],
      "desc": "Historiadores de todas las épocas que se reúnen a debatir e investigar sus temas favoritos.",
-     "president": "Amara Duskhollow (Lorehold · 3.º)",
-     "vice": "Bhedum «Rampart» Sooviij (Lorehold · 1.º)",
+     "president": "",
+     "vice": "",
      "yearEvent": "Una conferencia extra de Riri cada semestre, que aquí sí esperan con ganas.",
      "blocks": [
       {
@@ -1563,9 +1563,9 @@
       "Deception",
       "Investigation"
      ],
-     "desc": "Expertos en ajedrez dragón que analizan estrategias, compiten y prueban variantes caseras de las reglas. Renald no ha perdido nunca.",
-     "president": "Víctor Oakes (Silverquill · 3.º)",
-     "vice": "Dalia Jessup (Lorehold · 3.º)",
+     "desc": "Expertos en ajedrez dragón que analizan estrategias, compiten y prueban variantes caseras de las reglas.",
+     "president": "",
+     "vice": "",
      "yearEvent": "Torneo de primavera. Los de 2.º y 3.º juegan además partidas la noche del dracones, víspera de los días libres, en la Taberna Bow's End, hasta la madrugada.",
      "blocks": [
       {
@@ -1593,8 +1593,8 @@
       "Performance"
      ],
      "desc": "Mezclan estrategia y teatro, a menudo con mascotas, para representar historias fantásticas con reglas propias.",
-     "president": "Skamos Penumbra (Prismari · 3.º)",
-     "vice": "Bryseis Canción (Lorehold · 3.º)",
+     "president": "",
+     "vice": "",
      "yearEvent": "Partidas abiertas en el Commons para cualquiera que se apunte, como «Contempladores contra Behires».",
      "blocks": [
       {
@@ -1622,8 +1622,8 @@
       "Insight"
      ],
      "desc": "Buscadores de la verdad y escritores que cuentan las noticias del campus, entrevistan a gente importante y sacan el periódico mensual.",
-     "president": "Lucan Lightbringer (Silverquill · 3.º)",
-     "vice": "Baggi Grojsh (Witherbloom · 3.º)",
+     "president": "",
+     "vice": "",
      "yearEvent": "Un número al mes, repartido por todo el campus.",
      "blocks": [
       {
@@ -1651,8 +1651,8 @@
       "Persuasion"
      ],
      "desc": "Discuten teorías de negocio y montan pequeñas empresas que venden a otros alumnos. Lo que ganan paga las actividades del club.",
-     "president": "Kelvex Qelvar (Silverquill · 3.º)",
-     "vice": "Livia Ellery (Quandrix · 3.º)",
+     "president": "",
+     "vice": "",
      "yearEvent": "Puesto de venta en la Batalla de Strixhaven.",
      "blocks": [
       {
@@ -1675,8 +1675,8 @@
       "Survival"
      ],
      "desc": "Mezclan magia y jardinería para crear variedades nuevas de plantas, muchas cultivadas en el campus.",
-     "president": "Urzmaktok Grojsh (Witherbloom · 2.º)",
-     "vice": "Dina (Witherbloom · 1.º)",
+     "president": "",
+     "vice": "",
      "yearEvent": "Excursiones por portal a otras regiones de Arcavios.",
      "blocks": [
       {
@@ -1704,8 +1704,8 @@
       "Religion"
      ],
      "desc": "Alumnos de muchas fes que comparten oraciones y debates de teología y celebran las fiestas sagradas de los demás.",
-     "president": "Ivesse Ixar (Quandrix · 3.º)",
-     "vice": "Rafael Montero (Witherbloom · 3.º)",
+     "president": "",
+     "vice": "",
      "yearEvent": "Celebraciones de festividades a lo largo del año.",
      "blocks": [
       {
@@ -1729,8 +1729,8 @@
       "Persuasion"
      ],
      "desc": "Organizan bailes, fiestas y concursos de talentos, y convencen a otros clubes de que colaboren. Son quienes montan la Semana de Bienvenida.",
-     "president": "Celestine Duskhollow (Silverquill · 3.º)",
-     "vice": "Brindle Bramblecoat (Witherbloom · 3.º)",
+     "president": "",
+     "vice": "",
      "yearEvent": "",
      "blocks": [
       {
@@ -1754,8 +1754,8 @@
       "Insight"
      ],
      "desc": "Estudian piezas de la colección de Osgir. Él guarda sus réplicas de hallazgos nuevos para enseñarlas en el club.",
-     "president": "Boddynock Murnig (Lorehold · 3.º)",
-     "vice": "Brask Cinderfall (Lorehold · 3.º)",
+     "president": "",
+     "vice": "",
      "yearEvent": "",
      "blocks": [
       {
@@ -1779,8 +1779,8 @@
       "Survival"
      ],
      "desc": "Aventureros novatos que estudian monstruos clásicos y trampas. Una vez al año, Verelda los lleva a una mazmorra de verdad.",
-     "president": "Noctua Sharpwing (Quandrix · 3.º)",
-     "vice": "Gorra Polvorrojo (Lorehold · 3.º)",
+     "president": "",
+     "vice": "",
      "yearEvent": "",
      "blocks": [
       {
@@ -1813,8 +1813,8 @@
       "Survival"
      ],
      "desc": "Aprenden a cuidar animales de Arcavios. Con Kojil delante, hasta los depredadores se calman.",
-     "president": "Caleb Wren (Quandrix · 3.º)",
-     "vice": "Nerian Brightwood (Quandrix · 3.º)",
+     "president": "",
+     "vice": "",
      "yearEvent": "",
      "blocks": [
       {
@@ -1838,8 +1838,8 @@
       "Survival"
      ],
      "desc": "Acompañan a Willowdusk en sus rondas y aprenden a identificar plantas y huellas.",
-     "president": "Nube Viajera del Clan Sol (Witherbloom · 3.º)",
-     "vice": "Abril Castell (Witherbloom · 2.º)",
+     "president": "",
+     "vice": "",
      "yearEvent": "",
      "blocks": [
       {
@@ -1863,8 +1863,8 @@
       "Investigation"
      ],
      "desc": "Estudian autómatas, casi siempre con uno de los de Losheel. A final de curso presentan uno propio.",
-     "president": "Campana Plumanegra (Quandrix · 2.º)",
-     "vice": "Aethrin Tessane (Quandrix · 1.º)",
+     "president": "",
+     "vice": "",
      "yearEvent": "",
      "blocks": [
       {
@@ -1888,8 +1888,8 @@
       "spellcasting ability"
      ],
      "desc": "Entrenan puntería mágica contra blancos lejanos y a cubierto. Competición cada semestre, con premio en oro o una varita del mago de guerra.",
-     "president": "Thak Tylk (Prismari · 3.º)",
-     "vice": "Kael Sunderwyn (Prismari · 2.º)",
+     "president": "",
+     "vice": "",
      "yearEvent": "",
      "blocks": [
       {
@@ -1918,8 +1918,8 @@
       "Survival"
      ],
      "desc": "Recetas nuevas e ingredientes raros. Una vez al año, cena benéfica: el equipo perdedor friega.",
-     "president": "Muddle Mudbutton (Witherbloom · 3.º)",
-     "vice": "Florian Brotealba (Witherbloom · 3.º)",
+     "president": "",
+     "vice": "",
      "yearEvent": "",
      "blocks": [
       {
@@ -1948,8 +1948,8 @@
       "Constitution saving throws"
      ],
      "desc": "Veyran invoca elementales pequeños y adorables y los alumnos juegan con ellos. Sin compromiso.",
-     "president": "Khetu Alacielo (Quandrix · 3.º)",
-     "vice": "Marta Lockhart (Witherbloom · 3.º)",
+     "president": "",
+     "vice": "",
      "yearEvent": "",
      "blocks": [],
      "events": []
@@ -1966,8 +1966,8 @@
       "melee and spell attacks"
      ],
      "desc": "Entrenamiento para futuros reclutas de la Guardia Dragón. Algún fin de semana visitan a un dragón fundador.",
-     "president": "Huron Mazewalker (Lorehold · 2.º)",
-     "vice": "Juniper Orejalarga (Lorehold · 2.º)",
+     "president": "",
+     "vice": "",
      "yearEvent": "",
      "blocks": [
       {
@@ -1996,8 +1996,8 @@
       "Wisdom saving throws"
      ],
      "desc": "Estudian y recitan poesía que hechiza al público. Recitales cada semestre, muy concurridos por Silverquill.",
-     "president": "Orrin Ghirapur (Silverquill · 3.º)",
-     "vice": "Nemeia Brasa (Silverquill · 3.º)",
+     "president": "",
+     "vice": "",
      "yearEvent": "",
      "blocks": [
       {
@@ -2021,8 +2021,8 @@
       "Nature"
      ],
      "desc": "Observan insectos que Clem agranda para estudiarlos de cerca.",
-     "president": "Fennel Brightwing (Witherbloom · 3.º)",
-     "vice": "Nivar Gélida (Witherbloom · 3.º)",
+     "president": "",
+     "vice": "",
      "yearEvent": "",
      "blocks": [
       {
@@ -2046,8 +2046,8 @@
       "Perception"
      ],
      "desc": "Debaten estilos de construcción y viajan algún fin de semana a ver edificios de Arcavios.",
-     "president": "Bryseis Vela (Prismari · 3.º)",
-     "vice": "Evren Silverleaf (Quandrix · 3.º)",
+     "president": "",
+     "vice": "",
      "yearEvent": "",
      "blocks": [
       {
@@ -2071,8 +2071,8 @@
       "spellcasting ability"
      ],
      "desc": "Cada miembro investiga por su cuenta, con el profesor Venoc como patrocinador. No hay reuniones fijas.",
-     "president": "Leth Varo (Quandrix · 2.º)",
-     "vice": "Amber Ungart (Quandrix · 2.º)",
+     "president": "",
+     "vice": "",
      "yearEvent": "",
      "blocks": [],
      "events": []
@@ -2090,8 +2090,8 @@
       "spellcasting ability"
      ],
      "desc": "Aquí no baila el alumno sino el agua. Actuación informal una vez al año.",
-     "president": "Rieta Brasa (Prismari · 2.º)",
-     "vice": "Bardin Loderr (Prismari · 2.º)",
+     "president": "",
+     "vice": "",
      "yearEvent": "",
      "blocks": [
       {
@@ -2115,8 +2115,8 @@
       "Constitution saving throws"
      ],
      "desc": "Culturismo de exhibición: rutinas, dieta y posado. Comparten sala con los Levantadores de Hierro, que van a por la marca; aquí van a por la forma. El profesor Nils exige disciplina de cuartel.",
-     "president": "Kavrun Tuskwise (Lorehold · 2.º)",
-     "vice": "Beatriz Kestrel (Silverquill · 2.º)",
+     "president": "",
+     "vice": "",
      "yearEvent": "",
      "blocks": [
       {
@@ -2145,8 +2145,8 @@
       "Medicine"
      ],
      "desc": "El club de atletismo del campus: velocidad, fondo y saltos en la pista del Estadio, y rutas por el campus el sábado. Carrera anual por categorías.",
-     "president": "Julián Everly (Prismari · 3.º)",
-     "vice": "Navril Ixar (Silverquill · 2.º)",
+     "president": "",
+     "vice": "",
      "yearEvent": "",
      "blocks": [
       {
@@ -2180,8 +2180,8 @@
       "melee attacks"
      ],
      "desc": "Combate con armas marciales: formas y combates de práctica. Torneo anual.",
-     "president": "Ignan Skyward (Lorehold · 3.º)",
-     "vice": "Ankara Naktamun (Lorehold · 2.º)",
+     "president": "",
+     "vice": "",
      "yearEvent": "",
      "blocks": [
       {
@@ -2215,8 +2215,8 @@
       "Performance"
      ],
      "desc": "Esculpen piedra, casi todos de Lorehold y Prismari. Exposición anual.",
-     "president": "Gorra Polvorrojo (Lorehold · 3.º)",
-     "vice": "Bastian Marlowe (Prismari · 3.º)",
+     "president": "",
+     "vice": "",
      "yearEvent": "",
      "blocks": [
       {
@@ -2240,8 +2240,8 @@
       "Nature"
      ],
      "desc": "Mezclan ingredientes y apuntan reacciones. A los mejores Asana les ofrece trabajo en su clínica.",
-     "president": "Bryony Wexley (Witherbloom · 3.º)",
-     "vice": "Gideon Northcott (Witherbloom · 3.º)",
+     "president": "",
+     "vice": "",
      "yearEvent": "",
      "blocks": [
       {
@@ -2265,8 +2265,8 @@
       "Persuasion"
      ],
      "desc": "Investigan temas asignados y, a final de semestre, debaten en público.",
-     "president": "Selena Selesnya (Silverquill · 3.º)",
-     "vice": "Tobías Penrose (Silverquill · 3.º)",
+     "president": "",
+     "vice": "",
      "yearEvent": "",
      "blocks": [
       {
@@ -2290,8 +2290,8 @@
       "Intelligence checks"
      ],
      "desc": "Ecuaciones que tardan semanas en resolverse. Concurso anual de velocidad.",
-     "president": "Ysolde Brightwater (Quandrix · 3.º)",
-     "vice": "Wendel Kinscaer (Quandrix · 3.º)",
+     "president": "",
+     "vice": "",
      "yearEvent": "",
      "blocks": [
       {
@@ -2315,8 +2315,8 @@
       "Insight"
      ],
      "desc": "Curiosidades sobre Strixhaven y las escuelas de magia. Concurso por equipos una vez al año.",
-     "president": "Sekhet Oreskos (Quandrix · 3.º)",
-     "vice": "Vohrin Stonemind (Quandrix · 3.º)",
+     "president": "",
+     "vice": "",
      "yearEvent": "",
      "blocks": [
       {
@@ -2340,8 +2340,8 @@
       "Charisma checks"
      ],
      "desc": "Técnicas de discurso con el profesor kenku, que siempre tiene la palabra justa. Concurso anual.",
-     "president": "Imelda Ravensworth (Silverquill · 3.º)",
-     "vice": "Luna Everhart (Silverquill · 3.º)",
+     "president": "",
+     "vice": "",
      "yearEvent": "",
      "blocks": [
       {
@@ -2365,8 +2365,8 @@
       "Insight"
      ],
      "desc": "Llaves y escapes sin magia. Competición anual de luchador y de escapista.",
-     "president": "Ithra Luzastral (Silverquill · 3.º)",
-     "vice": "Naivara Ilphelkiir (Lorehold · 3.º)",
+     "president": "",
+     "vice": "",
      "yearEvent": "",
      "blocks": [
       {
@@ -3917,8 +3917,8 @@
      "group": "calendario"
     },
     {
-     "title": "Líderes de clubes",
-     "desc": "Qué hace cada club y equipo de Mage Tower, con su capitán y cocapitán.",
+     "title": "Clubes y Mage Tower",
+     "desc": "Qué hace cada club y cada equipo de Mage Tower, con la capitanía de los equipos.",
      "path": "documentos/lideres-de-clubes/lideres-de-clubes.html",
      "group": "clubes"
     },
@@ -3942,6 +3942,10 @@
     }
    ],
    "news": [
+    {
+     "date": "1 dic.",
+     "text": "Clubes: ya no se lista quién preside cada club. La presidencia y la vicepresidencia salen solo en los clubes que eliges en Mi horario, para que sepas con quién hablar. Los capitanes de Mage Tower siguen a la vista."
+    },
     {
      "date": "1 dic.",
      "text": "Hoja de seguimiento (Panel del Alumno, Horario > Seguimiento): cada curso que agregas ahora muestra sus tareas de cada decena (qué tipo de trabajo y qué día), junto a tus resultados, PP y bonos."
