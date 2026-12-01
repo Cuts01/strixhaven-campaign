@@ -3393,27 +3393,27 @@
       {
        "key": "B",
        "name": "Silverquill",
-       "desc": "Al norte, al final del camino recto de antorchas. El Rose Stage y el Dramarium están aquí."
+       "desc": "Al norte, al final del camino recto de antorchas. Lo que hay en su campus está en «Campus de los colegios»."
       },
       {
        "key": "C",
        "name": "Lorehold",
-       "desc": "Al noroeste, en el cañón rojo: ruinas, excavaciones, Pillardrop y Effigy Row."
+       "desc": "Al noroeste, en el cañón rojo. Lo que hay en su campus está en «Campus de los colegios»."
       },
       {
        "key": "D",
        "name": "Quandrix",
-       "desc": "Al noreste, en la costa: el Cultivarium y el Arithmodrome."
+       "desc": "Al noreste, en la costa. Lo que hay en su campus está en «Campus de los colegios»."
       },
       {
        "key": "E",
        "name": "Prismari",
-       "desc": "Al suroeste, sobre el volcán: Opus Walk; Furygale en las afueras."
+       "desc": "Al suroeste, junto al volcán. Lo que hay en su campus está en «Campus de los colegios»."
       },
       {
        "key": "F",
        "name": "Witherbloom",
-       "desc": "Al sureste, en el árbol y la ciénaga: Widdershins Hall (comedor de Gyome), Sedgemoor y la Ciénaga del Castigo."
+       "desc": "Al sureste, en la ciénaga. Lo que hay en su campus está en «Campus de los colegios»."
       },
       {
        "key": "·",
@@ -3938,6 +3938,10 @@
     }
    ],
    "news": [
+    {
+     "date": "1 dic.",
+     "text": "Mapas: el mapa de Strixhaven ya solo dice dónde queda cada colegio. Lo que hay en cada campus está en Mapas > Campus de los colegios."
+    },
     {
      "date": "1 dic.",
      "text": "Mapas > Campus de los colegios: ahora salen los cinco colegios, cada uno con su mapa numerado, la lista de lugares, cómo se llega, caras conocidas y las clases del Año 0 de ese campus."
