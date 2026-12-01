@@ -102,6 +102,12 @@ table.rel{width:100%;border-collapse:collapse;margin-top:8px}
 .sug small{display:block;color:var(--muted);font-size:14px}
 .sug li.done{opacity:.55;cursor:default}
 .sug li.free{font-style:italic;color:var(--muted)}
+.flt{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.flt button{appearance:none;border:1px solid var(--rule);background:var(--sheet);color:var(--ink);font-family:var(--label);font-size:14px;letter-spacing:.05em;padding:4px 12px;cursor:pointer}
+.flt button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--sheet)}
+.flt+.add{margin-top:8px}
+.sug .g{font-family:var(--label);font-style:normal;letter-spacing:.05em;color:var(--gold)}
+.sug li.more{cursor:default;font-size:14px;color:var(--muted);font-style:italic}
 .note{margin:12px 0 0;color:var(--muted);font-size:15px}
 .save-off{display:none;margin:10px 0 0;padding:8px 12px;border-left:3px solid var(--rival);background:var(--rival-soft);font-size:15px}
 @media (max-width:640px){
@@ -214,11 +220,17 @@ footer .sig{font-family:var(--display);color:var(--ink)}
         <h2>Mis relaciones</h2>
         <div class="legend"><span><span class="pill f">Amistad</span> puntos a favor</span><span><span class="pill r">Rivalidad</span> puntos en contra</span><span><span class="pill n">Conocido</span> en 0</span></div>
       </div>
-      <p class="lead">Cada relación tiene Relationship Points. Si son positivos es una amistad; si son negativos, una rivalidad. Suben o bajan por lo que haces en clase, en los clubes, en el trabajo y por el campus, y el DM te dice cuándo. En cada club y cada trabajo ganas un Relationship Point (bueno o malo, tú eliges) con alguien de ahí.</p>
+      <p class="lead">Cada relación tiene Relationship Points. Si son positivos es una amistad; si son negativos, una rivalidad. Suben o bajan por lo que haces en clase, en los clubes, en el trabajo y por el campus, y el DM te dice cuándo. En cada club y cada trabajo ganas un Relationship Point (bueno o malo, tú eliges) con alguien de ahí. Puedes añadir alumnos, docentes y personal de apoyo del campus: usa los botones para ver la lista de cada grupo o escribe un nombre.</p>
       <table class="rel"><thead><tr><th>Persona</th><th>Puntos</th><th>Estado</th><th>Notas</th><th></th></tr></thead><tbody id="rel-body"></tbody></table>
+      <div class="flt" role="group" aria-label="Buscar entre">
+        <button type="button" data-g="" aria-pressed="true">Todos</button>
+        <button type="button" data-g="alumno" aria-pressed="false">Alumnado</button>
+        <button type="button" data-g="docente" aria-pressed="false">Docentes</button>
+        <button type="button" data-g="personal" aria-pressed="false">Personal de apoyo</button>
+      </div>
       <form class="add" id="rel-add" autocomplete="off">
         <div class="ac">
-          <input id="rel-name" type="text" placeholder="Añadir a alguien: nombre, club o curso" aria-label="Nombre de la persona" maxlength="80"
+          <input id="rel-name" type="text" placeholder="Añadir a alguien: alumno, docente o personal (nombre, club o curso)" aria-label="Nombre de la persona" maxlength="80"
             role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="rel-sug">
           <ul id="rel-sug" class="sug" role="listbox" hidden></ul>
         </div>
@@ -339,29 +351,42 @@ function flash(name){var rows=body.querySelectorAll('tr');rows.forEach(function(
 function closeSug(){sugEl.hidden=true;sugEl.textContent='';sugItems=[];sugIdx=-1;nameIn.setAttribute('aria-expanded','false');nameIn.removeAttribute('aria-activedescendant');}
 function hl(text,q){var f=fold(text),i=f.indexOf(q);if(!q||i<0)return document.createTextNode(text);
   var s=document.createElement('span');s.append(text.slice(0,i));var m=document.createElement('mark');m.textContent=text.slice(i,i+q.length);s.append(m,text.slice(i+q.length));return s;}
-function openSug(){var q=fold(nameIn.value.trim());sugEl.textContent='';sugItems=[];sugIdx=-1;
-  if(!q){closeSug();return;}
-  var words=q.split(/\s+/);
-  function score(s){var f=fold(s.name);if(f.indexOf(q)===0||f.indexOf(' '+q)>=0)return 0;if(words.every(function(w){return f.indexOf(w)>=0;}))return 1;return 2;}
-  var list=SUG.filter(function(s){var f=fold(s.name+' '+s.tag);return words.every(function(w){return f.indexOf(w)>=0;});})
-    .sort(function(a,b){return score(a)-score(b)||fold(a.name).localeCompare(fold(b.name));}).slice(0,8);
+/* Grupos: alumnado, docentes (profesorado, decanato, ayudantes, entrenadores) y personal de apoyo del campus */
+var GL={alumno:'Alumno',pj:'Personaje jugador',docente:'Docente',personal:'Personal de apoyo'};
+var GW={alumno:'alumno alumna alumnado estudiante',pj:'pj personaje jugador alumno',docente:'docente docentes profesor profesora profesorado decano decana decanato ayudante entrenador',personal:'personal apoyo staff trabajador'};
+var fltG='';
+function inG(s){return !fltG||s.g===fltG||(fltG==='alumno'&&s.g==='pj');}
+document.querySelectorAll('.flt button').forEach(function(b){b.addEventListener('click',function(){
+  fltG=b.getAttribute('data-g');document.querySelectorAll('.flt button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});
+  nameIn.focus();openSug(true);});});
+function openSug(browse){var q=fold(nameIn.value.trim());sugEl.textContent='';sugItems=[];sugIdx=-1;
+  if(!q&&!browse){closeSug();return;}
+  var words=q?q.split(/\s+/):[];
+  function score(s){var f=fold(s.name),t=fold(s.name+' '+s.tag);if(f.indexOf(q)===0||f.indexOf(' '+q)>=0)return 0;if(words.every(function(w){return f.indexOf(w)>=0;}))return 1;if(words.every(function(w){return t.indexOf(w)>=0;}))return 2;return 3;}
+  var all=SUG.filter(function(s){if(!inG(s))return false;var f=fold(s.name+' '+s.tag+' '+(GW[s.g]||''));return words.every(function(w){return f.indexOf(w)>=0;});})
+    .sort(function(a,b){return score(a)-score(b)||fold(a.name).localeCompare(fold(b.name));});
+  var cap=q?12:60, list=all.slice(0,cap);
   list.forEach(function(s,i){var li=document.createElement('li');li.id='sug-'+i;li.setAttribute('role','option');
-    var b=document.createElement('b');b.appendChild(hl(s.name,q));var sm=document.createElement('small');if(has(s.name))sm.textContent='Ya está en tu lista';else sm.appendChild(hl(s.tag,words.length===1?q:''));
+    var b=document.createElement('b');b.appendChild(hl(s.name,q));var sm=document.createElement('small');
+    if(has(s.name))sm.textContent='Ya está en tu lista';else{var g=document.createElement('span');g.className='g';g.textContent=(GL[s.g]||'')+' · ';sm.append(g,hl(s.tag,words.length===1?q:''));}
     li.append(b,sm);if(has(s.name))li.className='done';
     li.addEventListener('mousedown',function(e){e.preventDefault();addPerson(s.name,s.tag);});
     sugEl.appendChild(li);sugItems.push({li:li,s:s});});
+  if(all.length>cap){var mo=document.createElement('li');mo.className='more';mo.textContent='… y '+(all.length-cap)+' más: escribe para buscar';sugEl.appendChild(mo);}
+  if(!list.length&&!q){var no=document.createElement('li');no.className='more';no.textContent='No hay nadie en este grupo todavía.';sugEl.appendChild(no);}
   var exact=list.some(function(s){return fold(s.name)===q;});
-  if(!exact){var li=document.createElement('li');li.id='sug-free';li.className='free';li.setAttribute('role','option');li.textContent='Añadir «'+nameIn.value.trim()+'» como persona nueva';
+  if(q&&!exact){var li=document.createElement('li');li.id='sug-free';li.className='free';li.setAttribute('role','option');li.textContent='Añadir «'+nameIn.value.trim()+'» como persona nueva';
     li.addEventListener('mousedown',function(e){e.preventDefault();addPerson(nameIn.value,'');});sugEl.appendChild(li);sugItems.push({li:li,s:null});}
   sugEl.hidden=false;nameIn.setAttribute('aria-expanded','true');move(0);}
 function move(i){if(!sugItems.length)return;sugIdx=(i+sugItems.length)%sugItems.length;
   sugItems.forEach(function(it,k){it.li.setAttribute('aria-selected',String(k===sugIdx));});
   nameIn.setAttribute('aria-activedescendant',sugItems[sugIdx].li.id);try{sugItems[sugIdx].li.scrollIntoView({block:'nearest'});}catch(_){}}
-nameIn.addEventListener('input',openSug);
-nameIn.addEventListener('focus',function(){if(nameIn.value.trim())openSug();});
+nameIn.addEventListener('input',function(){openSug(!!fltG);});
+nameIn.addEventListener('focus',function(){if(nameIn.value.trim()||fltG)openSug(true);});
+nameIn.addEventListener('click',function(){if(sugEl.hidden)openSug(true);});
 nameIn.addEventListener('blur',function(){setTimeout(closeSug,120);});
 nameIn.addEventListener('keydown',function(e){
-  if(e.key==='ArrowDown'){e.preventDefault();if(sugEl.hidden)openSug();else move(sugIdx+1);}
+  if(e.key==='ArrowDown'){e.preventDefault();if(sugEl.hidden)openSug(true);else move(sugIdx+1);}
   else if(e.key==='ArrowUp'){e.preventDefault();move(sugIdx-1);}
   else if(e.key==='Escape'){closeSug();}
   else if(e.key==='Enter'&&!sugEl.hidden&&sugIdx>=0){e.preventDefault();var it=sugItems[sugIdx];if(it.s)addPerson(it.s.name,it.s.tag);else addPerson(nameIn.value,'');}
