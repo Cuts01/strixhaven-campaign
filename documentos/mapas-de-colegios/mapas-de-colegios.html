@@ -162,8 +162,12 @@ footer { margin-top: 44px; padding-top: 16px; border-top: 3px double var(--gold)
 
 .c-lor { --accent: #b23a2e } .c-pri { --accent: #c4452b } .c-qua { --accent: #2f6fa8 } .c-sil { --accent: #2a2a2a } .c-wit { --accent: #3f6b2a }
 .appmap { display: none }
-.toup { margin: 18px 0 0; font-family: var(--label); font-size: 13px; letter-spacing: .08em }
-.toup a { color: var(--muted); text-decoration: none }
+html.tabs section.college { display: none }
+html.tabs section.college.on { display: block }
+html.tabs section.college .pb { margin-top: 18px }
+.navchips a.on { outline: 3px solid var(--gold); outline-offset: 2px }
+.navchips a:not(.on) { opacity: .72 }
+html:not(.tabs) .navchips a { opacity: 1 }
 .navchips { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0 }
 .chip { font-family: var(--label); font-weight: 700; letter-spacing: .08em; font-size: 15px; text-decoration: none; color: #fff8e6; background: var(--accent); padding: 5px 14px; border-radius: 999px }
 .college h2 { display: flex; align-items: center; gap: 12px }
@@ -206,7 +210,7 @@ svg .lead { stroke: #1c2233; stroke-width: 2.5; stroke-dasharray: 2 4; stroke-li
 @media (max-width: 760px) { .floors { grid-template-columns: 1fr } }
 @media (max-width: 640px) { .places { grid-template-columns: 1fr } }
 @media print {
-  .mapbox { overflow: visible; break-inside: avoid } .mapbox svg { min-width: 0 } .navchips { display: none }
+  .mapbox { overflow: visible; break-inside: avoid } .mapbox svg { min-width: 0 } .navchips { display: none } html.tabs section.college { display: block }
   .places li, .rooms li, tr { break-inside: avoid } .pb { break-before: page } .section-lead, .college h3 { break-after: avoid } .hint { display: none !important }
 }
 </style></head><body>
@@ -256,7 +260,6 @@ svg .lead { stroke: #1c2233; stroke-width: 2.5; stroke-dasharray: 2 4; stroke-li
   <p class="small">El decanato y algún profesor conocido. Al resto del colegio lo irás conociendo.</p>
   <table class="paytable wtab"><thead><tr><th>Persona</th><th>Cargo</th><th>Dónde suele estar</th></tr></thead><tbody><tr><td>Augusta Tullus</td><td>Decana del Orden</td><td class="n">5 · Ala de los Decanos</td></tr><tr><td>Plargg</td><td>Decano del Caos</td><td class="n">5 · Ala de los Decanos</td></tr><tr><td>Osgir, el Reconstructor</td><td>Profesor; gigante de piedra</td><td class="n">6 · Taller de Osgir</td></tr></tbody></table>
   <h3>Clases del Año 0 en este campus</h3><p class="small">Del Catálogo de Cursos: las del colegio y las de otros que se dan aquí.</p><div class="tscroll"><table class="paytable wtab"><thead><tr><th>Código</th><th>Curso</th><th>Horario</th><th>Salón</th><th>Lugar</th></tr></thead><tbody><tr><td class="n">LOR 101</td><td>Introducción a la Arqueomancia</td><td>Lunes · 16:00–17:30</td><td>Auditorio de Lorehold</td><td class="n">3 · Salón Kollema</td></tr><tr><td class="n">LOR 105</td><td>Cartografía de lo que Ya No Existe</td><td>Lunes · 11:00–12:30</td><td>Sala de Mapas, campus de Lorehold</td><td class="n">13 · Aulas del Cañón</td></tr><tr><td class="n">LOR 110</td><td>Retrospectiva: Artefactos Arcanos Históricos</td><td>Arcanes · 11:00–12:30</td><td>Despacho de Osgir, campus de Lorehold</td><td class="n">6 · Taller de Osgir</td></tr><tr><td class="n">LOR 115</td><td>Lo Viejo Vuelve a Ser Nuevo: Preservación Arqueológica</td><td>Arcanes · 14:00–15:30</td><td>Sala de Restauración, campus de Lorehold</td><td class="n">8 · Sala de Restauración</td></tr><tr><td class="n">LOR 120</td><td>Caer en la Ruina: Explorar Sitios Históricos Nivel 2.º año</td><td>Astres · 14:00–15:30</td><td>Ruinas de prácticas, afueras del campus</td><td class="n">9 · Las Excavaciones</td></tr><tr><td class="n">LOR 125</td><td>¡Apúntalo!: Registro Histórico Completo</td><td>Astres · 16:00–17:30</td><td>Archivo de Lorehold</td><td class="n">5 · Ala de los Decanos</td></tr></tbody></table></div>
-  <p class="toup no-print"><a href="#colegios">↑ Volver a los cinco colegios</a></p>
   </section>
   <section class="college c-pri" id="pri">
   <h2 class="pb"><span class="swatch" aria-hidden="true"></span>Prismari</h2>
@@ -271,7 +274,6 @@ svg .lead { stroke: #1c2233; stroke-width: 2.5; stroke-dasharray: 2 4; stroke-li
   <p class="small">El decanato y algún profesor conocido. Al resto del colegio lo irás conociendo.</p>
   <table class="paytable wtab"><thead><tr><th>Persona</th><th>Cargo</th><th>Dónde suele estar</th></tr></thead><tbody><tr><td>Uvilda Mistcoiler</td><td>Decana de la Perfección</td><td class="n">2 · Salón Conjurot</td></tr><tr><td>Nassari</td><td>Decanato de la Expresión</td><td class="n">2 · Salón Conjurot</td></tr><tr><td>Zaffai, Director del Trueno</td><td>Profesor; director de la Orquesta de lo Arcano</td><td class="n">6 · Torres del Trueno</td></tr></tbody></table>
   <h3>Clases del Año 0 en este campus</h3><p class="small">Del Catálogo de Cursos: las del colegio y las de otros que se dan aquí.</p><div class="tscroll"><table class="paytable wtab"><thead><tr><th>Código</th><th>Curso</th><th>Horario</th><th>Salón</th><th>Lugar</th></tr></thead><tbody><tr><td class="n">PRI 101</td><td>Historia de la Magia y el Arte</td><td>Martes · 16:00–17:30</td><td>Galería principal de Opus Walk</td><td class="n">1 · Opus Walk</td></tr><tr><td class="n">PRI 110</td><td>Jugar con Fuego: Fuego en Actuaciones Apasionadas Nivel 2.º año</td><td>Martes · 14:00–15:30</td><td>Estudio de danza, campus de Prismari</td><td class="n">10 · Pabellón del Viento</td></tr><tr><td class="n">PRI 115</td><td>Ojo de la Tormenta: Fundamentos del Arte Tempestuoso</td><td>Miércoles · 14:00–15:30</td><td>Terraza junto a Furygale</td><td class="n">3 · Furygale</td></tr><tr><td class="n">PRI 120</td><td>Colores al Vuelo: Introducción a la Opusmancia</td><td>Astres · 20:00–21:30 (nocturna)</td><td>Azotea de Opus Walk</td><td class="n">5 · Explanada de los Conciertos</td></tr><tr><td class="n">PRI 125</td><td>El Arte de la Guerra: Combate y Danza</td><td>Arcanes · 14:00–15:30</td><td>Gimnasio de Prismari</td><td class="n">10 · Pabellón del Viento</td></tr><tr><td class="n">PRI 130</td><td>Escultura Elemental en Vivo</td><td>Miércoles · 16:00–17:30</td><td>Taller abierto de Opus Walk</td><td class="n">1 · Opus Walk</td></tr></tbody></table></div>
-  <p class="toup no-print"><a href="#colegios">↑ Volver a los cinco colegios</a></p>
   </section>
   <section class="college c-qua" id="qua">
   <h2 class="pb"><span class="swatch" aria-hidden="true"></span>Quandrix</h2>
@@ -286,7 +288,6 @@ svg .lead { stroke: #1c2233; stroke-width: 2.5; stroke-dasharray: 2 4; stroke-li
   <p class="small">El decanato y algún profesor conocido. Al resto del colegio lo irás conociendo.</p>
   <table class="paytable wtab"><thead><tr><th>Persona</th><th>Cargo</th><th>Dónde suele estar</th></tr></thead><tbody><tr><td>Kianne</td><td>Decana de la Sustancia</td><td class="n">1 · Salón Torus</td></tr><tr><td>Imbraham</td><td>Decano de la Teoría</td><td class="n">1 · Salón Torus</td></tr><tr><td>Adrix y Nev</td><td>Profesores gemelos</td><td class="n">9 · Orilla de los Gemelos</td></tr></tbody></table>
   <h3>Clases del Año 0 en este campus</h3><p class="small">Del Catálogo de Cursos: las del colegio y las de otros que se dan aquí.</p><div class="tscroll"><table class="paytable wtab"><thead><tr><th>Código</th><th>Curso</th><th>Horario</th><th>Salón</th><th>Lugar</th></tr></thead><tbody><tr><td class="n">QUA 101</td><td>Magia Computacional Inicial</td><td>Arcanes · 16:00–17:30</td><td>Gran Sala del Arithmodrome</td><td class="n">2 · El Aritmódromo</td></tr><tr><td class="n">QUA 110</td><td>Aves de un Mismo Plumaje: Patrones Naturales</td><td>Astres · 11:00–12:30</td><td>Jardín del Arithmodrome</td><td class="n">2 · El Aritmódromo</td></tr><tr><td class="n">QUA 115</td><td>Repetición, Repetición, Repetición: Formas y Fractales</td><td>Lunes · 16:00–17:30</td><td>Torus Hall, aula 2</td><td class="n">1 · Salón Torus</td></tr><tr><td class="n">QUA 120</td><td>Dolores de Crecimiento: Números Grandes, Heridas Grandes Nivel 2.º año</td><td>Martes · 16:00–17:30</td><td>Torus Hall, aula 5</td><td class="n">1 · Salón Torus</td></tr><tr><td class="n">QUA 125</td><td>No Odies, Cultiva: Aumento para Principiantes</td><td>Miércoles · 9:00–10:30</td><td>Patio de prácticas del Arithmodrome</td><td class="n">2 · El Aritmódromo</td></tr><tr><td class="n">QUA 130</td><td>Probabilidad Aplicada al Mage Tower</td><td>Lunes · 20:00–21:30 (nocturna)</td><td>Gradas del Estadio</td><td class="n">Fuera del campus</td></tr><tr><td class="n">WIT 101</td><td>Arcano-botánica para Principiantes</td><td>Miércoles · 16:00–17:30</td><td>Invernadero del Cultivarium</td><td class="n">3 · El Cultivarium</td></tr><tr><td class="n">WIT 130</td><td>Pociones de Medianoche: Brebajes para Época de Exámenes</td><td>Arcanes · 20:00–21:30 (nocturna)</td><td>Laboratorio de pociones del Cultivarium</td><td class="n">3 · El Cultivarium</td></tr></tbody></table></div>
-  <p class="toup no-print"><a href="#colegios">↑ Volver a los cinco colegios</a></p>
   </section>
   <section class="college c-sil" id="sil">
   <h2 class="pb"><span class="swatch" aria-hidden="true"></span>Silverquill</h2>
@@ -301,7 +302,6 @@ svg .lead { stroke: #1c2233; stroke-width: 2.5; stroke-dasharray: 2 4; stroke-li
   <p class="small">El decanato y algún profesor conocido. Al resto del colegio lo irás conociendo.</p>
   <table class="paytable wtab"><thead><tr><th>Persona</th><th>Cargo</th><th>Dónde suele estar</th></tr></thead><tbody><tr><td>Shaile Talonrook</td><td>Decana de la Radiancia</td><td class="n">5 · Palacio de los Decanos</td></tr><tr><td>Embrose Lu</td><td>Decano de la Sombra</td><td class="n">5 · Palacio de los Decanos</td></tr><tr><td>Brenneth Blackstone</td><td>Profesor; da Notación Mágica al Año 0</td><td class="n">13 · Scriptorium</td></tr></tbody></table>
   <h3>Clases del Año 0 en este campus</h3><p class="small">Del Catálogo de Cursos: las del colegio y las de otros que se dan aquí.</p><div class="tscroll"><table class="paytable wtab"><thead><tr><th>Código</th><th>Curso</th><th>Horario</th><th>Salón</th><th>Lugar</th></tr></thead><tbody><tr><td class="n">SIL 101</td><td>Inkomancia Inicial</td><td>Astres · 16:00–17:30</td><td>Auditorio de Silverquill</td><td class="n">1 · Salón Grandloft</td></tr><tr><td class="n">SIL 105</td><td>Etiqueta del Duelo Mágico</td><td>Miércoles · 9:00–10:30</td><td>Sala de Duelos, campus de Silverquill</td><td class="n">7 · Sala de Duelos</td></tr><tr><td class="n">SIL 110</td><td>Poesía Slam: Insultos Mágicos Devastadores</td><td>Lunes · 14:00–15:30</td><td>Aula de Retórica, Silverquill</td><td class="n">6 · Aula de Retórica</td></tr><tr><td class="n">SIL 115</td><td>Palabras Cortantes: Convertir Palabras en Armas Nivel 2.º año</td><td>Astres · 14:00–15:30</td><td>Sala de Esgrima, campus de Silverquill</td><td class="n">8 · Sala de Esgrima</td></tr><tr><td class="n">SIL 120</td><td>Una Palabra Amable: La Magia de los Cumplidos</td><td>Lunes · 11:00–12:30</td><td>Aula de Retórica, campus de Silverquill</td><td class="n">6 · Aula de Retórica</td></tr><tr><td class="n">SIL 125</td><td>Don de Palabra: Técnicas de Oratoria</td><td>Arcanes · 14:00–15:30</td><td>Salón Grandloft, Silverquill</td><td class="n">1 · Salón Grandloft</td></tr><tr><td class="n">SIL 130</td><td>Tinta que Recuerda: Caligrafía Secreta</td><td>Martes · 20:00–21:30 (nocturna)</td><td>Scriptorium, campus de Silverquill</td><td class="n">13 · Scriptorium</td></tr></tbody></table></div>
-  <p class="toup no-print"><a href="#colegios">↑ Volver a los cinco colegios</a></p>
   </section>
   <section class="college c-wit" id="wit">
   <h2 class="pb"><span class="swatch" aria-hidden="true"></span>Witherbloom</h2>
@@ -316,7 +316,6 @@ svg .lead { stroke: #1c2233; stroke-width: 2.5; stroke-dasharray: 2 4; stroke-li
   <p class="small">El decanato y algún profesor conocido. Al resto del colegio lo irás conociendo.</p>
   <table class="paytable wtab"><thead><tr><th>Persona</th><th>Cargo</th><th>Dónde suele estar</th></tr></thead><tbody><tr><td>Lisette</td><td>Decana de la Raíz</td><td class="n">2 · Salón Widdershins</td></tr><tr><td>Valentin</td><td>Decano de la Vena</td><td class="n">2 · Salón Widdershins</td></tr><tr><td>Willowdusk, Vidente de Esencias</td><td>Profesora; da Cuidado de Mascotas al Año 0</td><td class="n">10 · Raíces de Willowdusk</td></tr></tbody></table>
   <h3>Clases del Año 0 en este campus</h3><p class="small">Del Catálogo de Cursos: las del colegio y las de otros que se dan aquí.</p><div class="tscroll"><table class="paytable wtab"><thead><tr><th>Código</th><th>Curso</th><th>Horario</th><th>Salón</th><th>Lugar</th></tr></thead><tbody><tr><td class="n">WIT 101</td><td>Arcano-botánica para Principiantes</td><td>Miércoles · 16:00–17:30</td><td>Invernadero del Cultivarium</td><td class="n">Campus de Quandrix, lugar 3</td></tr><tr><td class="n">WIT 110</td><td>C.U.R.A.: Calmar, Hablar, Evaluar, Sanar</td><td>Arcanes · 16:00–17:30</td><td>Enfermería de Witherbloom</td><td class="n">8 · Enfermería de Witherbloom</td></tr><tr><td class="n">WIT 115</td><td>Empantanarse: Principios de Invocación de Espíritus</td><td>Martes · 14:00–15:30</td><td>Orillas de Sedgemoor</td><td class="n">1 · Sedgemoor</td></tr><tr><td class="n">WIT 120</td><td>Una Espina Clavada: Componentes Mal Identificados</td><td>Miércoles · 9:00–10:30</td><td>Patrulla por el bosque con la profesora</td><td class="n">1 · Sedgemoor</td></tr><tr><td class="n">WIT 125</td><td>Arrancar la Mala Hierba: Introducción a la Magia de Plaga Nivel 2.º año</td><td>Astres · 14:00–15:30</td><td>Laboratorio junto a la Ciénaga del Castigo</td><td class="n">9 · Laboratorio de la Ciénaga</td></tr><tr><td class="n">WIT 130</td><td>Pociones de Medianoche: Brebajes para Época de Exámenes</td><td>Arcanes · 20:00–21:30 (nocturna)</td><td>Laboratorio de pociones del Cultivarium</td><td class="n">Campus de Quandrix, lugar 3</td></tr></tbody></table></div>
-  <p class="toup no-print"><a href="#colegios">↑ Volver a los cinco colegios</a></p>
   </section>
   <footer>
     <span>Oficina del Registro · Universidad de Strixhaven</span>
@@ -324,11 +323,16 @@ svg .lead { stroke: #1c2233; stroke-width: 2.5; stroke-dasharray: 2 4; stroke-li
   </footer>
 </main>
 <script>
-/* En el Panel del Alumno la hoja va dentro de un marco sin scroll propio: los botones de colegio mueven la página de fuera. */
-(function(){var fe=null;try{fe=window.frameElement}catch(_){}if(!fe||window.parent===window)return;
-document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){
-var t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();
-var w=window.parent,y=fe.getBoundingClientRect().top+t.getBoundingClientRect().top+w.pageYOffset-70;
-try{w.scrollTo({top:y,behavior:'smooth'})}catch(_){w.scrollTo(0,y)}});});})();
+/* Un colegio a la vez: los botones muestran solo la sección de ese colegio (al imprimir salen todos). */
+(function(){var secs=[].slice.call(document.querySelectorAll('section.college')),chips=[].slice.call(document.querySelectorAll('.navchips a'));
+if(!secs.length)return;document.documentElement.classList.add('tabs');
+function show(id,scroll){var ok=false;secs.forEach(function(s){var on=s.id===id;s.classList.toggle('on',on);if(on)ok=true});
+if(!ok){secs[0].classList.add('on');id=secs[0].id}
+chips.forEach(function(a){var on=a.getAttribute('href')==='#'+id;a.classList.toggle('on',on);a.setAttribute('aria-selected',on?'true':'false')});
+if(scroll){var nav=document.getElementById('colegios'),fe=null;try{fe=window.frameElement}catch(_){}
+if(fe&&window.parent!==window){var w=window.parent,y=fe.getBoundingClientRect().top+nav.getBoundingClientRect().top+w.pageYOffset-70;if(nav.getBoundingClientRect().top+fe.getBoundingClientRect().top<0)w.scrollTo(0,y)}
+else if(nav.getBoundingClientRect().top<0)nav.scrollIntoView()}}
+chips.forEach(function(a){a.setAttribute('role','tab');a.addEventListener('click',function(e){e.preventDefault();show(a.getAttribute('href').slice(1),true)})});
+show((location.hash||'').slice(1),false);})();
 </script>
 </body></html>
