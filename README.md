@@ -21,6 +21,7 @@ En la carpeta [`documentos/`](documentos/). Los `.html` se abren en el navegador
 | Carpeta | Qué es |
 |---|---|
 | [`panel-del-alumno/`](documentos/panel-del-alumno/) | **Empieza aquí.** Todo lo de esta carpeta en una sola página con pestañas (Inicio, Horario y evaluación, Calendario, Clubes y becas, Relaciones, Mapas y campus de los colegios), más un registro de tus relaciones que se guarda en tu navegador. |
+| [`strixhaven-star/`](documentos/strixhaven-star/) | The Strixhaven Star, el periódico de los alumnos: comedor, partidos, fiestas y feriados. Sus avisos salen también en Inicio. |
 | [`calendario-decenal/`](documentos/calendario-decenal/) | La decena de 10 días, el calendario del curso 4565–4566 y qué días hay clase, cuáles no y cuáles son libres. |
 | [`calendario-de-orrithia/`](documentos/calendario-de-orrithia/) | Fiestas, ferias y eventos conocidos de Orrithia a lo largo del año. |
 | [`cursos/`](documentos/cursos/) | Catálogo de cursos, hoja de inscripción del Año 0 y el selector de horario interactivo. |
