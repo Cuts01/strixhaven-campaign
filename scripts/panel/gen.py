@@ -26,7 +26,6 @@ FRAMES = {
     "tareas": ("tareas/tareas-de-cada-decena.html", "auto"),
     "decena": ("calendario-decenal/calendario-decenal.html", "auto"),
     "orrithia": ("calendario-de-orrithia/eventos-conocidos.html", "auto"),
-    "lideres": ("lideres-de-clubes/lideres-de-clubes.html", "auto"),
     "becas": ("becas/becas-deportivas.html", "auto"),
     "npcs": ("npcs-conocidos/npcs-conocidos.html", "auto"),
     "mapas": ("mapas/mapa-del-campus.html", "auto"),
@@ -208,6 +207,12 @@ def order(r):  # cargos de decanato primero, «Personal del campus» al final
 suggest = [{"name": n, "tag": " / ".join(order(r)[:2]) + (" …" if len(r) > 2 else ""), "g": group(n, r)}
            for n, r in sorted(people.items(), key=lambda x: x[0].lower())]
 
+# «Mis clubes»: datos de clubes y equipos del selector de horario; el panel solo muestra los que el alumno marcó en Mi horario
+# (decisión del DM, 2-dic: cada uno ve solo la información de sus clubes, y Mage Tower solo si lo eligió).
+_sel = (DOCS_DIR / "cursos/selector-de-horario.html").read_text()
+_sd = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', _sel, re.S).group(1))
+myclubs = {"clubs": [{k: c.get(k) for k in ("id", "n", "cat", "when", "where", "spon", "sk", "desc", "pres", "vice", "ev")} for c in _sd["clubs"]],
+           "teams": [{k: c.get(k) for k in ("id", "n", "col", "when", "coach", "masc", "cap", "sub", "desc", "ev")} for c in _sd["teams"]]}
 tpl = (HERE / "tpl.html").read_text()
 page = (tpl.replace("%%FECHA%%", FECHA)
         .replace("%%NEWS%%", news_html)
@@ -218,6 +223,7 @@ page = (tpl.replace("%%FECHA%%", FECHA)
         .replace("%%KNOWN%%", json.dumps(known, ensure_ascii=False).replace("<", "\\u003c"))
         .replace("%%SUGGEST%%", json.dumps(suggest, ensure_ascii=False).replace("<", "\\u003c"))
         .replace("%%MODES%%", json.dumps(modes))
+        .replace("%%MYCLUBS%%", json.dumps(myclubs, ensure_ascii=False).replace("<", "\\u003c"))
         .replace("%%DOCS%%", json.dumps(docs, ensure_ascii=False).replace("<", "\\u003c")))
 OUT.write_text(page)
 from collections import Counter

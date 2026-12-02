@@ -123,6 +123,15 @@ table.rel{width:100%;border-collapse:collapse;margin-top:8px}
   .rel td.nt{grid-column:1/-1}
   .rel td.st{grid-column:1/-1}
 }
+.myc{border-top:1px solid var(--rule);padding:12px 0 4px}
+.myc:first-child{border-top:0;padding-top:0}
+.myc h3{font-family:var(--display);font-size:18px;letter-spacing:.03em;color:var(--ink);margin:0 0 4px}
+.myc p{margin:0 0 8px;max-width:72ch}
+.myc dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0}
+.myc dl div{display:contents}
+.myc dt{font-family:var(--label);font-weight:700;letter-spacing:.06em;font-size:14px;color:var(--muted)}
+.myc dd{margin:0}
+@media (max-width:520px){.myc dl{grid-template-columns:1fr}.myc dd{margin-bottom:6px}}
 footer{max-width:1180px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 32px max(16px,env(safe-area-inset-left));color:var(--muted);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 footer .sig{font-family:var(--display);color:var(--ink)}
 </style></head>
@@ -158,7 +167,7 @@ footer .sig{font-family:var(--display);color:var(--ink)}
       <button data-go="horario/mi-horario"><b>Mi horario</b><span>Elige optativas, clubes y trabajo y mira tu decena.</span></button>
       <button data-go="horario/catalogo"><b>Cursos</b><span>Catálogo, inscripción y cómo se te evalúa.</span></button>
       <button data-go="calendario/decena"><b>Calendario</b><span>La decena de diez días y los eventos de Orrithia.</span></button>
-      <button data-go="clubes/lideres"><b>Clubes y becas</b><span>Qué hace cada club, los equipos de Mage Tower y las becas deportivas.</span></button>
+      <button data-go="clubes/mios"><b>Mis clubes</b><span>Tus clubes y tu equipo: cuándo se reúnen, dónde y con quién hablar. Y las becas deportivas.</span></button>
       <button data-go="relaciones/mias"><b>Relaciones</b><span>La gente que conoces y tus amistades y rivalidades.</span></button>
       <button data-go="mapas"><b>Mapas</b><span>Strixhaven, el campus central y los campus de los colegios.</span></button>
     </div>
@@ -213,8 +222,13 @@ footer .sig{font-family:var(--display);color:var(--ink)}
 
   <section class="panel" id="p-clubes" role="tabpanel" hidden>
     <div class="segs" role="tablist">
-      <button class="seg" data-sub="lideres">Clubes y Mage Tower</button>
+      <button class="seg" data-sub="mios">Mis clubes</button>
       <button class="seg" data-sub="becas">Becas deportivas</button>
+    </div>
+    <div class="card" data-own="mios">
+      <h2>Mis clubes</h2>
+      <p class="lead">Solo salen los clubes y el equipo de Mage Tower que marcaste en Horario &gt; Mi horario, en este navegador.</p>
+      <div id="my-clubs"></div>
     </div>
     <div class="ftools" hidden><button class="pbtn" type="button" data-print>Imprimir esta hoja</button></div>
     <div class="frame-wrap" data-host></div>
@@ -268,12 +282,14 @@ footer .sig{font-family:var(--display);color:var(--ink)}
 <script id="modes" type="application/json">%%MODES%%</script>
 <script id="known" type="application/json">%%KNOWN%%</script>
 <script id="suggest" type="application/json">%%SUGGEST%%</script>
+<script id="myclubs" type="application/json">%%MYCLUBS%%</script>
 <script>
 (function(){
 var DOCS=JSON.parse(document.getElementById('docs').textContent);
 var MODES=JSON.parse(document.getElementById('modes').textContent);
 var KNOWN=JSON.parse(document.getElementById('known').textContent);
-var DEF={horario:'mi-horario',calendario:'decena',clubes:'lideres',relaciones:'mias',mapas:'mapas'};
+var MYCLUBS=JSON.parse(document.getElementById('myclubs').textContent);
+var DEF={horario:'mi-horario',calendario:'decena',clubes:'mios',relaciones:'mias',mapas:'mapas'};
 var frames={}, cur={tab:'inicio',sub:null};
 var nav=document.querySelector('nav.tabs');
 function barH(){return nav.getBoundingClientRect().height;}
@@ -299,6 +315,7 @@ function show(tab,sub,push){
       segs.forEach(function(s){s.setAttribute('aria-selected',String(s.dataset.sub===sub));}); }
     else sub=host.dataset.fixed;
     panel.querySelectorAll('[data-own]').forEach(function(o){o.hidden=(o.dataset.own!==sub);});
+    if(sub==='mios')renderClubs();
     if(host){ Array.prototype.forEach.call(host.children,function(c){c.hidden=true;});
       if(DOCS[sub]){var f=frameFor(sub); if(f.parentNode!==host)host.appendChild(f); f.hidden=false;} }
   } else sub=null;
@@ -324,6 +341,27 @@ window.addEventListener('message',function(m){var d=m.data; if(!d||!d.panel)retu
 try{new MutationObserver(function(){for(var k in frames)sendTheme(frames[k]);}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});}catch(_){}
 window.addEventListener('hashchange',function(){var x=(location.hash||'').replace(/^#/,'');if(x)go(x,false);});
 var h=(location.hash||'').replace(/^#/,''); if(h)go(h,false); else show('inicio',null,false);
+
+/* ---- Mis clubes: solo lo que el alumno eligió en Mi horario (clave del selector) ---- */
+function renderClubs(){
+  var box=document.getElementById('my-clubs'); if(!box)return;
+  var st=null; try{st=JSON.parse(localStorage.getItem('strixhaven-selector-v1')||'null');}catch(_){}
+  var ids=(st&&Array.isArray(st.club))?st.club:[], team=st&&st.team||'';
+  var DAYS=['','Lunes','Martes','Arcanes','Astres','Miércoles','Jueves','Viernes','Dracones','Sábado','Domingo'];
+  function x(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function row(k,v){return v?'<div><dt>'+k+'</dt><dd>'+x(v)+'</dd></div>':'';}
+  function evs(ev){return (ev||[]).map(function(e){return DAYS[e[0]]+': '+e[1];}).join(' · ');}
+  var h='';
+  MYCLUBS.clubs.filter(function(c){return ids.indexOf(c.id)>=0;}).forEach(function(c){
+    h+='<article class="myc"><h3>'+x(c.n)+'</h3><p>'+x(c.desc)+'</p><dl>'+row('Cuándo',c.when)+row('Dónde',c.where)+row('Patrocina',c.spon)+
+      row('Presidencia',c.pres)+row('Vicepresidencia',c.vice)+row('Habilidades',c.sk)+row('Además',evs(c.ev))+'</dl></article>';});
+  MYCLUBS.teams.filter(function(t){return t.id===team;}).forEach(function(t){
+    h+='<article class="myc"><h3>'+x(t.n)+'</h3><p>'+x(t.desc)+'</p><dl>'+row('Entrenamientos',t.when)+row('Entrena',t.coach)+
+      row('Capitán',t.cap)+row('Cocapitán',t.sub)+row('Mascota',t.masc)+row('Además',evs(t.ev))+'</dl></article>';});
+  box.innerHTML=h||'<p class="note">Todavía no has elegido clubes. Márcalos en Horario &gt; Mi horario y aquí verás cuándo se reúnen, dónde y con quién hablar.</p><p><button class="btn" type="button" data-go-my>Ir a Mi horario</button></p>';
+  var b=box.querySelector('[data-go-my]'); if(b)b.addEventListener('click',function(){go('horario/mi-horario');});
+}
+window.addEventListener('storage',function(ev){if(ev.key==='strixhaven-selector-v1'&&cur.sub==='mios')renderClubs();});
 
 /* ---- Mis relaciones ---- */
 var KEY='strixhaven-panel-relaciones-v1', store=null, canSave=true;
