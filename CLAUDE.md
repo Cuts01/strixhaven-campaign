@@ -116,7 +116,7 @@ La app lee el HTML y se queda con el contenido: títulos, párrafos, listas, tab
 - Escribe el contenido en HTML normal, no lo generes con JavaScript.
 - Lo que solo sirve en papel o en la página suelta (hojas para rellenar, firmas, avisos de "desliza el mapa") va con la clase `no-print`, `print-only`, `hint` o dentro de `<section class="form">`, y la app lo quita. Los registros interactivos van con clases que empiecen por `trk-`.
 - Cada documento nuevo de `documentos/` que deban ver los jugadores va también aquí. Si quitas o mueves uno, actualiza su `path`.
-- No van aquí el selector de horario ni el planificador (la app tiene los suyos), ni el Mapa del Campus (sus mapas y lugares ya están en `maps`).
+- No van aquí el selector de horario ni el planificador (la app tiene los suyos), ni el Mapa del Campus ni «Campus de los colegios» (sus mapas, lugares y textos ya están en `maps`; decisión del DM, 2-dic: en la app la información de cada colegio sale solo en el mapa de ese colegio, con cómo se llega, caras conocidas y clases del Año 0 en su `text`).
 
 ### Panel del Alumno
 

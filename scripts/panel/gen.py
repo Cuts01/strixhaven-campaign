@@ -35,7 +35,7 @@ FRAMES = {
 # Script que se mete en cada documento: avisa del alto, resuelve enlaces internos (#...) y recibe el tema claro/oscuro.
 BRIDGE = """<script>(function(){
 var key=%s;
-function h(){var d=document.documentElement,b=document.body;return Math.max(d.scrollHeight,b?b.scrollHeight:0);}
+function h(){var d=document.documentElement,b=document.body;if(!b)return d.scrollHeight;/* alto del contenido (no del marco), para que el marco también encoja cuando la hoja se acorta */var n=Math.ceil(b.getBoundingClientRect().bottom+window.scrollY+(parseFloat(getComputedStyle(b).marginBottom)||0)+(parseFloat(getComputedStyle(d).paddingBottom)||0));return n>0?n:Math.max(d.scrollHeight,b.scrollHeight);}
 function send(){try{parent.postMessage({panel:1,key:key,height:h()},'*');}catch(_){}}
 window.addEventListener('load',send);
 try{new ResizeObserver(send).observe(document.documentElement);}catch(_){setInterval(send,1000);}

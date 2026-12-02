@@ -3517,7 +3517,7 @@
     {
      "title": "Lorehold",
      "image": "images/mapas/lorehold.jpg",
-     "text": "Al noroeste del campus central, en un cañón rojo de mesetas y colinas, con las ruinas excavadas de un asentamiento antiguo.\nCómo se llega. Sigue la fila de Antorchas del Saber hacia el noroeste; entra por el gran puente de Effigy Row. Lanzadera cada hora desde la Biblioplex.",
+     "text": "Al noroeste del campus central, en un cañón rojo de mesetas y colinas, con las ruinas excavadas de un asentamiento antiguo.\nCómo se llega. Sigue la fila de Antorchas del Saber hacia el noroeste; entra por el gran puente de Effigy Row. Lanzadera cada hora desde la Biblioplex.\nCaras conocidas (el decanato y algún profesor; al resto lo irás conociendo): Augusta Tullus (Decana del Orden), en 5 · Ala de los Decanos; Plargg (Decano del Caos), en 5 · Ala de los Decanos; Osgir, el Reconstructor (Profesor; gigante de piedra), en 6 · Taller de Osgir.\nClases del Año 0 en este campus:\nLOR 101 · Introducción a la Arqueomancia · Lunes · 16:00–17:30 · Auditorio de Lorehold (3 · Salón Kollema).\nLOR 105 · Cartografía de lo que Ya No Existe · Lunes · 11:00–12:30 · Sala de Mapas, campus de Lorehold (13 · Aulas del Cañón).\nLOR 110 · Retrospectiva: Artefactos Arcanos Históricos · Arcanes · 11:00–12:30 · Despacho de Osgir, campus de Lorehold (6 · Taller de Osgir).\nLOR 115 · Lo Viejo Vuelve a Ser Nuevo: Preservación Arqueológica · Arcanes · 14:00–15:30 · Sala de Restauración, campus de Lorehold (8 · Sala de Restauración).\nLOR 120 · Caer en la Ruina: Explorar Sitios Históricos (Nivel 2.º año) · Astres · 14:00–15:30 · Ruinas de prácticas, afueras del campus (9 · Las Excavaciones).\nLOR 125 · ¡Apúntalo!: Registro Histórico Completo · Astres · 16:00–17:30 · Archivo de Lorehold (5 · Ala de los Decanos).",
      "places": [
       {
        "key": "1",
@@ -3599,7 +3599,7 @@
     {
      "title": "Prismari",
      "image": "images/mapas/prismari.jpg",
-     "text": "Al suroeste del campus central, entre rocas dentadas, agujas y actividad volcánica, a los pies de un volcán.\nCómo se llega. Sigue la fila de Antorchas del Saber hacia el suroeste; entra por el puente del este. Lanzadera cada hora desde la Biblioplex.",
+     "text": "Al suroeste del campus central, entre rocas dentadas, agujas y actividad volcánica, a los pies de un volcán.\nCómo se llega. Sigue la fila de Antorchas del Saber hacia el suroeste; entra por el puente del este. Lanzadera cada hora desde la Biblioplex.\nCaras conocidas (el decanato y algún profesor; al resto lo irás conociendo): Uvilda Mistcoiler (Decana de la Perfección), en 2 · Salón Conjurot; Nassari (Decanato de la Expresión), en 2 · Salón Conjurot; Zaffai, Director del Trueno (Profesor; director de la Orquesta de lo Arcano), en 6 · Torres del Trueno.\nClases del Año 0 en este campus:\nPRI 101 · Historia de la Magia y el Arte · Martes · 16:00–17:30 · Galería principal de Opus Walk (1 · Opus Walk).\nPRI 110 · Jugar con Fuego: Fuego en Actuaciones Apasionadas (Nivel 2.º año) · Martes · 14:00–15:30 · Estudio de danza, campus de Prismari (10 · Pabellón del Viento).\nPRI 115 · Ojo de la Tormenta: Fundamentos del Arte Tempestuoso · Miércoles · 14:00–15:30 · Terraza junto a Furygale (3 · Furygale).\nPRI 120 · Colores al Vuelo: Introducción a la Opusmancia · Astres · 20:00–21:30 (nocturna) · Azotea de Opus Walk (5 · Explanada de los Conciertos).\nPRI 125 · El Arte de la Guerra: Combate y Danza · Arcanes · 14:00–15:30 · Gimnasio de Prismari (10 · Pabellón del Viento).\nPRI 130 · Escultura Elemental en Vivo · Miércoles · 16:00–17:30 · Taller abierto de Opus Walk (1 · Opus Walk).",
      "places": [
       {
        "key": "1",
@@ -3671,7 +3671,7 @@
     {
      "title": "Quandrix",
      "image": "images/mapas/quandrix.jpg",
-     "text": "Al noreste del campus central, en la costa, rodeado de bosque, ríos y arroyos. Caminos geométricos y fuentes que desobedecen a la gravedad.\nCómo se llega. Sigue la fila de Antorchas del Saber hacia el noreste. Lanzadera cada hora desde la Biblioplex.",
+     "text": "Al noreste del campus central, en la costa, rodeado de bosque, ríos y arroyos. Caminos geométricos y fuentes que desobedecen a la gravedad.\nCómo se llega. Sigue la fila de Antorchas del Saber hacia el noreste. Lanzadera cada hora desde la Biblioplex.\nCaras conocidas (el decanato y algún profesor; al resto lo irás conociendo): Kianne (Decana de la Sustancia), en 1 · Salón Torus; Imbraham (Decano de la Teoría), en 1 · Salón Torus; Adrix y Nev (Profesores gemelos), en 9 · Orilla de los Gemelos.\nClases del Año 0 en este campus:\nQUA 101 · Magia Computacional Inicial · Arcanes · 16:00–17:30 · Gran Sala del Arithmodrome (2 · El Aritmódromo).\nQUA 110 · Aves de un Mismo Plumaje: Patrones Naturales · Astres · 11:00–12:30 · Jardín del Arithmodrome (2 · El Aritmódromo).\nQUA 115 · Repetición, Repetición, Repetición: Formas y Fractales · Lunes · 16:00–17:30 · Torus Hall, aula 2 (1 · Salón Torus).\nQUA 120 · Dolores de Crecimiento: Números Grandes, Heridas Grandes (Nivel 2.º año) · Martes · 16:00–17:30 · Torus Hall, aula 5 (1 · Salón Torus).\nQUA 125 · No Odies, Cultiva: Aumento para Principiantes · Miércoles · 9:00–10:30 · Patio de prácticas del Arithmodrome (2 · El Aritmódromo).\nQUA 130 · Probabilidad Aplicada al Mage Tower · Lunes · 20:00–21:30 (nocturna) · Gradas del Estadio (Fuera del campus).\nWIT 101 · Arcano-botánica para Principiantes · Miércoles · 16:00–17:30 · Invernadero del Cultivarium (3 · El Cultivarium).\nWIT 130 · Pociones de Medianoche: Brebajes para Época de Exámenes · Arcanes · 20:00–21:30 (nocturna) · Laboratorio de pociones del Cultivarium (3 · El Cultivarium).",
      "places": [
       {
        "key": "1",
@@ -3738,7 +3738,7 @@
     {
      "title": "Silverquill",
      "image": "images/mapas/silverquill.jpg",
-     "text": "Justo al norte del campus central, como una prolongación suya: el más urbano de los cinco colegios, con edificios elegantes, avenidas y plazas.\nCómo se llega. Sube por la avenida de antorchas desde el campus central hasta la puerta sur. Lanzadera cada hora, aunque mucha gente viene andando.",
+     "text": "Justo al norte del campus central, como una prolongación suya: el más urbano de los cinco colegios, con edificios elegantes, avenidas y plazas.\nCómo se llega. Sube por la avenida de antorchas desde el campus central hasta la puerta sur. Lanzadera cada hora, aunque mucha gente viene andando.\nCaras conocidas (el decanato y algún profesor; al resto lo irás conociendo): Shaile Talonrook (Decana de la Radiancia), en 5 · Palacio de los Decanos; Embrose Lu (Decano de la Sombra), en 5 · Palacio de los Decanos; Brenneth Blackstone (Profesor; da Notación Mágica al Año 0), en 13 · Scriptorium.\nClases del Año 0 en este campus:\nSIL 101 · Inkomancia Inicial · Astres · 16:00–17:30 · Auditorio de Silverquill (1 · Salón Grandloft).\nSIL 105 · Etiqueta del Duelo Mágico · Miércoles · 9:00–10:30 · Sala de Duelos, campus de Silverquill (7 · Sala de Duelos).\nSIL 110 · Poesía Slam: Insultos Mágicos Devastadores · Lunes · 14:00–15:30 · Aula de Retórica, Silverquill (6 · Aula de Retórica).\nSIL 115 · Palabras Cortantes: Convertir Palabras en Armas (Nivel 2.º año) · Astres · 14:00–15:30 · Sala de Esgrima, campus de Silverquill (8 · Sala de Esgrima).\nSIL 120 · Una Palabra Amable: La Magia de los Cumplidos · Lunes · 11:00–12:30 · Aula de Retórica, campus de Silverquill (6 · Aula de Retórica).\nSIL 125 · Don de Palabra: Técnicas de Oratoria · Arcanes · 14:00–15:30 · Salón Grandloft, Silverquill (1 · Salón Grandloft).\nSIL 130 · Tinta que Recuerda: Caligrafía Secreta · Martes · 20:00–21:30 (nocturna) · Scriptorium, campus de Silverquill (13 · Scriptorium).",
      "places": [
       {
        "key": "1",
@@ -3810,7 +3810,7 @@
     {
      "title": "Witherbloom",
      "image": "images/mapas/witherbloom.jpg",
-     "text": "Al sureste del campus central, en un ancho bayou: cápsulas de madera unidas por pasarelas, árboles enormes y el pantano de Sedgemoor alrededor.\nCómo se llega. Sigue la fila de Antorchas del Saber hacia el sureste. Lanzadera cada hora desde la Biblioplex; no pierdas la última.",
+     "text": "Al sureste del campus central, en un ancho bayou: cápsulas de madera unidas por pasarelas, árboles enormes y el pantano de Sedgemoor alrededor.\nCómo se llega. Sigue la fila de Antorchas del Saber hacia el sureste. Lanzadera cada hora desde la Biblioplex; no pierdas la última.\nCaras conocidas (el decanato y algún profesor; al resto lo irás conociendo): Lisette (Decana de la Raíz), en 2 · Salón Widdershins; Valentin (Decano de la Vena), en 2 · Salón Widdershins; Willowdusk, Vidente de Esencias (Profesora; da Cuidado de Mascotas al Año 0), en 10 · Raíces de Willowdusk.\nClases del Año 0 en este campus:\nWIT 101 · Arcano-botánica para Principiantes · Miércoles · 16:00–17:30 · Invernadero del Cultivarium (Campus de Quandrix, lugar 3).\nWIT 110 · C.U.R.A.: Calmar, Hablar, Evaluar, Sanar · Arcanes · 16:00–17:30 · Enfermería de Witherbloom (8 · Enfermería de Witherbloom).\nWIT 115 · Empantanarse: Principios de Invocación de Espíritus · Martes · 14:00–15:30 · Orillas de Sedgemoor (1 · Sedgemoor).\nWIT 120 · Una Espina Clavada: Componentes Mal Identificados · Miércoles · 9:00–10:30 · Patrulla por el bosque con la profesora (1 · Sedgemoor).\nWIT 125 · Arrancar la Mala Hierba: Introducción a la Magia de Plaga (Nivel 2.º año) · Astres · 14:00–15:30 · Laboratorio junto a la Ciénaga del Castigo (9 · Laboratorio de la Ciénaga).\nWIT 130 · Pociones de Medianoche: Brebajes para Época de Exámenes · Arcanes · 20:00–21:30 (nocturna) · Laboratorio de pociones del Cultivarium (Campus de Quandrix, lugar 3).",
      "places": [
       {
        "key": "1",
@@ -3935,15 +3935,13 @@
      "desc": "La gente que vas conociendo. El DM lo va llenando poco a poco.",
      "path": "documentos/npcs-conocidos/npcs-conocidos.html",
      "group": "gente"
-    },
-    {
-     "title": "Los campus de los colegios",
-     "desc": "Los cinco colegios uno por uno: Lorehold, Prismari, Quandrix, Silverquill y Witherbloom, cada uno con su mapa numerado, sus lugares, cómo se llega, quién lo lleva y qué clases del Año 0 se dan ahí.",
-     "path": "documentos/mapas-de-colegios/mapas-de-colegios.html",
-     "group": "mapas"
     }
    ],
    "news": [
+    {
+     "date": "2 dic.",
+     "text": "Mapas: ya no sale el bloque con todos los colegios a la vez. Cada colegio tiene su información en su propio mapa (pulsa Lorehold, Prismari, Quandrix, Silverquill o Witherbloom): dónde queda, cómo se llega, sus lugares, caras conocidas y las clases del Año 0 de ese campus."
+    },
     {
      "date": "1 dic.",
      "text": "Nuevo en Campaña > Horario: «Tareas de cada decena», con lo que toca entregar o hacer en cada curso cada decena y qué día."
