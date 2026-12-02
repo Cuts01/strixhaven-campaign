@@ -60,6 +60,12 @@ ul.rules li{padding:6px 0;border-bottom:1px solid var(--rule)}
 ul.rules li:last-child{border-bottom:0}
 ul.dated li{display:grid;grid-template-columns:150px 1fr;gap:10px;padding:6px 0;border-bottom:1px solid var(--rule)}
 ul.dated li:last-child{border-bottom:0}
+.star{margin:0 0 18px;border-top:4px double var(--ink)}
+.star-mast{text-align:center;border-bottom:1px solid var(--ink);padding-bottom:8px;margin-bottom:6px}
+.star-mast h2{margin:2px 0 0;font-size:clamp(24px,5vw,36px);letter-spacing:.05em}
+.star-eye{font-family:var(--label);letter-spacing:.16em;font-size:13px;color:var(--gold)}
+.star [data-star-open]{margin-top:12px}
+.star [data-star]{margin-top:12px}
 ul.dated time{font-family:var(--label);letter-spacing:.04em;color:var(--gold);font-weight:700;font-size:15px}
 @media (max-width:520px){ul.dated li{grid-template-columns:1fr;gap:0}}
 details.acc{border-top:1px solid var(--rule)}
@@ -165,6 +171,12 @@ footer .sig{font-family:var(--display);color:var(--ink)}
       <button data-go="relaciones/mias"><b>Relaciones</b><span>La gente que conoces y tus amistades y rivalidades.</span></button>
       <button data-go="mapas"><b>Mapas</b><span>Strixhaven, el campus central y los campus de los colegios.</span></button>
     </div>
+    <div class="card star">
+      <div class="star-mast"><span class="star-eye">Avisos del periódico de los alumnos</span><h2>The Strixhaven Star</h2></div>
+      <ul class="plain dated">%%NEWS%%</ul>
+      <button class="pbtn" type="button" data-star-open aria-expanded="false">Leer el número completo</button>
+      <div class="frame-wrap" data-star hidden></div>
+    </div>
     <div class="grid">
       <div class="card">
         <h2>Guía del Año 0</h2>
@@ -173,10 +185,6 @@ footer .sig{font-family:var(--display);color:var(--ink)}
       </div>
       <div>
         <div class="card">
-          <h2>Novedades</h2>
-          <ul class="plain dated">%%NEWS%%</ul>
-        </div>
-        <div class="card" style="margin-top:18px">
           <h2>Reglas de la casa</h2>
           <ul class="plain rules">%%RULES%%</ul>
         </div>
@@ -320,6 +328,10 @@ function go(path,scroll){var p=path.split('/');show(p[0],p[1]);if(scroll!==false
 document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){go(b.dataset.tab+(cur.tab===b.dataset.tab&&cur.sub?'/'+cur.sub:''));});});
 document.querySelectorAll('.seg').forEach(function(b){b.addEventListener('click',function(){go(cur.tab+'/'+b.dataset.sub);});});
 document.querySelectorAll('[data-print]').forEach(function(b){b.addEventListener('click',function(){var f=frames[cur.sub];if(f){try{f.contentWindow.focus();f.contentWindow.print();}catch(_){window.print();}}});});
+(function(){var b=document.querySelector('[data-star-open]'),h=document.querySelector('[data-star]');if(!b||!h)return;
+  b.addEventListener('click',function(){var open=h.hidden;h.hidden=!open;b.setAttribute('aria-expanded',String(open));
+    b.textContent=open?'Cerrar el número':'Leer el número completo';
+    if(open){var f=frameFor('star');if(f.parentNode!==h)h.appendChild(f);}});})();
 document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){go(b.dataset.go);});});
 window.addEventListener('message',function(m){var d=m.data; if(!d||!d.panel)return; var f=frames[d.key]; if(!f)return;
   if(d.ready)sendTheme(f);
