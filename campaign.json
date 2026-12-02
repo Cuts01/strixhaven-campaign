@@ -3919,12 +3919,6 @@
      "group": "calendario"
     },
     {
-     "title": "Clubes y Mage Tower",
-     "desc": "Qué hace cada club y cada equipo de Mage Tower.",
-     "path": "documentos/lideres-de-clubes/lideres-de-clubes.html",
-     "group": "clubes"
-    },
-    {
      "title": "Becas deportivas",
      "desc": "Quién las da, cuánto y qué piden.",
      "path": "documentos/becas/becas-deportivas.html",
