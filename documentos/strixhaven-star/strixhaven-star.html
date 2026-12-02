@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>The Strixhaven Star</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&amp;family=Alegreya:ital,wght@0,400;0,600;1,400&amp;family=Alegreya+Sans+SC:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --paper: #f5f6f8; --sheet: #fffdf8; --ink: #1c2233; --muted: #5a6275; --rule: #d6d9e2;
+  --gold: #a07a1f; --gold-soft: #f6efdc; --navy: #1f2a4a;
+  --display: "Cinzel", "Trajan Pro", Georgia, serif;
+  --body: "Alegreya", Georgia, "Times New Roman", serif;
+  --label: "Alegreya Sans SC", "Gill Sans", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #10131c; --sheet: #171b27; --ink: #e8e9ee; --muted: #a2a8b8; --rule: #2c3245;
+  --gold: #d8b25a; --gold-soft: #2a2416; --navy: #0b1020; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --paper: #10131c; --sheet: #171b27; --ink: #e8e9ee; --muted: #a2a8b8; --rule: #2c3245;
+  --gold: #d8b25a; --gold-soft: #2a2416; --navy: #0b1020; color-scheme: dark }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 32px 48px }
+.sheet { max-width: 920px; margin: 0 auto; background: var(--sheet); border: 1px solid var(--rule); padding: clamp(20px, 5vw, 48px) }
+header.mast { text-align: center; border-bottom: 3px double var(--ink); padding-bottom: 12px }
+.mast .eyebrow { font-family: var(--label); letter-spacing: .18em; font-size: 13px; color: var(--gold); margin: 0 }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(30px, 7vw, 54px); line-height: 1; margin: 6px 0; letter-spacing: .04em }
+.dateline { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; border-top: 1px solid var(--ink); margin-top: 10px; padding-top: 6px;
+  font-family: var(--label); font-size: 14px; letter-spacing: .06em; color: var(--muted) }
+.cols { columns: 2 300px; column-gap: 32px; column-rule: 1px solid var(--rule); margin-top: 20px }
+article { break-inside: avoid; margin: 0 0 22px; padding-bottom: 18px; border-bottom: 1px solid var(--rule) }
+.kicker { font-family: var(--label); font-size: 13px; letter-spacing: .14em; color: var(--gold); margin: 0 }
+h2 { font-family: var(--display); font-size: 21px; line-height: 1.2; margin: 2px 0 6px; letter-spacing: .03em; text-wrap: balance }
+article p { margin: 0 0 8px }
+article p.when { font-family: var(--label); letter-spacing: .04em; font-size: 15px; color: var(--muted) }
+table { width: 100%; border-collapse: collapse; font-size: 15.5px; margin: 4px 0 8px }
+th { font-family: var(--label); font-weight: 700; letter-spacing: .08em; font-size: 13px; color: var(--muted); text-align: left; border-bottom: 1px solid var(--gold); padding: 3px 8px 3px 0 }
+td { padding: 5px 8px 5px 0; border-bottom: 1px solid var(--rule); vertical-align: top }
+td:first-child { white-space: nowrap; font-weight: 600 }
+.brief { background: var(--gold-soft); border: 1px solid color-mix(in srgb, var(--gold) 40%, transparent); padding: 14px 16px }
+.brief ul { margin: 4px 0 0; padding-left: 18px }
+.brief li + li { margin-top: 4px }
+footer { margin-top: 18px; padding-top: 12px; border-top: 3px double var(--ink); color: var(--muted); font-size: 14px; text-align: center }
+@media print { body { background: #fff; padding: 0 } .sheet { border: 0 } }
+</style>
+</head>
+<body>
+<div class="sheet">
+<header class="mast">
+  <p class="eyebrow">El periódico de los alumnos de Strixhaven</p>
+  <h1>The Strixhaven Star</h1>
+  <div class="dateline"><span>Número de septiembre</span><span>Lunes 11 de septiembre de 4565 AR</span><span>Redacción: Salón Grandloft, Silverquill</span></div>
+</header>
+
+<div class="cols">
+
+<article>
+  <p class="kicker">Comedor</p>
+  <h2>Qué se come esta decena en el Comedor del Campus Central</h2>
+  <p class="when">Desayuno 7:00–9:00 · almuerzo 12:30–14:00 · cena 19:00–21:00</p>
+  <p>La cocina abre el curso con platos de temporada. Los días libres no hay almuerzo: hay brunch hasta las 11:00.</p>
+  <table>
+    <thead><tr><th>Día</th><th>Almuerzo</th></tr></thead>
+    <tbody>
+      <tr><td>Lunes</td><td>Guiso de raíces de Sedgemoor y pan de calabaza</td></tr>
+      <tr><td>Martes</td><td>Empanada de setas del pantano</td></tr>
+      <tr><td>Arcanes</td><td>Trucha a la brasa con hierbas</td></tr>
+      <tr><td>Astres</td><td>Sopa de lentejas y queso de oveja (primer día de clase)</td></tr>
+      <tr><td>Miércoles</td><td>Asado de cerdo con manzanas de Everhold</td></tr>
+      <tr><td>Jueves</td><td>Pastel de verduras con costra de hojaldre</td></tr>
+      <tr><td>Viernes</td><td>Pescado del río y patatas al romero</td></tr>
+      <tr><td>Dracones</td><td>Estofado «de los Fundadores», el más picante de la decena</td></tr>
+      <tr><td>Sábado y domingo</td><td>Brunch: huevos, tortitas de avena y tarta de manzana</td></tr>
+    </tbody>
+  </table>
+  <p>¿Te cansas del comedor? El de Gyome, en Widdershins Hall (Witherbloom), sirve raciones enormes con sabores del pantano, pero hay que cruzar Sedgemoor.</p>
+</article>
+
+<article>
+  <p class="kicker">Deportes</p>
+  <h2>Arranca la liga de Mage Tower entre colegios</h2>
+  <p class="when">Sábados a las 16:00 · Estadio de Strixhaven</p>
+  <p>Los cinco equipos ya entrenan entre el jueves y el dracones. Las pruebas para suplentes del Año 0 se anuncian esta Semana de Bienvenida. Estos son los partidos del otoño:</p>
+  <table>
+    <thead><tr><th>Fecha</th><th>Partido</th></tr></thead>
+    <tbody>
+      <tr><td>19 sep.</td><td>Jornada 1: Lorehold contra Prismari. Los Animadores de la Torre de Magos estrenan coreografía.</td></tr>
+      <tr><td>9 oct.</td><td>Jornada 2: Quandrix contra Silverquill</td></tr>
+      <tr><td>29 oct.</td><td>Jornada 3: Witherbloom contra Lorehold, en pleno descanso de otoño</td></tr>
+      <tr><td>9 nov.</td><td>Jornada 4: Prismari contra Quandrix</td></tr>
+      <tr><td>19 nov.</td><td>Jornada 5: Silverquill contra Witherbloom, último partido del otoño</td></tr>
+    </tbody>
+  </table>
+</article>
+
+<article>
+  <p class="kicker">Vida en el campus</p>
+  <h2>Feria de clubes y baile de bienvenida</h2>
+  <p class="when">Martes 12 y arcanes 13 de septiembre</p>
+  <p><b>Martes 12, de 10:00 a 16:00:</b> feria de clubes en el Centro de Actividades de la Biblioplex (B14). En la sala B2 está el tablón de empleo con los trabajos del campus. A las 20:00, concierto de la Asociación de la Banda de Espectáculos.</p>
+  <p><b>Arcanes 13, a las 20:00:</b> baile de bienvenida bajo el Dawnbow, en Archway Commons. Ese mismo día, a las 16:00, se cierra el plazo para entregar las optativas en el mostrador B4.</p>
+</article>
+
+<article>
+  <p class="kicker">Fiestas</p>
+  <h2>Altacosecha: banquete y día sin clase</h2>
+  <p class="when">Entre el 30 de septiembre y el 1 de octubre</p>
+  <p>El día de Altacosecha no hay clase. A las 20:00, banquete de la cosecha en el Comedor del Campus Central con productos de Sedgemoor, preparado por los Magos Estudiantes de la Fe y el Comité de Organización de Eventos. En Highcrown, los obispos bendicen el primer pan del trigo nuevo y el Rey lo reparte en las escalinatas de la Catedral de la Aurora.</p>
+</article>
+
+<article>
+  <p class="kicker">Feriados y fuera del campus</p>
+  <h2>Lo que viene en Heavenfell</h2>
+  <ul>
+    <li><b>Sábado 19 y domingo 20 de septiembre:</b> Feria de Otoño de Everhold. Grano, vino nuevo, lana y caballos; para muchos, la primera bajada a la ciudad.</li>
+    <li><b>1 al 5 de octubre:</b> Consejo de Otoño de la Corona en Highcrown.</li>
+    <li><b>26 al 30 de octubre:</b> descanso de otoño, sin clase. Antes, el miércoles 25, se entrega el trabajo de la decena.</li>
+    <li><b>Tras el 30 de octubre:</b> Fiesta de la Luna, sin clase. Vigilia de farolillos a las 21:00 en la arboleda de Yedora, por los magos que ya no están.</li>
+  </ul>
+</article>
+
+<div class="brief">
+  <p class="kicker">Avisos breves</p>
+  <ul>
+    <li>Cada dracones se entrega el trabajo de la decena: una prueba menor por curso. Los viernes y dracones hay laboratorios.</li>
+    <li>Las tres primeras decenas son de prueba: hasta el dracones 8 de octubre puedes cambiar o dejar optativas.</li>
+    <li>El Star busca redactores, dibujantes y gente que sepa guardar un secreto hasta el cierre. Reunión los astres a las 18:00 en el Salón Grandloft. Cierre de edición: el último dracones del mes.</li>
+    <li>La noche del dracones, Ajedrez Dragón en la Taberna Bow's End hasta la madrugada.</li>
+  </ul>
+</div>
+
+</div>
+
+<footer>The Strixhaven Star · sale una vez al mes · se reparte gratis en la Biblioplex, los comedores y la residencia del Año 0</footer>
+</div>
+</body></html>

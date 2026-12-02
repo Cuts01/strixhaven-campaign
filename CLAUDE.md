@@ -105,7 +105,7 @@ Cada horario es un bloque `{ "day": 1-10, "start": minutos, "end": minutos }`, y
 
 ### `catalog.news[]`
 
-`{ "date", "text" }`: novedades para los jugadores, **la más reciente primero**. Salen en Campaña > Inicio y en el inicio del Panel del Alumno (`scripts/panel/gen.py` las lee de aquí). Cuando cambies algo que los jugadores deban notar, agrega una novedad arriba.
+`{ "date", "text" }`: **avisos del Strixhaven Star**, el periódico de los alumnos. Salen en Campaña > Inicio (tarjeta «Novedades») y en el recuadro del Strixhaven Star del Panel del Alumno (`scripts/panel/gen.py` las lee de aquí). Decisión del DM (2-dic): son **noticias del mundo**, no un registro de cambios: el almuerzo del comedor, los próximos partidos o eventos de los equipos, fiestas grandes, feriados... Van en orden de fecha, la más próxima primero; `date` es la fecha del mundo ("Sábado 19 sep.", "Cada día") y `text` empieza por un titular y dos puntos ("Mage Tower, jornada 1: ..."). **No pongas aquí qué se cambió en la app ni en los documentos.** Nada solo-DM, nada de ganchos de aventura y ningún nombre de líder oculto. Si cambian las fechas o los eventos, actualiza también el número completo en `documentos/strixhaven-star/strixhaven-star.html`.
 
 ### `catalog.docs[]`
 

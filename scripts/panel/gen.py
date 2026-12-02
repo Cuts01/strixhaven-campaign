@@ -9,8 +9,9 @@ OUT = pathlib.Path(sys.argv[3])
 HERE = pathlib.Path(__file__).parent
 e = html.escape
 
-FECHA = "1 de diciembre de 2026"
-# Novedades: viven en campaign.json (catalog.news) para que la app y el panel muestren lo mismo.
+FECHA = "2 de diciembre de 2026"
+# Avisos del Strixhaven Star (noticias del mundo, no cambios de la app): viven en campaign.json (catalog.news)
+# para que la app y el panel muestren lo mismo. El número completo está en documentos/strixhaven-star/.
 NEWS = [(n["date"], n["text"]) for n in CAMP["catalog"].get("news", [])]
 
 # clave -> (archivo dentro de documentos/, modo) ; modo "auto" = alto según contenido, "app" = alto de pantalla con su propio scroll
@@ -30,6 +31,7 @@ FRAMES = {
     "npcs": ("npcs-conocidos/npcs-conocidos.html", "auto"),
     "mapas": ("mapas/mapa-del-campus.html", "auto"),
     "colegios": ("mapas-de-colegios/mapas-de-colegios.html", "auto"),
+    "star": ("strixhaven-star/strixhaven-star.html", "auto"),
 }
 
 # Script que se mete en cada documento: avisa del alto, resuelve enlaces internos (#...) y recibe el tema claro/oscuro.
@@ -109,7 +111,10 @@ guide_html = "".join(
     f'<details class="acc"{" open" if i == 0 else ""}><summary>{e(g["title"])}</summary><div class="acc-b">{paras(g["text"])}</div></details>'
     for i, g in enumerate(CAMP["catalog"]["guide"]))
 rules_html = "".join(f"<li>{e(x)}</li>" for x in CAMP["notes"].split("\n") if x.strip())
-news_html = "".join(f"<li><time>{e(f)}</time><span>{e(t)}</span></li>" for f, t in NEWS[:5])
+def headline(t):  # «Titular: resto» -> titular en negrita
+    h, sep, rest = t.partition(": ")
+    return f"<b>{e(h)}:</b> {e(rest)}" if sep and len(h) <= 60 else e(t)
+news_html = "".join(f"<li><time>{e(f)}</time><span>{headline(t)}</span></li>" for f, t in NEWS)
 
 # ---- Relaciones: personas de NPC's conocidos (nombre + subtítulo) ----
 npc_src = (DOCS_DIR / "npcs-conocidos/npcs-conocidos.html").read_text()

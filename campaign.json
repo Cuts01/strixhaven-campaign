@@ -3877,6 +3877,12 @@
    ],
    "docs": [
     {
+     "title": "The Strixhaven Star",
+     "desc": "El periódico de los alumnos: el menú del comedor, los partidos de Mage Tower, las fiestas y los feriados que vienen.",
+     "path": "documentos/strixhaven-star/strixhaven-star.html",
+     "group": "inicio"
+    },
+    {
      "title": "Evaluación",
      "desc": "Pruebas menores con 2d6, Puntos de Preparación y examen final con d20, más una hoja de seguimiento.",
      "path": "documentos/evaluacion/evaluacion.html",
@@ -3939,112 +3945,32 @@
    ],
    "news": [
     {
-     "date": "2 dic.",
-     "text": "Mapas: ya no sale el bloque con todos los colegios a la vez. Cada colegio tiene su información en su propio mapa (pulsa Lorehold, Prismari, Quandrix, Silverquill o Witherbloom): dónde queda, cómo se llega, sus lugares, caras conocidas y las clases del Año 0 de ese campus."
+     "date": "Cada día",
+     "text": "Almuerzo en el Comedor del Campus Central: de 12:30 a 14:00. Esta decena hay guiso de raíces de Sedgemoor, pan de calabaza y tarta de manzana de Everhold. El sábado y el domingo, brunch hasta las 11:00. Si prefieres el comedor de Gyome, en Witherbloom, cruza Sedgemoor con tiempo: las raciones son enormes."
     },
     {
-     "date": "1 dic.",
-     "text": "Nuevo en Campaña > Horario: «Tareas de cada decena», con lo que toca entregar o hacer en cada curso cada decena y qué día."
+     "date": "Martes 12 sep.",
+     "text": "Feria de clubes: de 10:00 a 16:00 en el Centro de Actividades de la Biblioplex (B14), con el tablón de empleo en la sala B2. A las 20:00, concierto de la Asociación de la Banda de Espectáculos."
     },
     {
-     "date": "1 dic.",
-     "text": "Mapas: el mapa de Strixhaven ya solo dice dónde queda cada colegio. Lo que hay en cada campus está en Mapas > Campus de los colegios."
+     "date": "Arcanes 13 sep.",
+     "text": "Baile de bienvenida: a las 20:00 bajo el Dawnbow, en Archway Commons. Antes, a las 16:00, se cierra el plazo de optativas en el mostrador B4."
     },
     {
-     "date": "1 dic.",
-     "text": "Mapas > Campus de los colegios: ahora salen los cinco colegios, cada uno con su mapa numerado, la lista de lugares, cómo se llega, caras conocidas y las clases del Año 0 de ese campus."
+     "date": "Sábado 19 sep.",
+     "text": "Mage Tower, jornada 1: Lorehold contra Prismari a las 16:00 en el Estadio. Abre la liga entre colegios y los Animadores de la Torre de Magos estrenan coreografía. Ese fin de semana también es la Feria de Otoño de Everhold."
     },
     {
-     "date": "1 dic.",
-     "text": "Guía del Año 0: el Consejo Estudiantil ahora solo lista a sus miembros, y la sección de grupos de aventureros ya no está. Lo demás lo descubres en partida."
+     "date": "Tras el 30 sep.",
+     "text": "Altacosecha: día de fiesta, sin clase. Banquete de la cosecha a las 20:00 en el Comedor del Campus Central, con productos de Sedgemoor. Lo preparan los Magos Estudiantes de la Fe y el Comité de Organización de Eventos."
     },
     {
-     "date": "1 dic.",
-     "text": "Clubes y Mage Tower: ya no se publica quién preside cada club ni quién capitanea cada equipo. Al elegir un club o un equipo en Mi horario (Panel del Alumno) ves quién lo lleva, para saber con quién hablar."
+     "date": "Sábado 9 oct.",
+     "text": "Mage Tower, jornada 2: Quandrix contra Silverquill a las 16:00 en el Estadio."
     },
     {
-     "date": "1 dic.",
-     "text": "Hoja de seguimiento (Panel del Alumno, Horario > Seguimiento): cada curso que agregas ahora muestra sus tareas de cada decena (qué tipo de trabajo y qué día), junto a tus resultados, PP y bonos."
-    },
-    {
-     "date": "1 dic.",
-     "text": "Exámenes finales: el dado extra con el que llegas al final de un curso también cuenta. Con 1d4 ganas +1 extra, con 1d6 un reroll y con 1d6 + 1d4 ambos. Se suma al +1 por cada 3 PP."
-    },
-    {
-     "date": "1 dic.",
-     "text": "Pruebas menores: ya no hay racha por superar la DC por 4. Ahora el dado extra sube cada 3 PP que llevas en ese curso: con 3 PP sumas 1d4, con 6 PP 1d6 y con 9 o más 1d6 + 1d4. Cada 3 PP sigue dando +1 en el final."
-    },
-    {
-     "date": "1 dic.",
-     "text": "Pruebas menores: el doble 6 ya no da 2 PP; ahora ganas 2 PP si tus dos d6 suman 11 o 12. El doble 1 es un problema (el DM decide qué pasa), ya no quita PP. La racha llega como máximo a 1d6 + 1d4, y en una prueba nunca tiras más de 3d6 + 1d4."
-    },
-    {
-     "date": "1 dic.",
-     "text": "Relaciones (Panel del Alumno): ahora puedes añadir docentes (profesorado, decanato, ayudantes y entrenadores) y personal de apoyo del campus, no solo alumnos. Usa los botones Alumnado, Docentes y Personal de apoyo para ver cada lista."
-    },
-    {
-     "date": "1 dic.",
-     "text": "Racha: superar la DC de una prueba menor por 4 o más ya no da un d6 para quedarse con los 2 mejores. Ahora suma un dado extra al total de la siguiente prueba de ese curso, que sube si la racha sigue: 1d4, 1d6, 1d6 + 1d4 y 2d6."
-    },
-    {
-     "date": "1 dic.",
-     "text": "Nueva Hoja de seguimiento en el Panel del Alumno (Horario > Seguimiento): apunta cada prueba menor y los parciales, y la hoja cuenta tus PP, el bonus del final, cómo será tu siguiente prueba y tus Student Dice. También se imprime."
-    },
-    {
-     "date": "1 dic.",
-     "text": "Nuevo Temario del Año 0 (en Horario): el tema de cada curso, decena a decena."
-    },
-    {
-     "date": "1 dic.",
-     "text": "Evaluación: las fechas de cada curso ya dicen qué toca cada decena (práctica, tarea, cuestionario, laboratorio o proyecto)."
-    },
-    {
-     "date": "1 dic.",
-     "text": "Optativas de Nivel 2.º año: no hay límite de cuántas llevar, pero no se recomienda más de una (son pesadas, DC 7). El catálogo, la inscripción y el selector ya lo dicen igual que la app."
-    },
-    {
-     "date": "1 dic.",
-     "text": "Repaso de coherencia: la paga y las becas se cuentan por decena (trabajo 5 gp, media beca 2 gp 5 sp) y la mascota de GEN 120 se cuida todo el curso."
-    },
-    {
-     "date": "1 dic.",
-     "text": "Evaluación: nueva tabla con las fechas de evaluación de cada curso (pruebas menores, parciales y finales). Antes de los descansos de octubre, febrero y mayo se entrega en la última clase de la decena."
-    },
-    {
-     "date": "30 nov.",
-     "text": "Evaluación: cada curso tiene dos skills principales (con proficiency, 3d6 y te quedas los 2 mejores) y alguna de apoyo (con proficiency, +1)."
-    },
-    {
-     "date": "30 nov.",
-     "text": "Nuevos Mapas de los Colegios (en Mapas): los cinco campus lugar por lugar, con dónde se da cada clase del Año 0 y quién lleva cada colegio. Dos clases de Silverquill y el Strixhaven Star pasan al campus de Silverquill."
-    },
-    {
-     "date": "30 nov.",
-     "text": "Tu horario y tu calendario ya marcan los laboratorios, la entrega de cada dracones y los parciales y finales de los dos semestres."
-    },
-    {
-     "date": "30 nov.",
-     "text": "Calendario: ya salen las fiestas y los feriados de Heavenfell (Altacosecha, Día de la Carta, Pleno Invierno…). En Orrithia, solo las fechas que conoce todo el mundo."
-    },
-    {
-     "date": "30 nov.",
-     "text": "Nueva hoja de Evaluación (en Horario): pruebas menores con 2d6, Puntos de Preparación y examen final con d20, con tu hoja de seguimiento."
-    },
-    {
-     "date": "30 nov.",
-     "text": "Los cursos y los clubes duran todo el año: se eligen una vez, en septiembre. El trabajo se puede dejar cuando quieras."
-    },
-    {
-     "date": "30 nov.",
-     "text": "Relaciones: al escribir un nombre salen sugerencias para elegir rápido."
-    },
-    {
-     "date": "30 nov.",
-     "text": "El portal pasa a ser un panel: todo se ve aquí mismo, por pestañas. Nueva pestaña de Relaciones."
-    },
-    {
-     "date": "29 nov.",
-     "text": "Nuevas hojas: Líderes de Clubes y NPC's Conocidos."
+     "date": "26 al 30 oct.",
+     "text": "Descanso de otoño: no hay clase. El sábado 29, Mage Tower, jornada 3: Witherbloom contra Lorehold a las 16:00 (se espera el Estadio lleno). Tras el 30 llega la Fiesta de la Luna, con la vigilia de farolillos a las 21:00 en la Arboleda de Yedora."
     }
    ]
   },
