@@ -9,7 +9,7 @@ OUT = pathlib.Path(sys.argv[3])
 HERE = pathlib.Path(__file__).parent
 e = html.escape
 
-FECHA = "2 de diciembre de 2026"
+FECHA = "7 de diciembre de 2026"
 # Avisos del Strixhaven Star (noticias del mundo, no cambios de la app): viven en campaign.json (catalog.news)
 # para que la app y el panel muestren lo mismo. El número completo está en documentos/strixhaven-star/.
 NEWS = [(n["date"], n["text"]) for n in CAMP["catalog"].get("news", [])]
