@@ -288,6 +288,12 @@ var DOCS=JSON.parse(document.getElementById('docs').textContent);
 var MODES=JSON.parse(document.getElementById('modes').textContent);
 var KNOWN=JSON.parse(document.getElementById('known').textContent);
 var MYCLUBS=JSON.parse(document.getElementById('myclubs').textContent);
+/* Presidencias y capitanías en base64 (no se leen en el código de la página); solo se muestran en lo que el alumno eligió. */
+function unb64(s){if(!s)return '';try{return decodeURIComponent(escape(atob(s)));}catch(_){return '';}}
+MYCLUBS.clubs.forEach(function(c){c.pres=unb64(c.pres);c.vice=unb64(c.vice);});
+MYCLUBS.teams.forEach(function(t){t.cap=unb64(t.cap);t.sub=unb64(t.sub);});
+function myChoice(){var st=null;try{st=JSON.parse(localStorage.getItem('strixhaven-selector-v1')||'null');}catch(_){}
+  return {clubs:(st&&Array.isArray(st.club))?st.club:[],team:st&&st.team||'',job:st&&st.job||''};}
 var DEF={horario:'mi-horario',calendario:'decena',clubes:'mios',relaciones:'mias',mapas:'mapas'};
 var frames={}, cur={tab:'inicio',sub:null};
 var nav=document.querySelector('nav.tabs');
@@ -360,13 +366,26 @@ function renderClubs(){
   box.innerHTML=h||'<p class="note">Todavía no has elegido clubes. Márcalos en Horario &gt; Mi horario y aquí verás cuándo se reúnen, dónde y con quién hablar.</p><p><button class="btn" type="button" data-go-my>Ir a Mi horario</button></p>';
   var b=box.querySelector('[data-go-my]'); if(b)b.addEventListener('click',function(){go('horario/mi-horario');});
 }
-window.addEventListener('storage',function(ev){if(ev.key==='strixhaven-selector-v1'&&cur.sub==='mios')renderClubs();});
+window.addEventListener('storage',function(ev){if(ev.key!=='strixhaven-selector-v1')return;if(cur.sub==='mios')renderClubs();if(addChosen()){save();render();}});
 
 /* ---- Mis relaciones ---- */
 var KEY='strixhaven-panel-relaciones-v1', store=null, canSave=true;
 try{store=JSON.parse(localStorage.getItem(KEY)||'null');}catch(_){canSave=false;}
 if(!store||!Array.isArray(store.people))store={people:[]};
 KNOWN.forEach(function(k){ if(!store.people.some(function(p){return p.name===k.name;})) store.people.push({name:k.name,tag:k.tag,pts:0,note:'',known:true}); });
+/* Conocidos por elección (DM, 7-dic): quien lleva los clubes, el equipo y el trabajo que marcaste en Mi horario
+   se añade solo a tus relaciones (presidencia, vicepresidencia, capitanía, patrocinio, entrenador y jefatura). */
+function addChosen(){var ch=myChoice(),add=[],W=MYCLUBS.who||{};
+  function put(n,tag){if(n&&!add.some(function(x){return x[0]===n;}))add.push([n,tag]);}
+  function first(t){return String(t||'').split('(')[0].trim();}
+  MYCLUBS.clubs.filter(function(c){return ch.clubs.indexOf(c.id)>=0;}).forEach(function(c){
+    put(first(c.pres),'Presidencia · '+c.n);put(first(c.vice),'Vicepresidencia · '+c.n);(W[c.id]||[]).forEach(function(x){put(x[0],x[1]);});});
+  MYCLUBS.teams.filter(function(t){return t.id===ch.team;}).forEach(function(t){
+    put(first(t.cap),'Capitanía · '+t.n);put(first(t.sub),'Cocapitanía · '+t.n);(W[t.id]||[]).forEach(function(x){put(x[0],x[1]);});});
+  if(ch.job)(W[ch.job]||[]).forEach(function(x){put(x[0],x[1]);});
+  var n=0;add.forEach(function(x){if(!store.people.some(function(p){return fold(p.name)===fold(x[0]);})){store.people.push({name:x[0],tag:x[1],pts:0,note:''});n++;}});
+  return n;}
+addChosen();
 function save(){ if(!canSave)return; try{localStorage.setItem(KEY,JSON.stringify(store));}catch(_){canSave=false;warn();} }
 function warn(){document.getElementById('save-off').style.display=canSave?'none':'block';}
 function state(p){return p>0?['f','Amistad']:p<0?['r','Rivalidad']:['n','Conocido'];}

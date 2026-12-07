@@ -9,7 +9,7 @@ OUT = pathlib.Path(sys.argv[3])
 HERE = pathlib.Path(__file__).parent
 e = html.escape
 
-FECHA = "2 de diciembre de 2026"
+FECHA = "7 de diciembre de 2026"
 # Avisos del Strixhaven Star (noticias del mundo, no cambios de la app): viven en campaign.json (catalog.news)
 # para que la app y el panel muestren lo mismo. El número completo está en documentos/strixhaven-star/.
 NEWS = [(n["date"], n["text"]) for n in CAMP["catalog"].get("news", [])]
@@ -125,10 +125,18 @@ assert known, "no se encontraron personas en NPC's conocidos"
 PJ = ["Liora Rosethorn", "Bastian Everhart", "Barty", "Fern Berry", "Pispirus Nais", "Luka Doe"]
 TITLES = r"^(Profesor(?:a|es|as)?|Decan(?:o|a|os|as)|Instructor(?:a)?|Entrenador(?:a)?)\s+"
 people = {}
+# Conocidos por elección (DM, 7-dic): quién lleva cada club, equipo y trabajo, para añadirlo a «Mis relaciones» del alumno
+# que lo eligió. Las presidencias y capitanías ocultas se añaden en el navegador, desde los datos del selector.
+CHOICE = None
+bychoice = {}
 def add(name, role):
     name = re.sub(r"\s+", " ", name).strip(" .;,")
     if len(name) < 3 or len(name) > 60 or not name[0].isupper():
         return
+    if CHOICE:
+        w = bychoice.setdefault(CHOICE, [])
+        if [name, role] not in w:
+            w.append([name, role])
     r = people.setdefault(name, [])
     if role not in r:
         r.append(role)
@@ -159,16 +167,29 @@ for c in cat["courses"]:
     staff(parts[0], f"Profesorado · {c['code']}")
     for a in parts[1:]:
         staff(a, f"Ayudante · {c['code']}")
+# Líderes ocultos: en las sugerencias solo van los que el DM reveló (catalog.leaders.revealed); el resto, solo a quien elige.
+LEAD = cat.get("leaders") or {}
+REV = set(LEAD.get("revealed") or [])
+def unb64(x):
+    return base64.b64decode(x).decode("utf-8") if x else ""
+def lead(kind, id_, role, plain):
+    if not ("*" in REV or id_ in REV or f"{id_}.{role}" in REV):
+        return ""
+    return plain or unb64(((LEAD.get(kind) or {}).get(id_) or {}).get(role, ""))
 for c in cat["clubs"]:
-    student(c.get("president"), f"Presidencia · {c['name']}")
-    student(c.get("vice"), f"Vicepresidencia · {c['name']}")
-    staff(c.get("sponsor"), f"Patrocina · {c['name']}")
+    student(lead("clubs", c["id"], "president", c.get("president")), f"Presidencia · {c['name']}")
+    student(lead("clubs", c["id"], "vice", c.get("vice")), f"Vicepresidencia · {c['name']}")
+    CHOICE = c["id"]; staff(c.get("sponsor"), f"Patrocina · {c['name']}"); CHOICE = None
 for t in cat["teams"]:
-    student(t.get("captain"), f"Capitanía · {t['name']}")
-    student(t.get("vice"), f"Cocapitanía · {t['name']}")
-    staff(t.get("coach"), f"Entrena · {t['name']}")
+    student(lead("teams", t["id"], "captain", t.get("captain")), f"Capitanía · {t['name']}")
+    student(lead("teams", t["id"], "vice", t.get("vice")), f"Cocapitanía · {t['name']}")
+    CHOICE = t["id"]; staff(t.get("coach"), f"Entrena · {t['name']}"); CHOICE = None
 for j in cat["jobs"]:
-    staff(j.get("boss"), f"Jefatura · {j['name']}")
+    # «Profesora Willowdusk; Morrow Pike es el jefe de cuadrilla», «Cleaner, el autómata…, y la treant Yedora»: todos los responsables
+    CHOICE = j["id"]
+    for seg in re.split(r";|,\s*y\s+", j.get("boss") or ""):
+        staff(re.sub(r"^(?:la|el)\s+(?:treant\s+)?", "", seg.strip()), f"Jefatura · {j['name']}")
+    CHOICE = None
 # Decanato y profesores que ya salen en «Campus de los colegios» (tabla «El decanato y algún profesor conocido»)
 COL = {"lor": "Lorehold", "pri": "Prismari", "qua": "Quandrix", "sil": "Silverquill", "wit": "Witherbloom"}
 mc = (DOCS_DIR / "mapas-de-colegios/mapas-de-colegios.html").read_text()
@@ -211,7 +232,9 @@ suggest = [{"name": n, "tag": " / ".join(order(r)[:2]) + (" …" if len(r) > 2 e
 _sel = (DOCS_DIR / "cursos/selector-de-horario.html").read_text()
 _sd = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', _sel, re.S).group(1))
 myclubs = {"clubs": [{k: c.get(k) for k in ("id", "n", "cat", "when", "where", "spon", "sk", "desc", "pres", "vice", "ev")} for c in _sd["clubs"]],
-           "teams": [{k: c.get(k) for k in ("id", "n", "col", "when", "coach", "masc", "cap", "sub", "desc", "ev")} for c in _sd["teams"]]}
+           "teams": [{k: c.get(k) for k in ("id", "n", "col", "when", "coach", "masc", "cap", "sub", "desc", "ev")} for c in _sd["teams"]],
+           "jobs": [{"id": j["id"], "n": j["n"]} for j in _sd["jobs"]],
+           "who": bychoice}
 tpl = (HERE / "tpl.html").read_text()
 page = (tpl.replace("%%FECHA%%", FECHA)
         .replace("%%NEWS%%", news_html)

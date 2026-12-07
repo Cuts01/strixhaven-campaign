@@ -978,6 +978,71 @@
            }
           }
          }
+        },
+        "leaders": {
+         "default": {
+          "revealed": [],
+          "clubs": {},
+          "teams": {}
+         },
+         "type": "object",
+         "properties": {
+          "revealed": {
+           "default": [],
+           "description": "Líderes visibles para todos: \"*\", \"c3\", \"c3.president\", \"t1.captain\"...",
+           "type": "array",
+           "items": {
+            "type": "string",
+            "maxLength": 60
+           }
+          },
+          "clubs": {
+           "default": {},
+           "description": "id del club -> { president, vice } en base64",
+           "type": "object",
+           "propertyNames": {
+            "type": "string"
+           },
+           "additionalProperties": {
+            "type": "object",
+            "properties": {
+             "president": {
+              "default": "",
+              "type": "string",
+              "maxLength": 400
+             },
+             "vice": {
+              "default": "",
+              "type": "string",
+              "maxLength": 400
+             }
+            }
+           }
+          },
+          "teams": {
+           "default": {},
+           "description": "id del equipo -> { captain, vice } en base64",
+           "type": "object",
+           "propertyNames": {
+            "type": "string"
+           },
+           "additionalProperties": {
+            "type": "object",
+            "properties": {
+             "captain": {
+              "default": "",
+              "type": "string",
+              "maxLength": 400
+             },
+             "vice": {
+              "default": "",
+              "type": "string",
+              "maxLength": 400
+             }
+            }
+           }
+          }
+         }
         }
        }
       },
