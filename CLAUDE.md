@@ -60,9 +60,9 @@ Cada horario es un bloque `{ "day": 1-10, "start": minutos, "end": minutos }`, y
 | `scholarshipReplacesJob` | Si la beca impide tener trabajo. |
 | `teamGivesDie`, `teamPerk` | Si Mage Tower da Student Die y qué da en su lugar. |
 | `teamScholarship`, `otherScholarship` | Textos de las becas. |
-| `classDC`, `collegeDC`, `level2DC`, `checkDice` | Pruebas menores: DC de Estudios Generales (3), de las optativas de colegio (5) y de Nivel 2.º año (7), y dados ("2d6"). |
-| `prepPoints`, `ppStep`, `ppMax` | Puntos de Preparación: si están activos (`true`), cada éxito da 1 PP y cada `ppStep` (3) PP suman +1 al final, hasta `ppMax` (+3). La app trae un registro de PP por curso. |
-| `finalDC`, `collegeFinalDC`, `level2FinalDC` | DC de los exámenes finales (12, 15 y 17). |
+| `classDC`, `collegeDC`, `level2DC`, `checkDice` | Pruebas menores: DC de Estudios Generales, de las optativas de colegio y de Nivel 2.º año, y dados. **Ahora en `0` y `""`: las reglas de evaluación están ocultas (ver abajo).** |
+| `prepPoints`, `ppStep`, `ppMax` | Puntos de Preparación: si están activos (`true`), cada éxito da PP y cada `ppStep` PP suman +1 al final, hasta `ppMax`. **Ahora `false` / `0`: ocultos.** |
+| `finalDC`, `collegeFinalDC`, `level2FinalDC` | DC de los exámenes finales. **Ahora en `0`: ocultas.** |
 | `studyDice` | Dados de estudio del sistema anterior. Vacío (`[]`) porque ahora se usan PP. |
 | `pay` | Texto del pago de los trabajos. |
 
@@ -136,6 +136,10 @@ La app ya no muestra `documentos/panel-del-alumno/panel-del-alumno.html`: tiene 
 ### `catalog.dayTypes`
 
 10 textos, uno por día: "Clases", "Sin clase" o "Libre".
+
+### Reglas de evaluación ocultas
+
+Decisión del DM (7-dic): **las reglas de evaluación (dados, DC, Puntos de Preparación, cómo se califica el final) no se publican** hasta que el DM las revele, cuando lleguen las evaluaciones. Mientras tanto, en este repo solo van las **fechas** de evaluación (`documentos/evaluacion/`, `documentos/tareas/`, eventos). No pongas reglas, dados ni DC en `notes`, `guide`, `events`, `rules` ni en `documentos/`. La versión completa la guarda el DM fuera del repo.
 
 ## Qué NO va en este archivo
 

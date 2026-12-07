@@ -25,8 +25,7 @@ En la carpeta [`documentos/`](documentos/). Los `.html` se abren en el navegador
 | [`calendario-decenal/`](documentos/calendario-decenal/) | La decena de 10 días, el calendario del curso 4565–4566 y qué días hay clase, cuáles no y cuáles son libres. |
 | [`calendario-de-orrithia/`](documentos/calendario-de-orrithia/) | Fiestas, ferias y eventos conocidos de Orrithia a lo largo del año. |
 | [`cursos/`](documentos/cursos/) | Catálogo de cursos, hoja de inscripción del Año 0 y el selector de horario interactivo. |
-| [`evaluacion/`](documentos/evaluacion/) | Cómo se te evalúa: pruebas menores con 2d6, Puntos de Preparación y examen final con d20, más una hoja de seguimiento que se guarda en tu navegador. |
-| [`seguimiento/`](documentos/seguimiento/) | Hoja de seguimiento: apunta cada prueba menor y cuenta tus Puntos de Preparación, el bonus del final y tus Student Dice (se guarda en tu navegador; también se imprime). |
+| [`evaluacion/`](documentos/evaluacion/) | Fechas de evaluación: cuándo te evalúan en cada curso (pruebas menores de cada decena, parciales y finales). Cómo se califica lo explicará el DM cuando lleguen las evaluaciones. |
 | [`temario/`](documentos/temario/) | Temario del Año 0: el tema de cada curso, decena a decena (HTML y PDF). |
 | [`tareas/`](documentos/tareas/) | Tareas de cada decena: qué se entrega o se hace en cada curso cada decena y qué día (sin temas). |
 | [`planificador/`](documentos/planificador/) | Planificador decenal para apuntar clases, clubes, trabajo y estudio (A4 apaisado). |

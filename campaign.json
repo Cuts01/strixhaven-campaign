@@ -5,7 +5,7 @@
   "id": "strixhaven-4565-ano0",
   "name": "Strixhaven · Año 0",
   "dm": "",
-  "notes": "Año 0 · Estudios Generales · curso 4565-4566 AR (primer semestre, otoño de 4565).\nObligatorias: GEN 101, GEN 102 y GEN 103 (ya inscrito).\nOptativas: de 1 a 3. Las de Nivel 2.º año no tienen límite, pero no se recomiendan (DC 7).\nOptativas y clubes se eligen una vez, en septiembre, y duran todo el año, hasta junio.\nEvaluación: pruebas menores (tareas, quizzes, laboratorios) con 2d6 sin modificador: DC 3 en las GEN, 5 en las optativas de colegio y 7 en las de Nivel 2.º año. Con proficiency en una skill principal del curso, 3d6 y te quedas con los 2 mejores; en una skill de apoyo, +1.\nCada éxito = 1 Punto de Preparación (PP), y 2 PP si tus dos d6 suman 11 o 12; doble 1 = un problema. Cada 3 PP: un dado extra en las pruebas menores (1d4, luego 1d6, luego 1d6 + 1d4) y +1 en el examen final (máximo +3). En el final, el dado extra con el que llegas da además: 1d4 = +1 extra; 1d6 = 1 reroll; 1d6 + 1d4 = ambos. Máximo 3d6 + 1d4 por prueba.\nExámenes finales (enero y junio): 1d20 + tu modificador de la skill + bonus de PP, DC 12 / 15 / 17 según el nivel del curso.\nClubes: hasta 3 (el equipo de Mage Tower cuenta como uno; no da Student Die, da un favor).\nTrabajo: uno como máximo, 5 gp por decena; puedes dejarlo cuando quieras.\nBecas: Mage Tower es el único deporte con beca completa; los demás deportes dan media beca (2 gp 5 sp por decena).\nAlgunos cursos dan media proficiency en una skill si te va bien.\nMeses de 30 días. Todo confirmado por el DM.",
+  "notes": "Año 0 · Estudios Generales · curso 4565-4566 AR (primer semestre, otoño de 4565).\nObligatorias: GEN 101, GEN 102 y GEN 103 (ya inscrito).\nOptativas: de 1 a 3. Las de Nivel 2.º año no tienen límite, pero no se recomiendan.\nOptativas y clubes se eligen una vez, en septiembre, y duran todo el año, hasta junio.\nEvaluación: cada curso tiene una prueba menor por decena (tarea, quiz, laboratorio o proyecto), parciales a finales de noviembre y de marzo, y exámenes finales a finales de enero y de junio. Las fechas de cada curso están en la hoja de Evaluación; cómo se califican lo explicará el DM cuando lleguen las evaluaciones.\nClubes: hasta 3 (el equipo de Mage Tower cuenta como uno; no da Student Die, da un favor).\nTrabajo: uno como máximo, 5 gp por decena; puedes dejarlo cuando quieras.\nBecas: Mage Tower es el único deporte con beca completa; los demás deportes dan media beca (2 gp 5 sp por decena).\nAlgunos cursos dan media proficiency en una skill si te va bien.\nMeses de 30 días. Todo confirmado por el DM.",
   "strixhaven": true,
   "calendar": {
    "dayNames": [
@@ -127,7 +127,7 @@
     "week": 1,
     "day": 8,
     "title": "Laboratorios y entrega de la decena (prueba menor de cada curso)",
-    "notes": "Jueves: estudio y horas de despacho (quitan el −1 de una prueba fallada). Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor de 2d6 por curso."
+    "notes": "Jueves: estudio y horas de despacho. Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor por curso."
    },
    {
     "id": "ev-hf-feria-de-otono-de-everhold",
@@ -141,7 +141,7 @@
     "week": 2,
     "day": 8,
     "title": "Laboratorios y entrega de la decena (prueba menor de cada curso)",
-    "notes": "Jueves: estudio y horas de despacho (quitan el −1 de una prueba fallada). Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor de 2d6 por curso."
+    "notes": "Jueves: estudio y horas de despacho. Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor por curso."
    },
    {
     "id": "ev-fiesta-altacosecha",
@@ -169,7 +169,7 @@
     "week": 3,
     "day": 8,
     "title": "Laboratorios y entrega de la decena (prueba menor de cada curso)",
-    "notes": "Jueves: estudio y horas de despacho (quitan el −1 de una prueba fallada). Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor de 2d6 por curso."
+    "notes": "Jueves: estudio y horas de despacho. Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor por curso."
    },
    {
     "id": "ev-examen-gen101-s3",
@@ -183,7 +183,7 @@
     "week": 4,
     "day": 8,
     "title": "Laboratorios y entrega de la decena (prueba menor de cada curso)",
-    "notes": "Jueves: estudio y horas de despacho (quitan el −1 de una prueba fallada). Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor de 2d6 por curso."
+    "notes": "Jueves: estudio y horas de despacho. Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor por curso."
    },
    {
     "id": "ev-entrega-s5",
@@ -211,7 +211,7 @@
     "week": 6,
     "day": 8,
     "title": "Laboratorios y entrega de la decena (prueba menor de cada curso)",
-    "notes": "Jueves: estudio y horas de despacho (quitan el −1 de una prueba fallada). Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor de 2d6 por curso."
+    "notes": "Jueves: estudio y horas de despacho. Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor por curso."
    },
    {
     "id": "ev-hf-dia-de-la-carta",
@@ -225,21 +225,21 @@
     "week": 7,
     "day": 8,
     "title": "Laboratorios y entrega de la decena (prueba menor de cada curso)",
-    "notes": "Jueves: estudio y horas de despacho (quitan el −1 de una prueba fallada). Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor de 2d6 por curso."
+    "notes": "Jueves: estudio y horas de despacho. Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor por curso."
    },
    {
     "id": "ev-entrega-s8",
     "week": 8,
     "day": 8,
     "title": "Laboratorios y entrega de la decena (prueba menor de cada curso)",
-    "notes": "Jueves: estudio y horas de despacho (quitan el −1 de una prueba fallada). Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor de 2d6 por curso. Esta decena hay parciales el sábado y el domingo."
+    "notes": "Jueves: estudio y horas de despacho. Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor por curso. Esta decena hay parciales el sábado y el domingo."
    },
    {
     "id": "ev-fin-semestre",
     "week": 8,
     "day": 9,
     "title": "Parciales del primer semestre (sábado 29 y domingo 30 de noviembre)",
-    "notes": "Cuentan como una prueba menor doble: dos tiradas de 2d6. En GEN 101 (Fisiologías Mágicas), en lugar del parcial hay un examen especial de la profesora Lang."
+    "notes": "Parcial de cada curso. En GEN 101 (Fisiologías Mágicas), en lugar del parcial hay un examen especial de la profesora Lang."
    },
    {
     "id": "ev-vacaciones-invierno",
@@ -281,28 +281,28 @@
     "week": 12,
     "day": 8,
     "title": "Laboratorios y entrega de la decena (prueba menor de cada curso)",
-    "notes": "Jueves: estudio y horas de despacho (quitan el −1 de una prueba fallada). Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor de 2d6 por curso."
+    "notes": "Jueves: estudio y horas de despacho. Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor por curso."
    },
    {
     "id": "ev-entrega-s13",
     "week": 13,
     "day": 8,
     "title": "Laboratorios y entrega de la decena (prueba menor de cada curso)",
-    "notes": "Jueves: estudio y horas de despacho (quitan el −1 de una prueba fallada). Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor de 2d6 por curso."
+    "notes": "Jueves: estudio y horas de despacho. Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor por curso."
    },
    {
     "id": "ev-entrega-s14",
     "week": 14,
     "day": 8,
     "title": "Laboratorios y entrega de la decena (prueba menor de cada curso)",
-    "notes": "Jueves: estudio y horas de despacho (quitan el −1 de una prueba fallada). Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor de 2d6 por curso. Esta decena hay exámenes finales el sábado y el domingo."
+    "notes": "Jueves: estudio y horas de despacho. Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor por curso. Esta decena hay exámenes finales el sábado y el domingo."
    },
    {
     "id": "ev-finales-s1",
     "week": 14,
     "day": 9,
     "title": "Finales del primer semestre (sábado 29 y domingo 30 de enero)",
-    "notes": "1d20 + skill + bonus de Puntos de Preparación. Detalle en la hoja de Evaluación."
+    "notes": "Examen final de cada curso. Fechas en la hoja de Evaluación."
    },
    {
     "id": "ev-inicio-s2",
@@ -316,7 +316,7 @@
     "week": 15,
     "day": 8,
     "title": "Laboratorios y entrega de la decena (prueba menor de cada curso)",
-    "notes": "Jueves: estudio y horas de despacho (quitan el −1 de una prueba fallada). Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor de 2d6 por curso."
+    "notes": "Jueves: estudio y horas de despacho. Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor por curso."
    },
    {
     "id": "ev-entrega-s16",
@@ -344,14 +344,14 @@
     "week": 17,
     "day": 8,
     "title": "Laboratorios y entrega de la decena (prueba menor de cada curso)",
-    "notes": "Jueves: estudio y horas de despacho (quitan el −1 de una prueba fallada). Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor de 2d6 por curso."
+    "notes": "Jueves: estudio y horas de despacho. Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor por curso."
    },
    {
     "id": "ev-entrega-s18",
     "week": 18,
     "day": 8,
     "title": "Laboratorios y entrega de la decena (prueba menor de cada curso)",
-    "notes": "Jueves: estudio y horas de despacho (quitan el −1 de una prueba fallada). Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor de 2d6 por curso."
+    "notes": "Jueves: estudio y horas de despacho. Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor por curso."
    },
    {
     "id": "ev-hf-consejo-de-primavera-de-la-corona",
@@ -365,21 +365,21 @@
     "week": 19,
     "day": 8,
     "title": "Laboratorios y entrega de la decena (prueba menor de cada curso)",
-    "notes": "Jueves: estudio y horas de despacho (quitan el −1 de una prueba fallada). Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor de 2d6 por curso."
+    "notes": "Jueves: estudio y horas de despacho. Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor por curso."
    },
    {
     "id": "ev-entrega-s20",
     "week": 20,
     "day": 8,
     "title": "Laboratorios y entrega de la decena (prueba menor de cada curso)",
-    "notes": "Jueves: estudio y horas de despacho (quitan el −1 de una prueba fallada). Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor de 2d6 por curso. Esta decena hay parciales el sábado y el domingo."
+    "notes": "Jueves: estudio y horas de despacho. Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor por curso. Esta decena hay parciales el sábado y el domingo."
    },
    {
     "id": "ev-parciales-s2",
     "week": 20,
     "day": 9,
     "title": "Parciales del segundo semestre (sábado 29 y domingo 30 de marzo)",
-    "notes": "Cuentan como una prueba menor doble: dos tiradas de 2d6. En GEN 101 (Fisiologías Mágicas), en lugar del parcial hay un examen especial de la profesora Lang."
+    "notes": "Parcial de cada curso. En GEN 101 (Fisiologías Mágicas), en lugar del parcial hay un examen especial de la profesora Lang."
    },
    {
     "id": "ev-fiesta-hierbaverde",
@@ -421,28 +421,28 @@
     "week": 22,
     "day": 8,
     "title": "Laboratorios y entrega de la decena (prueba menor de cada curso)",
-    "notes": "Jueves: estudio y horas de despacho (quitan el −1 de una prueba fallada). Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor de 2d6 por curso."
+    "notes": "Jueves: estudio y horas de despacho. Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor por curso."
    },
    {
     "id": "ev-entrega-s23",
     "week": 23,
     "day": 8,
     "title": "Laboratorios y entrega de la decena (prueba menor de cada curso)",
-    "notes": "Jueves: estudio y horas de despacho (quitan el −1 de una prueba fallada). Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor de 2d6 por curso."
+    "notes": "Jueves: estudio y horas de despacho. Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor por curso."
    },
    {
     "id": "ev-entrega-s24",
     "week": 24,
     "day": 8,
     "title": "Laboratorios y entrega de la decena (prueba menor de cada curso)",
-    "notes": "Jueves: estudio y horas de despacho (quitan el −1 de una prueba fallada). Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor de 2d6 por curso."
+    "notes": "Jueves: estudio y horas de despacho. Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor por curso."
    },
    {
     "id": "ev-entrega-s25",
     "week": 25,
     "day": 8,
     "title": "Laboratorios y entrega de la decena (prueba menor de cada curso)",
-    "notes": "Jueves: estudio y horas de despacho (quitan el −1 de una prueba fallada). Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor de 2d6 por curso."
+    "notes": "Jueves: estudio y horas de despacho. Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor por curso."
    },
    {
     "id": "ev-entrega-s26",
@@ -463,28 +463,28 @@
     "week": 27,
     "day": 8,
     "title": "Laboratorios y entrega de la decena (prueba menor de cada curso)",
-    "notes": "Jueves: estudio y horas de despacho (quitan el −1 de una prueba fallada). Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor de 2d6 por curso."
+    "notes": "Jueves: estudio y horas de despacho. Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor por curso."
    },
    {
     "id": "ev-entrega-s28",
     "week": 28,
     "day": 8,
     "title": "Laboratorios y entrega de la decena (prueba menor de cada curso)",
-    "notes": "Jueves: estudio y horas de despacho (quitan el −1 de una prueba fallada). Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor de 2d6 por curso."
+    "notes": "Jueves: estudio y horas de despacho. Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor por curso."
    },
    {
     "id": "ev-entrega-s29",
     "week": 29,
     "day": 8,
     "title": "Laboratorios y entrega de la decena (prueba menor de cada curso)",
-    "notes": "Jueves: estudio y horas de despacho (quitan el −1 de una prueba fallada). Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor de 2d6 por curso. Esta decena hay exámenes finales el sábado y el domingo."
+    "notes": "Jueves: estudio y horas de despacho. Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor por curso. Esta decena hay exámenes finales el sábado y el domingo."
    },
    {
     "id": "ev-finales-s2",
     "week": 29,
     "day": 9,
     "title": "Exámenes finales del curso (sábado 29 y domingo 30 de junio)",
-    "notes": "1d20 + skill + bonus de Puntos de Preparación. Detalle en la hoja de Evaluación."
+    "notes": "Examen final de cada curso. Fechas en la hoja de Evaluación."
    },
    {
     "id": "ev-fiesta-pleno-verano",
@@ -531,16 +531,16 @@
     "jobUsesClubSlot": false,
     "scholarshipReplacesJob": true,
     "pay": "5 gp por decena",
-    "classDC": 3,
-    "collegeDC": 5,
-    "level2DC": 7,
-    "checkDice": "2d6",
-    "prepPoints": true,
+    "classDC": 0,
+    "collegeDC": 0,
+    "level2DC": 0,
+    "checkDice": "",
+    "prepPoints": false,
     "ppStep": 3,
-    "ppMax": 3,
-    "finalDC": 12,
-    "collegeFinalDC": 15,
-    "level2FinalDC": 17,
+    "ppMax": 0,
+    "finalDC": 0,
+    "collegeFinalDC": 0,
+    "level2FinalDC": 0,
     "studyDice": [],
     "teamGivesDie": false,
     "teamPerk": "En vez de Student Die da un mini boon o «favor» que define el DM.",
@@ -3360,7 +3360,7 @@
     },
     {
      "title": "Evaluación: pruebas menores y exámenes",
-     "text": "Cada curso tiene una prueba menor por decena (tarea, quiz o laboratorio), que se entrega el dracones. El DM te dice qué skill usa.\nPruebas menores: 2d6 sin sumar ningún modificador. DC 3 en las GEN (Año 0), DC 5 en las optativas de colegio (Año 1) y DC 7 en las de Nivel 2.º año. Cada curso tiene dos skills principales (las del examen) y alguna de apoyo. Si tienes proficiency en una principal, tiras 3d6 y te quedas con los 2 mejores; si la tienes en una de apoyo, sumas +1. Puedes sumar un Student Die (d4) si vale para esa skill.\nCada éxito te da 1 Punto de Preparación (PP) en ese curso. Si tus dos d6 (los que te quedas) suman 11 o 12, ganas 2 PP; doble 1 = un problema, pasa algo que decide el DM. Cada 3 PP en ese curso, tus pruebas menores suman un dado extra al total: con 3 PP, 1d4; con 6 PP, 1d6; con 9 o más, 1d6 + 1d4 (máximo); en una prueba nunca tiras más de 3d6 + 1d4 en total; en el final, si llegas con 1d4 ganas +1 extra, con 1d6 un reroll y con 1d6 + 1d4 ambos; si fallas, la siguiente lleva −1 (se quita yendo a las horas de despacho del jueves).\nLos parciales (29 y 30 de noviembre y de marzo) son una prueba menor doble.\nExámenes finales (29 y 30 de enero y de junio): la víspera estudias (una prueba libre: si sale bien, 1 reroll; noche en vela = 2 rerolls y 1 nivel de exhaustion; en grupo, advantage). El examen son dos pruebas de 1d20 + tu modificador de la skill (con proficiency) + bonus de PP (3 PP = +1, 6 = +2, 9 = +3) + Student Die. DC 12 (Año 0), 15 (Año 1) o 17 (Nivel 2.º año).\nNinguna superada: suspenso (tutorías, sin clubes ni trabajo hasta aprobar otro examen). Una: aprobado y 1 Student Die. Dos: sobresaliente y 2 Student Dice. Después del final, los PP vuelven a 0.\nAlgunos cursos dan una recompensa si los apruebas en junio. Todo el detalle y tu hoja de seguimiento, en la pestaña Horario > Evaluación del Panel del Alumno."
+     "text": "Cada curso tiene una prueba menor por decena (una práctica, una tarea, un quiz, un laboratorio o un proyecto), que se hace o se entrega el dracones. Si el dracones cae en un descanso, se entrega en la última clase de la decena.\nParciales: sábado 29 y domingo 30 de noviembre y de marzo.\nExámenes finales: sábado 29 y domingo 30 de enero y de junio.\nLas fechas de cada curso están en la pestaña Horario > Evaluación. Cómo se califican las pruebas y los exámenes lo explicará el DM cuando lleguen las evaluaciones.\nAlgunos cursos dan una recompensa si los apruebas en junio."
     },
     {
      "title": "Clubes",
@@ -3884,7 +3884,7 @@
     },
     {
      "title": "Evaluación",
-     "desc": "Pruebas menores con 2d6, Puntos de Preparación y examen final con d20, más una hoja de seguimiento.",
+     "desc": "Cuándo te evalúan en cada curso: pruebas menores de cada decena, parciales y exámenes finales.",
      "path": "documentos/evaluacion/evaluacion.html",
      "group": "horario"
     },
