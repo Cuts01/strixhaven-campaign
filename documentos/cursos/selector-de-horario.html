@@ -377,7 +377,7 @@ footer { margin-top: 26px; padding-top: 8px; border-top: 3px double var(--gold);
     var ACA = { kind: "req", n: "Estudios" };
     evs.push({ d: 6, txt: "Estudio y horas de despacho de los profesores", it: ACA });
     evs.push({ d: 7, txt: "Laboratorios: turno con cada docente", it: ACA });
-    evs.push({ d: 8, txt: "Laboratorios y entrega: una prueba menor (2d6) por curso", it: ACA });
+    evs.push({ d: 8, txt: "Laboratorios y entrega: una prueba menor por curso", it: ACA });
     chosen().forEach(function (it) { (it.ev || []).forEach(function (e) { evs.push({ d: e[0], txt: e[1], it: it }); }); });
     st.turns.forEach(function (id) { var o = byId[id]; if (o.s == null) evs.push({ d: o.d, txt: o.lab + " (hora a convenir)", it: o.job }); });
     DAYS.forEach(function (d) {
