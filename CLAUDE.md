@@ -122,6 +122,17 @@ La app lee el HTML y se queda con el contenido: títulos, párrafos, listas, tab
 
 La app ya no muestra `documentos/panel-del-alumno/panel-del-alumno.html`: tiene sus mismas pestañas (Inicio, Horario, Calendario, Clubes, Relaciones, Mapas) con los datos de este archivo y los documentos de `docs`. El panel sigue sirviendo para abrirlo suelto en el navegador; regenéralo como dice la sección de `documentos/`.
 
+### `catalog.leaders` (líderes ocultos)
+
+```
+"leaders": { "revealed": [], "clubs": { "c0": { "president": "<base64>", "vice": "<base64>" } }, "teams": { "t0": { "captain": "<base64>", "vice": "<base64>" } } }
+```
+
+- Nombres de presidencia y vicepresidencia de cada club y de capitanía y cocapitanía de cada equipo de Mage Tower, en **base64 de UTF-8** (`python3 -c "import base64;print(base64.b64encode('Nombre'.encode()).decode())"`). No es un secreto de verdad: solo evita que se lean de un vistazo en el JSON público.
+- Cada alumno ve los de los clubes y el equipo que eligió. Para que el DM los haga visibles a todos, añade a `revealed`: `"*"` (todos), `"c3"` (los dos de ese club), `"c3.president"`, `"c3.vice"`, `"t1.captain"` o `"t1.vice"`.
+- Las claves son los `id` de `clubs` y `teams`. Si cambia un líder, cambia el base64 aquí **y** en el selector de horario (se genera desde la carpeta del DM; `revealed` también va en su `revelados.json`), y regenera el panel.
+- La app necesita la versión de DnDSheet que lee `leaders` (`withLeaders` y `knownFromChoices` en `src/lib/rules/schedule.ts`); las versiones anteriores lo ignoran y no muestran ningún líder.
+
 ### `catalog.dayTypes`
 
 10 textos, uno por día: "Clases", "Sin clase" o "Libre".
@@ -160,7 +171,7 @@ Guarda las versiones **para alumnos** de los documentos de la campaña (HTML y P
 
 - Solo material que los jugadores puedan ver: nada de notas del DM, motivaciones, secretos, ganchos de trama ni fichas de personajes.
 - **Nada de PNJ** (directorios de alumnos o profesores, galería, descripciones, dónde se les ve, rumores). La única excepción es `documentos/npcs-conocidos/`, que el DM va llenando poco a poco: añade a alguien solo cuando el DM lo pida, con lo que el DM indique que se revela.
-- Los nombres que ya salen en `campaign.json` (profesores de cada curso, patrocinadores de clubes, entrenadores) se pueden quedar. Decisión del DM (1-dic): la presidencia y vicepresidencia de los clubes y la capitanía y cocapitanía de Mage Tower **solo se ven en lo que el alumno elige**; el resto queda oculto hasta que el DM los presente o diga que sean visibles. Como la app aún no sabe filtrarlas, en `campaign.json` van vacías (`president`, `vice`, `captain`). El selector de horario (`documentos/cursos/selector-de-horario.html`) las muestra solo al marcar el club o el equipo. Decisión del DM (2-dic): cada jugador ve **solo la información de sus clubes** (y de Mage Tower solo si lo eligió): no hay hoja con todos los clubes en `documentos/` ni en `catalog.docs`; el Panel tiene «Mis clubes», que lee lo marcado en Mi horario.
+- Los nombres que ya salen en `campaign.json` (profesores de cada curso, patrocinadores de clubes, entrenadores) se pueden quedar. Decisión del DM (1-dic): la presidencia y vicepresidencia de los clubes y la capitanía y cocapitanía de Mage Tower **solo se ven en lo que el alumno elige**; el resto queda oculto hasta que el DM los presente o diga que sean visibles. Por eso `president`, `vice` y `captain` de cada club o equipo van **vacíos** y los nombres viven en `catalog.leaders`, en base64 (ver abajo): la app, el selector de horario (`documentos/cursos/selector-de-horario.html`) y el Panel solo los muestran en lo que el alumno eligió, más los que el DM revela en `catalog.leaders.revealed`. Decisión del DM (7-dic): quien lleva los clubes, el equipo y el trabajo que elige cada alumno (presidencia, vicepresidencia, capitanía, patrocinio, entrenador y jefatura) le sale como conocido en Relaciones. Decisión del DM (2-dic): cada jugador ve **solo la información de sus clubes** (y de Mage Tower solo si lo eligió): no hay hoja con todos los clubes en `documentos/` ni en `catalog.docs`; el Panel tiene «Mis clubes», que lee lo marcado en Mi horario.
 - Al añadir o quitar un documento, actualiza la tabla del `README.md`.
 - No subas PDF de libros oficiales (copyright).
 - `documentos/panel-del-alumno/panel-del-alumno.html` junta todos los documentos en una página con pestañas. Si cambias cualquier documento, `campaign.json` (notas, guía o eventos) o `npcs-conocidos/`, regenéralo con `python3 scripts/panel/gen.py documentos campaign.json documentos/panel-del-alumno/panel-del-alumno.html`. Para añadir un documento al panel, añádelo a `FRAMES` en `scripts/panel/gen.py` y su botón en `scripts/panel/tpl.html`. Todo debe verse dentro del panel: nada de enlaces que abran pestañas nuevas.

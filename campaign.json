@@ -3966,7 +3966,198 @@
      "date": "26 al 30 oct.",
      "text": "Descanso de otoño: no hay clase. El sábado 29, Mage Tower, jornada 3: Witherbloom contra Lorehold a las 16:00 (se espera el Estadio lleno). Tras el 30 llega la Fiesta de la Luna, con la vigilia de farolillos a las 21:00 en la Arboleda de Yedora."
     }
-   ]
+   ],
+   "leaders": {
+    "revealed": [],
+    "clubs": {
+     "c0": {
+      "president": "VGhpc3RsZSBHbGVuIEVsZW5kcmE=",
+      "vice": "Q2xvdmVyIFRyw6lib2w="
+     },
+     "c1": {
+      "president": "RGFnbmFsIEJyYXduYW52aWw=",
+      "vice": "UmFrayBBcmRpZW50ZQ=="
+     },
+     "c2": {
+      "president": "TWFyaXNvbCBRdWVuYnk=",
+      "vice": "R2xpbW1lcmdlbCBCdXJidWphcw=="
+     },
+     "c3": {
+      "president": "QXVyb3JhIERhd253YXJk",
+      "vice": "TWF0w61hcyBFbGxlcnk="
+     },
+     "c4": {
+      "president": "SmF2ZW5lc2ggU3RvdXRjbGF3",
+      "vice": "TWVsd3l0aG9ybmU="
+     },
+     "c5": {
+      "president": "QmlhbmNhIEliYXJyYQ==",
+      "vice": "TWFpYSBJYmFycmE="
+     },
+     "c6": {
+      "president": "VmFlcmlsIEdhbGFub2RlbA==",
+      "vice": "RWxkZXRoIEJyYXduYW52aWw="
+     },
+     "c7": {
+      "president": "UGllemEgZGUgTW91cm5sYW5k",
+      "vice": "RXN0w61hIFNvbHN0aWNpbw=="
+     },
+     "c8": {
+      "president": "RGFrIFNocmEna3Q=",
+      "vice": "RHJpb3BlIFBlenXDsWFsaWdlcmE="
+     },
+     "c9": {
+      "president": "QW1hcmEgRHVza2hvbGxvdw==",
+      "vice": "QmhlZHVtIMKrUmFtcGFydMK7IFNvb3ZpaWo="
+     },
+     "c10": {
+      "president": "VsOtY3RvciBPYWtlcw==",
+      "vice": "RGFsaWEgSmVzc3Vw"
+     },
+     "c11": {
+      "president": "U2thbW9zIFBlbnVtYnJh",
+      "vice": "QnJ5c2VpcyBDYW5jacOzbg=="
+     },
+     "c12": {
+      "president": "THVjYW4gTGlnaHRicmluZ2Vy",
+      "vice": "QmFnZ2kgR3JvanNo"
+     },
+     "c13": {
+      "president": "S2VsdmV4IFFlbHZhcg==",
+      "vice": "TGl2aWEgRWxsZXJ5"
+     },
+     "c14": {
+      "president": "VXJ6bWFrdG9rIEdyb2pzaA==",
+      "vice": "RGluYQ=="
+     },
+     "c15": {
+      "president": "SXZlc3NlIEl4YXI=",
+      "vice": "UmFmYWVsIE1vbnRlcm8="
+     },
+     "c16": {
+      "president": "Q2VsZXN0aW5lIER1c2tob2xsb3c=",
+      "vice": "QnJpbmRsZSBCcmFtYmxlY29hdA=="
+     },
+     "c17": {
+      "president": "Qm9kZHlub2NrIE11cm5pZw==",
+      "vice": "QnJhc2sgQ2luZGVyZmFsbA=="
+     },
+     "c18": {
+      "president": "Tm9jdHVhIFNoYXJwd2luZw==",
+      "vice": "R29ycmEgUG9sdm9ycm9qbw=="
+     },
+     "c19": {
+      "president": "Q2FsZWIgV3Jlbg==",
+      "vice": "TmVyaWFuIEJyaWdodHdvb2Q="
+     },
+     "c20": {
+      "president": "TnViZSBWaWFqZXJhIGRlbCBDbGFuIFNvbA==",
+      "vice": "QWJyaWwgQ2FzdGVsbA=="
+     },
+     "c21": {
+      "president": "Q2FtcGFuYSBQbHVtYW5lZ3Jh",
+      "vice": "QWV0aHJpbiBUZXNzYW5l"
+     },
+     "c22": {
+      "president": "VGhhayBUeWxr",
+      "vice": "S2FlbCBTdW5kZXJ3eW4="
+     },
+     "c23": {
+      "president": "TXVkZGxlIE11ZGJ1dHRvbg==",
+      "vice": "RmxvcmlhbiBCcm90ZWFsYmE="
+     },
+     "c24": {
+      "president": "S2hldHUgQWxhY2llbG8=",
+      "vice": "TWFydGEgTG9ja2hhcnQ="
+     },
+     "c25": {
+      "president": "SHVyb24gTWF6ZXdhbGtlcg==",
+      "vice": "SnVuaXBlciBPcmVqYWxhcmdh"
+     },
+     "c26": {
+      "president": "T3JyaW4gR2hpcmFwdXI=",
+      "vice": "TmVtZWlhIEJyYXNh"
+     },
+     "c27": {
+      "president": "RmVubmVsIEJyaWdodHdpbmc=",
+      "vice": "Tml2YXIgR8OpbGlkYQ=="
+     },
+     "c28": {
+      "president": "QnJ5c2VpcyBWZWxh",
+      "vice": "RXZyZW4gU2lsdmVybGVhZg=="
+     },
+     "c29": {
+      "president": "TGV0aCBWYXJv",
+      "vice": "QW1iZXIgVW5nYXJ0"
+     },
+     "c30": {
+      "president": "UmlldGEgQnJhc2E=",
+      "vice": "QmFyZGluIExvZGVycg=="
+     },
+     "c31": {
+      "president": "S2F2cnVuIFR1c2t3aXNl",
+      "vice": "QmVhdHJpeiBLZXN0cmVs"
+     },
+     "c32": {
+      "president": "SnVsacOhbiBFdmVybHk=",
+      "vice": "TmF2cmlsIEl4YXI="
+     },
+     "c33": {
+      "president": "SWduYW4gU2t5d2FyZA==",
+      "vice": "QW5rYXJhIE5ha3RhbXVu"
+     },
+     "c34": {
+      "president": "R29ycmEgUG9sdm9ycm9qbw==",
+      "vice": "QmFzdGlhbiBNYXJsb3dl"
+     },
+     "c35": {
+      "president": "QnJ5b255IFdleGxleQ==",
+      "vice": "R2lkZW9uIE5vcnRoY290dA=="
+     },
+     "c36": {
+      "president": "U2VsZW5hIFNlbGVzbnlh",
+      "vice": "VG9iw61hcyBQZW5yb3Nl"
+     },
+     "c37": {
+      "president": "WXNvbGRlIEJyaWdodHdhdGVy",
+      "vice": "V2VuZGVsIEtpbnNjYWVy"
+     },
+     "c38": {
+      "president": "U2VraGV0IE9yZXNrb3M=",
+      "vice": "Vm9ocmluIFN0b25lbWluZA=="
+     },
+     "c39": {
+      "president": "SW1lbGRhIFJhdmVuc3dvcnRo",
+      "vice": "THVuYSBFdmVyaGFydA=="
+     },
+     "c40": {
+      "president": "SXRocmEgTHV6YXN0cmFs",
+      "vice": "TmFpdmFyYSBJbHBoZWxraWly"
+     }
+    },
+    "teams": {
+     "t0": {
+      "captain": "VnJhbW1hIEl2b3J5bg==",
+      "vice": "VmVyZGVpYSBCcm90ZWFsYmE="
+     },
+     "t1": {
+      "captain": "QnJha2sgSG9ybmJyZWFrZXI=",
+      "vice": "U2lsdmFuZSBPbWJyaW4="
+     },
+     "t2": {
+      "captain": "THVjYW4gRGF3bndhcmQ=",
+      "vice": "SG9vdGFuIER1c2t3aW5n"
+     },
+     "t3": {
+      "captain": "VG9ydmFsZCBNYXpld2Fsa2Vy",
+      "vice": "VGh1cmsgUmVlZHRvb3Ro"
+     },
+     "t4": {
+      "captain": "RWxvd2VuIFhpbG9zY2llbnQ=",
+      "vice": "UGltIEFsYXNkZXNlZGE="
+     }
+    }
+   }
   },
   "updatedAt": "2026-11-27T18:00:00.000Z",
   "sourceUrl": "https://raw.githubusercontent.com/Cuts01/strixhaven-campaign/main/campaign.json"
