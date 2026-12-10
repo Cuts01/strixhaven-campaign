@@ -172,13 +172,6 @@
     "notes": "Jueves: estudio y horas de despacho. Viernes y dracones: laboratorios, con turno a elegir con cada docente. El dracones se entrega el trabajo de la decena: una prueba menor por curso."
    },
    {
-    "id": "ev-examen-gen101-s3",
-    "week": 3,
-    "day": 8,
-    "title": "Examen especial de GEN 101 (Fisiologías Mágicas)",
-    "notes": "La profesora Lang lo anuncia en clase. Sustituye a la prueba menor de GEN 101 de esta decena."
-   },
-   {
     "id": "ev-entrega-s4",
     "week": 4,
     "day": 8,
@@ -239,7 +232,7 @@
     "week": 8,
     "day": 9,
     "title": "Parciales del primer semestre (sábado 29 y domingo 30 de noviembre)",
-    "notes": "Parcial de cada curso. En GEN 101 (Fisiologías Mágicas), en lugar del parcial hay un examen especial de la profesora Lang."
+    "notes": "Parcial de cada curso."
    },
    {
     "id": "ev-vacaciones-invierno",
@@ -379,7 +372,7 @@
     "week": 20,
     "day": 9,
     "title": "Parciales del segundo semestre (sábado 29 y domingo 30 de marzo)",
-    "notes": "Parcial de cada curso. En GEN 101 (Fisiologías Mágicas), en lugar del parcial hay un examen especial de la profesora Lang."
+    "notes": "Parcial de cada curso."
    },
    {
     "id": "ev-fiesta-hierbaverde",
