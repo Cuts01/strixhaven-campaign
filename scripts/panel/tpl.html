@@ -362,7 +362,7 @@ function renderClubs(){
       row('Presidencia',c.pres)+row('Vicepresidencia',c.vice)+row('Habilidades',c.sk)+row('Además',evs(c.ev))+'</dl></article>';});
   MYCLUBS.teams.filter(function(t){return t.id===team;}).forEach(function(t){
     h+='<article class="myc"><h3>'+x(t.n)+'</h3><p>'+x(t.desc)+'</p><dl>'+row('Entrenamientos',t.when)+row('Entrena',t.coach)+
-      row('Capitán',t.cap)+row('Cocapitán',t.sub)+row('Mascota',t.masc)+row('Además',evs(t.ev))+'</dl></article>';});
+      row('Capitán',t.cap)+row('Cocapitán',t.sub)+row('Artefacto (mascota animada)',t.masc)+row('Además',evs(t.ev))+'</dl></article>';});
   box.innerHTML=h||'<p class="note">Todavía no has elegido clubes. Márcalos en Horario &gt; Mi horario y aquí verás cuándo se reúnen, dónde y con quién hablar.</p><p><button class="btn" type="button" data-go-my>Ir a Mi horario</button></p>';
   var b=box.querySelector('[data-go-my]'); if(b)b.addEventListener('click',function(){go('horario/mi-horario');});
 }
